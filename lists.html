@@ -28,12 +28,12 @@
 <body>
 <header class="v1-header">
   <div class="wrap">
-    <a href="index.html" class="v1-logo"><span>/</span>v1model</a>
+    <a href="/" class="v1-logo"><span>/</span>v1model</a>
     <nav class="v1-nav">
-      <a href="index.html#feed">Live feed</a>
-      <a href="models.html">All models</a>
-      <a href="lists.html" class="active">My lists</a>
-      <a href="index.html#pricing">Pricing</a>
+      <a href="/#feed">Live feed</a>
+      <a href="/models">All models</a>
+      <a href="/lists" class="active">My lists</a>
+      <a href="/#pricing">Pricing</a>
       <span id="auth-slot"></span>
     </nav>
   </div>
@@ -68,7 +68,7 @@
             <input id="list-name" class="serif" maxlength="60" style="font-size: 26px; font-weight: 600; border: 0; padding: 4px 6px; margin-left: -6px; border-radius: 8px; min-width: 0; width: 100%; max-width: 420px; color: var(--ink)">
           </div>
           <div style="display: flex; gap: 8px">
-            <a href="models.html" class="btn small clay">+ Add models</a>
+            <a href="/models" class="btn small clay">+ Add models</a>
             <button id="delete-list" class="btn small" type="button">Delete list</button>
           </div>
         </div>
@@ -182,7 +182,7 @@ function renderItems() {
     ));
   }
   if (!mine.length) body.append(el("tr", {}, el("td", { colspan: "5", class: "empty" },
-    "No models in this list yet. ", el("a", { href: "models.html", style: "color: var(--clay-d); font-weight: 600" }, "Browse all models →"))));
+    "No models in this list yet. ", el("a", { href: "/models", style: "color: var(--clay-d); font-weight: 600" }, "Browse all models →"))));
 }
 
 async function renderEvents() {
