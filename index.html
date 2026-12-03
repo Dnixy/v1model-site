@@ -46,14 +46,13 @@ html{scroll-behavior:smooth}
 
   <header style="position: relative; max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
     <a href="#top" style="font-family: Lora, serif; font-weight: 600; font-size: 26px; letter-spacing: -0.3px"><span style="color: #D9643A">/</span>v1model</a>
-    <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+    <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 15px">
       <a href="#platform" style="color: #4A4740">Platform</a>
-      <a href="#models" style="color: #4A4740">Model pages</a>
+      <a href="models.html" style="color: #4A4740">All models</a>
       <a href="#alerts" style="color: #4A4740">Alerts</a>
-      <a href="#coverage" style="color: #4A4740">Coverage</a>
       <a href="#pricing" style="color: #4A4740">Pricing</a>
       <a href="#faq" style="color: #4A4740">FAQ</a>
-      <a href="#signup" class="btn" style="background: #16150F; color: #FFFFFF; padding: 11px 18px; border-radius: 999px; font-weight: 500">Start free</a>
+      <span id="auth-slot"></span>
     </nav>
   </header>
 
@@ -65,10 +64,10 @@ html{scroll-behavior:smooth}
     <p class="rise" style="animation-delay: .2s; margin: 26px auto 0; max-width: 640px; font-size: 20px; line-height: 1.55; color: #5C5850">V1Model watches the models, prices, outages and SDKs of every major AI provider around the clock, and tells you what changed before it breaks your app or your bill.</p>
     <div class="rise" style="animation-delay: .3s; margin-top: 38px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
       <a href="#signup" class="btn" style="padding: 16px 28px; border-radius: 999px; background: #D9643A; color: #FFFFFF; font-size: 16px; font-weight: 600">Get free alerts</a>
-      <a href="#feed" style="padding: 15px 28px; border-radius: 999px; border: 1px solid #DDD7CC; background: #FFFFFF; font-size: 16px; font-weight: 500">Watch it live →</a>
+      <a href="models.html" style="padding: 15px 28px; border-radius: 999px; border: 1px solid #DDD7CC; background: #FFFFFF; font-size: 16px; font-weight: 500">Browse all models →</a>
     </div>
     <div class="rise" style="animation-delay: .38s; margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-size: 14px; color: #8A857C">
-      <span>✓ Free plan, no card</span><span>✓ No API keys needed</span><span>✓ Independent, not affiliated with any provider</span>
+      <span>✓ Free account, no password</span><span>✓ No API keys needed</span><span>✓ Independent, not affiliated with any provider</span>
     </div>
   </section>
 
@@ -248,7 +247,7 @@ html{scroll-behavior:smooth}
       <div style="font-family: Lora, serif; font-size: 52px; font-weight: 600">$0</div>
       <div style="font-size: 14px; color: #8A857C">For following along</div>
       <div style="font-size: 15px; line-height: 2; color: #5C5850">✓ Public live feed<br>✓ Every model's page and history<br>✓ Weekly email digest<br>✓ @v1models on X and Discord</div>
-      <a href="#signup" style="margin-top: auto; text-align: center; padding: 14px; border: 1px solid #DDD7CC; border-radius: 999px; font-weight: 500">Sign up free</a>
+      <a href="lists.html" style="margin-top: auto; text-align: center; padding: 14px; border: 1px solid #DDD7CC; border-radius: 999px; font-weight: 500">Sign up free</a>
     </div>
     <div class="card" style="border: 1.5px solid #D9643A; border-radius: 18px; padding: 34px; background: #FFF8F4; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 50px -30px rgba(217,100,58,.5)">
       <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600; font-size: 17px">Pro</span><span style="font-size: 12px; font-weight: 600; background: #D9643A; color: #FFFFFF; padding: 4px 10px; border-radius: 999px">Most popular</span></div>
@@ -452,8 +451,13 @@ html{scroll-behavior:smooth}
   for (var i = 0; i < forms.length; i++) {
     forms[i].addEventListener("submit", function (ev) {
       ev.preventDefault();
-      var b = this.querySelector("button");
-      if (b) b.textContent = "Signups open soon";
+      var b = this.querySelector("button"), input = this.querySelector("input[type=email]");
+      if (!window.v1SignIn || !input || !input.value) return;
+      b.disabled = true; b.textContent = "Sending…";
+      window.v1SignIn(input.value.trim()).then(function (res) {
+        b.disabled = false;
+        b.textContent = res && res.error ? "Try again" : "Check your email ✓";
+      });
     });
   }
 
@@ -462,5 +466,6 @@ html{scroll-behavior:smooth}
   setInterval(load, 60000);
 })();
 </script>
+<script type="module" src="app.js"></script>
 </body>
 </html>
