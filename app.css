@@ -1,0 +1,85 @@
+/* Shared styles for V1Model app pages (models, lists). Matches the homepage. */
+:root {
+  --ink: #16150F; --ink2: #3A3833; --muted: #5C5850; --faint: #8A857C;
+  --line: #ECE7DF; --line2: #F4F0EA; --cream: #FCFBF8; --clay: #D9643A; --clay-d: #C4522A;
+  --green: #1F7A43; --green-bg: #E8F5EC; --red: #A8322A; --red-bg: #FBEAE8; --clay-bg: #FCEEE7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font-family: Inter, system-ui, sans-serif; }
+a { color: var(--ink); text-decoration: none; } a:hover { color: var(--clay-d); }
+.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+.serif { font-family: Lora, Georgia, serif; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+.v1-header { border-bottom: 1px solid var(--line2); background: #fff; position: sticky; top: 0; z-index: 20; }
+.v1-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 18px; padding-bottom: 18px; }
+.v1-logo { font-family: Lora, serif; font-weight: 600; font-size: 24px; letter-spacing: -.3px; }
+.v1-logo span { color: var(--clay); }
+.v1-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; }
+.v1-nav a { color: var(--ink2); } .v1-nav a.active { color: var(--ink); font-weight: 600; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px;
+  border: 1px solid #DDD7CC; background: #fff; color: var(--ink); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.clay { background: var(--clay); border-color: var(--clay); color: #fff; font-weight: 600; }
+.btn.clay:hover { box-shadow: 0 10px 24px -10px rgba(217,100,58,.6); }
+.btn.small { height: 36px; padding: 0 14px; font-size: 14px; }
+.btn:disabled { opacity: .5; cursor: default; transform: none; }
+
+.eyebrow { margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1.2px; color: var(--clay-d); }
+h1.page { margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 48px; letter-spacing: -1.2px; line-height: 1.08; }
+.lede { margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: var(--muted); max-width: 680px; }
+
+.card { background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.pill.live { color: var(--green); background: var(--green-bg); }
+.pill.removed { color: var(--red); background: var(--red-bg); }
+.pill.clay { color: #A4441F; background: var(--clay-bg); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E4DED4; background: #fff; color: var(--ink2); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.chip .n { opacity: .6; margin-left: 4px; }
+
+.field { height: 46px; width: 100%; padding: 0 16px; border: 1px solid #DDD7CC; border-radius: 12px; background: #fff; font: inherit; font-size: 15px; color: var(--ink); }
+.field:focus { outline: 2px solid #F3C4AE; border-color: var(--clay); }
+
+.tablebox { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+table.v1 { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 14px; }
+table.v1 th { text-align: left; padding: 12px 16px; font-size: 12px; font-weight: 500; color: var(--faint); background: var(--cream); border-bottom: 1px solid var(--line2); }
+table.v1 td { padding: 12px 16px; border-top: 1px solid var(--line2); vertical-align: middle; }
+table.v1 tr:first-child td { border-top: 0; }
+table.v1 .id { font-family: 'JetBrains Mono', monospace; font-size: 14px; overflow-wrap: anywhere; }
+table.v1 .sub { display: block; margin-top: 2px; font-size: 12px; color: var(--faint); }
+.removed-id { color: var(--faint); text-decoration: line-through; }
+
+.star { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #E4DED4; background: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: #B8B2A7; }
+.star:hover { border-color: var(--clay); color: var(--clay); }
+.star[aria-pressed="true"] { background: var(--clay-bg); border-color: #F3C4AE; color: var(--clay); }
+.star svg { width: 18px; height: 18px; }
+
+.empty { padding: 40px 24px; text-align: center; color: var(--muted); font-size: 15px; }
+.muted { color: var(--muted); } .faint { color: var(--faint); }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 999px; font-size: 14px; z-index: 60; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+
+/* sign-in modal */
+.modal-bg { position: fixed; inset: 0; background: rgba(22,21,15,.35); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 50; }
+.modal-bg.open { display: flex; }
+.modal { width: 100%; max-width: 420px; background: #fff; border-radius: 22px; padding: 32px; box-shadow: 0 30px 80px -30px rgba(22,21,15,.45); }
+.modal h2 { margin: 0; font-family: Lora, serif; font-size: 30px; letter-spacing: -.5px; }
+.modal p { margin: 10px 0 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.modal form { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.modal .x { float: right; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--faint); cursor: pointer; }
+.sr { position: absolute; left: -9999px; }
+
+.v1-footer { border-top: 1px solid var(--line2); margin-top: 96px; }
+.v1-footer .wrap { padding-top: 28px; padding-bottom: 36px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: var(--faint); }
+.v1-footer a { color: var(--faint); }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 20px; }
+  h1.page { font-size: 36px; }
+  .v1-nav { gap: 16px; }
+}
