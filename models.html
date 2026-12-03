@@ -57,7 +57,7 @@
 <footer class="v1-footer"><div class="wrap"><span>© 2026 V1Model. Independent. Not affiliated with any AI provider.</span><span><a href="https://x.com/v1models">@v1models on X</a></span></div></footer>
 
 <script type="module">
-import { sb, el, ago, fmtDate, describe, fetchAll, onUser, user, openSignIn, getLists, getItems, addItem, removeItem, toast, STAR_SVG } from "./app.js";
+import { sb, el, ago, fmtDate, describe, fetchAll, onUser, user, openSignIn, getLists, getItems, addItem, removeItem, toast, STAR_SVG, provLogo, provLabel } from "./app.js";
 
 const PAGE = 100;
 let models = [], providers = [], filter = "all", shown = PAGE, loaded = false;
@@ -92,7 +92,7 @@ function renderChips() {
     providers.map((p) => ({ key: p.key, name: p.name, n: live.filter((m) => m.provider === p.key).length })));
   for (const c of all) {
     box.append(el("button", { type: "button", class: "chip", "aria-pressed": String(c.key === filter),
-      onclick: () => { filter = c.key; shown = PAGE; renderChips(); render(); } }, c.name, el("span", { class: "n" }, c.n.toLocaleString())));
+      onclick: () => { filter = c.key; shown = PAGE; renderChips(); render(); } }, c.key === "all" ? null : provLogo(c.key, 16), c.name, el("span", { class: "n" }, c.n.toLocaleString())));
   }
 }
 
@@ -121,7 +121,7 @@ function render() {
     body.append(el("tr", {},
       el("td", {}, star),
       el("td", {}, el("span", { class: "id" + (m.removed_at ? " removed-id" : "") }, m.model_id), desc ? el("span", { class: "sub" }, desc) : null),
-      el("td", {}, names[m.provider] || m.provider),
+      el("td", {}, provLabel(m.provider, names[m.provider])),
       el("td", { class: "muted" }, fmtDate(m.first_seen)),
       el("td", {}, m.removed_at ? el("span", { class: "pill removed" }, "Removed " + ago(m.removed_at)) : el("span", { class: "pill live" }, "Live")),
     ));
