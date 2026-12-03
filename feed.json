@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-03T17:00:38Z",
+ "updated_at": "2026-12-03T17:01:48Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 736,
-   "last_checked": "2026-12-03T17:00:34Z"
+   "models": 737,
+   "last_checked": "2026-12-03T17:01:44Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-03T17:00:35Z"
+   "last_checked": "2026-12-03T17:01:45Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-03T17:00:35Z"
+   "last_checked": "2026-12-03T17:01:45Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 67,
-   "last_checked": "2026-12-03T17:00:35Z"
+   "last_checked": "2026-12-03T17:01:46Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-03T17:00:35Z"
+   "last_checked": "2026-12-03T17:01:46Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-03T17:00:36Z"
+   "last_checked": "2026-12-03T17:01:47Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-03T17:00:37Z"
+   "last_checked": "2026-12-03T17:01:47Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-03T17:00:38Z"
+   "last_checked": "2026-12-03T17:01:48Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-03T17:00:38Z"
+   "last_checked": "2026-12-03T17:01:48Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-03T17:01:44Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "microsoft/mai-transcribe-2.5",
+   "detail": "Microsoft AI: MAI-Transcribe 2.5 \u00b7 $100000 in / $0 out per 1M"
+  },
   {
    "ts": "2026-12-03T17:00:32Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "qwen/qwen3.6-35b-a3b",
    "detail": "Input $0.11 \u2192 $0.12 (+8%) \u00b7 Output $0.80 \u2192 $0.87 (+8%) per 1M"
-  },
-  {
-   "ts": "2026-12-03T10:48:32Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3.5-9b",
-   "detail": "Input $0.08 \u2192 $0.09 (+4%) \u00b7 Output $0.12 \u2192 $0.12 (+4%) per 1M"
   }
  ]
 }
