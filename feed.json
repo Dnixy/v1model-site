@@ -1,79 +1,87 @@
 {
- "updated_at": "2026-12-03T04:39:16Z",
+ "updated_at": "2026-12-03T05:04:41Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 737,
-   "last_checked": "2026-12-03T04:39:14Z"
+   "models": 736,
+   "last_checked": "2026-12-03T05:04:37Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-03T04:39:15Z"
+   "last_checked": "2026-12-03T05:04:37Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-03T04:39:15Z"
+   "last_checked": "2026-12-03T05:04:38Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 67,
-   "last_checked": "2026-12-03T04:39:15Z"
+   "last_checked": "2026-12-03T05:04:38Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-03T04:39:15Z"
+   "last_checked": "2026-12-03T05:04:38Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-03T04:39:16Z"
+   "last_checked": "2026-12-03T05:04:39Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-03T04:39:16Z"
+   "last_checked": "2026-12-03T05:04:39Z"
   },
   {
    "key": "cohere",
    "name": "Cohere",
    "source": "api.cohere.com/v1/models",
    "models": 37,
-   "last_checked": "2026-12-03T04:39:16Z"
+   "last_checked": "2026-12-03T05:04:40Z"
   },
   {
    "key": "moonshot",
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-03T04:39:16Z"
+   "last_checked": "2026-12-03T05:04:41Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-03T04:39:16Z"
+   "last_checked": "2026-12-03T05:04:41Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-03T05:04:35Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "upstage/solar-mini4",
+   "detail": "Upstage: Solar Mini 4 \u00b7 524K context \u00b7 $0.05 in / $0.2 out per 1M \u00b7 Live since Sep 2026 (2 months)"
+  },
   {
    "ts": "2026-12-03T04:09:00Z",
    "kind": "removed",
