@@ -1,0 +1,134 @@
+{
+ "updated_at": "2026-12-03T01:51:59Z",
+ "check_interval_s": 30,
+ "providers": [
+  {
+   "key": "openrouter",
+   "name": "OpenRouter",
+   "source": "openrouter.ai/api/v1/models",
+   "models": 737,
+   "last_checked": "2026-12-03T01:51:54Z"
+  },
+  {
+   "key": "openai",
+   "name": "OpenAI",
+   "source": "api.openai.com/v1/models",
+   "models": 100,
+   "last_checked": "2026-12-03T01:51:55Z"
+  },
+  {
+   "key": "anthropic",
+   "name": "Anthropic",
+   "source": "api.anthropic.com/v1/models",
+   "models": 14,
+   "last_checked": "2026-12-03T01:51:55Z"
+  },
+  {
+   "key": "google",
+   "name": "Google",
+   "source": "generativelanguage.googleapis.com",
+   "models": 67,
+   "last_checked": "2026-12-03T01:51:56Z"
+  },
+  {
+   "key": "xai",
+   "name": "xAI",
+   "source": "api.x.ai/v1/models",
+   "models": 12,
+   "last_checked": "2026-12-03T01:51:56Z"
+  },
+  {
+   "key": "mistral",
+   "name": "Mistral",
+   "source": "api.mistral.ai/v1/models",
+   "models": 51,
+   "last_checked": "2026-12-03T01:51:57Z"
+  },
+  {
+   "key": "deepseek",
+   "name": "DeepSeek",
+   "source": "api.deepseek.com/models",
+   "models": 2,
+   "last_checked": "2026-12-03T01:51:57Z"
+  },
+  {
+   "key": "cohere",
+   "name": "Cohere",
+   "source": "api.cohere.com/v1/models",
+   "models": 37,
+   "last_checked": "2026-12-03T01:51:57Z"
+  },
+  {
+   "key": "moonshot",
+   "name": "Moonshot",
+   "source": "api.moonshot.ai/v1/models",
+   "models": 2,
+   "last_checked": "2026-12-03T01:51:58Z"
+  },
+  {
+   "key": "groq",
+   "name": "Groq",
+   "source": "api.groq.com/openai/v1/models",
+   "models": 11,
+   "last_checked": "2026-12-03T01:51:59Z"
+  }
+ ],
+ "events": [
+  {
+   "ts": "2026-12-01T18:16:00Z",
+   "kind": "new",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "model": "gpt-6-astra-healthcare",
+   "detail": "Appeared in the model list"
+  },
+  {
+   "ts": "2026-12-01T18:16:00Z",
+   "kind": "new",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "model": "gpt-6.1-sol-healthcare",
+   "detail": "Appeared in the model list"
+  },
+  {
+   "ts": "2026-12-01T18:16:00Z",
+   "kind": "new",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "model": "gpt-6.2-astra-healthcare",
+   "detail": "Appeared in the model list"
+  },
+  {
+   "ts": "2026-12-01T18:16:00Z",
+   "kind": "new",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "model": "gpt-6.2-sol-healthcare",
+   "detail": "Appeared in the model list"
+  },
+  {
+   "ts": "2026-12-01T18:16:00Z",
+   "kind": "removed",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "model": "chatgpt-image-latest",
+   "detail": "No longer listed in the API"
+  },
+  {
+   "ts": "2026-12-01T18:16:00Z",
+   "kind": "removed",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "model": "gpt-image-1-mini",
+   "detail": "No longer listed in the API"
+  },
+  {
+   "ts": "2026-12-01T18:16:00Z",
+   "kind": "removed",
+   "provider": "openai",
+   "provider_name": "OpenAI",
+   "model": "gpt-image-1.5",
+   "detail": "No longer listed in the API"
+  }
+ ]
+}
