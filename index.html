@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>V1Model · The change feed for everything your AI runs on</title>
+<meta name="description" content="V1Model watches the model lists of every major AI provider every 30 seconds and tells you what was added or removed.">
+<meta property="og:title" content="V1Model · The change feed for AI">
+<meta property="og:description" content="New and removed AI models from 10 providers, the moment they hit the API.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFF8F4'/%3E%3Cpath d='M30 12h8L30 52h-8z' fill='%23D9643A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#16150F;text-decoration:none}a:hover{color:#C4522A}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,160,90,.45)}50%{box-shadow:0 0 0 8px rgba(46,160,90,0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes drift{from{background-position:0 0}to{background-position:0 56px}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.pulse{animation:pulse 2s infinite}
+.marquee{animation:marquee 50s linear infinite}
+.blink{animation:blink 1s steps(1) infinite}
+.grid{background-image:linear-gradient(rgba(22,21,15,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(22,21,15,.045) 1px,transparent 1px);background-size:56px 56px;animation:drift 7s linear infinite;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+.float{animation:float 7s ease-in-out infinite}
+.draw{stroke-dasharray:900;animation:draw 3s ease-out both}
+.card{transition:transform .35s,border-color .35s,box-shadow .35s}.card:hover{transform:translateY(-5px);border-color:#E8A487;box-shadow:0 18px 40px -22px rgba(196,82,42,.35)}
+.btn{transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(217,100,58,.6)}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+html{scroll-behavior:smooth}
+.ev-enter{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #16150F; background: #FFFFFF; min-height: 100vh; overflow: hidden">
+
+<div style="position: relative">
+  <div class="grid" aria-hidden="true" style="position: absolute; inset: 0"></div>
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: 80px; width: 1000px; height: 560px; margin-left: -500px; background: radial-gradient(closest-side, rgba(255,186,150,.35), rgba(255,255,255,0)); pointer-events: none"></div>
+
+  <header style="position: relative; max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+    <a href="#top" style="font-family: Lora, serif; font-weight: 600; font-size: 26px; letter-spacing: -0.3px"><span style="color: #D9643A">/</span>v1model</a>
+    <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+      <a href="#platform" style="color: #4A4740">Platform</a>
+      <a href="#models" style="color: #4A4740">Model pages</a>
+      <a href="#alerts" style="color: #4A4740">Alerts</a>
+      <a href="#coverage" style="color: #4A4740">Coverage</a>
+      <a href="#pricing" style="color: #4A4740">Pricing</a>
+      <a href="#faq" style="color: #4A4740">FAQ</a>
+      <a href="#signup" class="btn" style="background: #16150F; color: #FFFFFF; padding: 11px 18px; border-radius: 999px; font-weight: 500">Start free</a>
+    </nav>
+  </header>
+
+  <section id="top" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 88px 32px 56px; text-align: center">
+    <div class="rise" style="display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border: 1px solid #ECE7DF; border-radius: 999px; background: #FFFFFF; box-shadow: 0 2px 10px -4px rgba(22,21,15,.12); font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4A4740">
+      <span class="pulse" style="width: 8px; height: 8px; border-radius: 4px; background: #2EA05A"></span>watching <span id="prov-count">10</span> AI providers · <span id="model-count">1,000+</span> models · every 30s<span class="blink" style="color: #D9643A">▍</span>
+    </div>
+    <h1 class="rise" style="animation-delay: .1s; margin: 32px auto 0; max-width: 960px; font-family: Lora, serif; font-weight: 600; font-size: 78px; line-height: 1.02; letter-spacing: -2px">The change feed for <span style="font-style: italic; font-weight: 500; color: #D9643A">everything</span> your AI runs on.</h1>
+    <p class="rise" style="animation-delay: .2s; margin: 26px auto 0; max-width: 640px; font-size: 20px; line-height: 1.55; color: #5C5850">V1Model watches the models, prices, outages and SDKs of every major AI provider around the clock, and tells you what changed before it breaks your app or your bill.</p>
+    <div class="rise" style="animation-delay: .3s; margin-top: 38px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+      <a href="#signup" class="btn" style="padding: 16px 28px; border-radius: 999px; background: #D9643A; color: #FFFFFF; font-size: 16px; font-weight: 600">Get free alerts</a>
+      <a href="#feed" style="padding: 15px 28px; border-radius: 999px; border: 1px solid #DDD7CC; background: #FFFFFF; font-size: 16px; font-weight: 500">Watch it live →</a>
+    </div>
+    <div class="rise" style="animation-delay: .38s; margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; font-size: 14px; color: #8A857C">
+      <span>✓ Free plan, no card</span><span>✓ No API keys needed</span><span>✓ Independent, not affiliated with any provider</span>
+    </div>
+  </section>
+
+  <section id="feed" class="rise" style="animation-delay: .45s; position: relative; max-width: 1000px; margin: 0 auto; padding: 8px 32px 80px">
+    <div class="float" style="background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(22,21,15,.25), 0 2px 6px rgba(22,21,15,.04)">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 14px 22px; border-bottom: 1px solid #F1ECE4; background: #FCFBF8; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #8A857C">
+        <span style="display: flex; gap: 7px"><span style="width: 11px; height: 11px; border-radius: 6px; background: #ECE7DF"></span><span style="width: 11px; height: 11px; border-radius: 6px; background: #ECE7DF"></span><span style="width: 11px; height: 11px; border-radius: 6px; background: #ECE7DF"></span></span>
+        <span>v1model · live feed</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span class="pulse" style="width: 8px; height: 8px; border-radius: 4px; background: #2EA05A"></span>next check in <span class="countdown">30</span>s</span>
+      </div>
+      <div id="tabs" style="display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 22px; border-bottom: 1px solid #F4F0EA"></div>
+      <div id="events" aria-live="polite"></div>
+      <div style="padding: 13px 22px; font-size: 12px; color: #8A857C; background: #FCFBF8"><span id="feed-status">Loading the live feed…</span></div>
+    </div>
+  </section>
+</div>
+
+<div style="border-top: 1px solid #F1ECE4; border-bottom: 1px solid #F1ECE4; padding: 20px 0; overflow: hidden; white-space: nowrap; background: #FCFBF8">
+  <div class="marquee" style="display: inline-flex; gap: 56px; font-size: 16px; font-weight: 500; color: #8A857C">
+    <span>OpenAI</span><span>Anthropic</span><span>Google</span><span>xAI</span><span>Mistral</span><span>DeepSeek</span><span>Cohere</span><span>Moonshot</span><span>Groq</span><span>OpenRouter</span>
+    <span>OpenAI</span><span>Anthropic</span><span>Google</span><span>xAI</span><span>Mistral</span><span>DeepSeek</span><span>Cohere</span><span>Moonshot</span><span>Groq</span><span>OpenRouter</span>
+  </div>
+</div>
+
+<section id="platform" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px 96px">
+  <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1.2px; color: #C4522A">THE PLATFORM</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: end; justify-content: space-between">
+    <h2 style="flex: 1 1 560px; margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 50px; line-height: 1.08; letter-spacing: -1.2px">One engine. Every signal that can break or reprice your app.</h2>
+    <p style="flex: 1 1 320px; margin: 0; font-size: 17px; line-height: 1.6; color: #5C5850">V1Model is a monitoring company for the AI era. We started with model lists, and we're building toward every dependency a modern product relies on.</p>
+  </div>
+  <div style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 30px; background: #FFFFFF"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #C4522A">/models</span><span style="display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: #1F7A43; background: #E8F5EC; padding: 4px 10px; border-radius: 999px"><span class="pulse" style="width: 6px; height: 6px; border-radius: 3px; background: #2EA05A"></span>Live</span></div><h3 style="margin: 24px 0 8px; font-size: 21px; font-weight: 600">Models</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">Every new and retired model across 10 providers, the moment it hits the API.</p><p style="margin: 14px 0 0; font-size: 13px; color: #8A857C">New models · removals · renamed IDs</p></div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 30px; background: #FFFFFF"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #C4522A">/pricing</span><span style="font-size: 12px; font-weight: 600; color: #A4441F; background: #FCEEE7; padding: 4px 10px; border-radius: 999px">Next</span></div><h3 style="margin: 24px 0 8px; font-size: 21px; font-weight: 600">Prices &amp; limits</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">Price drops, context window and rate limit changes, with the full history.</p><p style="margin: 14px 0 0; font-size: 13px; color: #8A857C">Input / output price · context · rate limits</p></div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 30px; background: #FFFFFF"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #C4522A">/status</span><span style="font-size: 12px; font-weight: 600; color: #A4441F; background: #FCEEE7; padding: 4px 10px; border-radius: 999px">Next</span></div><h3 style="margin: 24px 0 8px; font-size: 21px; font-weight: 600">Status</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">Outages and degraded APIs across every provider, on one board.</p><p style="margin: 14px 0 0; font-size: 13px; color: #8A857C">Incidents · degraded latency · resolutions</p></div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 30px; background: #FFFFFF"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #C4522A">/sdks</span><span style="font-size: 12px; font-weight: 600; color: #6B675F; background: #F3F1EC; padding: 4px 10px; border-radius: 999px">Planned</span></div><h3 style="margin: 24px 0 8px; font-size: 21px; font-weight: 600">SDKs &amp; docs</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">New library versions, breaking changes and quiet edits to docs and terms.</p><p style="margin: 14px 0 0; font-size: 13px; color: #8A857C">Releases · deprecations · doc diffs</p></div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 30px; background: #FFFFFF"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #C4522A">/api</span><span style="font-size: 12px; font-weight: 600; color: #6B675F; background: #F3F1EC; padding: 4px 10px; border-radius: 999px">Planned</span></div><h3 style="margin: 24px 0 8px; font-size: 21px; font-weight: 600">API &amp; MCP</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">Our whole dataset for your tools, and for AI agents that need to know what's current.</p><p style="margin: 14px 0 0; font-size: 13px; color: #8A857C">REST · webhooks · MCP server</p></div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 30px; background: #FFFFFF"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #C4522A">/everything</span><span style="font-size: 12px; font-weight: 600; color: #6B675F; background: #F3F1EC; padding: 4px 10px; border-radius: 999px">Planned</span></div><h3 style="margin: 24px 0 8px; font-size: 21px; font-weight: 600">Beyond AI</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">The same alerts for the payments, telecom and app store APIs your product runs on.</p><p style="margin: 14px 0 0; font-size: 13px; color: #8A857C">Payments · messaging · app stores</p></div>
+  </div>
+</section>
+
+<section id="models" style="background: #FCFBF8; border-top: 1px solid #F1ECE4; border-bottom: 1px solid #F1ECE4">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+    <div style="flex: 1 1 380px; min-width: 0">
+      <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1.2px; color: #C4522A">MODEL PAGES</p>
+      <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 46px; line-height: 1.08; letter-spacing: -1.2px">Every model gets its full story.</h2>
+      <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #5C5850">Each model has a permanent page: when it first appeared, every price change, its context window and capabilities, and the exact minute it was retired.</p>
+      <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 14px; font-size: 16px; color: #3A3833">
+        <div style="display: flex; gap: 12px"><span style="color: #D9643A; font-weight: 600">→</span>First seen and last seen, to the minute</div>
+        <div style="display: flex; gap: 12px"><span style="color: #D9643A; font-weight: 600">→</span>Price history for input and output tokens</div>
+        <div style="display: flex; gap: 12px"><span style="color: #D9643A; font-weight: 600">→</span>Context window, vision and tool support</div>
+        <div style="display: flex; gap: 12px"><span style="color: #D9643A; font-weight: 600">→</span>One-click "watch this model" alerts</div>
+      </div>
+    </div>
+    <div class="card" style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE7DF; border-radius: 20px; padding: 28px; box-shadow: 0 30px 60px -36px rgba(22,21,15,.3)">
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+        <div style="min-width: 0"><div style="font-size: 13px; color: #8A857C">Example provider</div><div style="margin-top: 4px; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 500">example-model-pro</div></div>
+        <div style="display: flex; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: #6B675F; background: #F3F1EC; padding: 4px 10px; border-radius: 999px">Example</span><span style="font-size: 12px; font-weight: 600; color: #1F7A43; background: #E8F5EC; padding: 4px 10px; border-radius: 999px">Active</span></div>
+      </div>
+      <div style="margin-top: 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: #F1ECE4; border: 1px solid #F1ECE4; border-radius: 12px; overflow: hidden">
+        <div style="background: #FFFFFF; padding: 14px"><div style="font-size: 12px; color: #8A857C">Context</div><div style="margin-top: 4px; font-weight: 600">1M</div></div>
+        <div style="background: #FFFFFF; padding: 14px"><div style="font-size: 12px; color: #8A857C">Input / 1M</div><div style="margin-top: 4px; font-weight: 600">$1.25</div></div>
+        <div style="background: #FFFFFF; padding: 14px"><div style="font-size: 12px; color: #8A857C">Output / 1M</div><div style="margin-top: 4px; font-weight: 600">$10</div></div>
+        <div style="background: #FFFFFF; padding: 14px"><div style="font-size: 12px; color: #8A857C">Vision</div><div style="margin-top: 4px; font-weight: 600">Yes</div></div>
+      </div>
+      <div style="margin-top: 22px; font-size: 13px; font-weight: 600">Input price history</div>
+      <svg viewBox="0 0 440 120" role="img" aria-label="Example input price history: dropped once in June" style="display: block; width: 100%; height: auto; margin-top: 8px">
+        <line x1="0" y1="110" x2="440" y2="110" stroke="#F1ECE4" stroke-width="1"/>
+        <line x1="0" y1="60" x2="440" y2="60" stroke="#F6F2EC" stroke-width="1"/>
+        <path class="draw" d="M0 30 H150 V80 H440" fill="none" stroke="#D9643A" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="150" cy="80" r="5" fill="#D9643A"/>
+        <text x="0" y="22" font-family="Inter" font-size="11" fill="#8A857C">$2.00</text>
+        <text x="158" y="74" font-family="Inter" font-size="11" fill="#8A857C">$1.25</text>
+      </svg>
+      <div style="margin-top: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+        <div style="display: flex; gap: 14px"><span style="width: 56px; color: #8A857C">Mar 4</span><span>First seen in the API</span></div>
+        <div style="display: flex; gap: 14px"><span style="width: 56px; color: #8A857C">Jun 18</span><span>Input price cut from $2.00 to $1.25</span></div>
+        <div style="display: flex; gap: 14px"><span style="width: 56px; color: #8A857C">Today</span><span style="color: #1F7A43">Still live · checked <span class="countdown">30</span>s ago</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="alerts" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px">
+  <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1.2px; color: #C4522A">ALERTS</p>
+  <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 50px; letter-spacing: -1.2px">Alerts where you already work.</h2>
+  <p style="margin: 14px 0 0; max-width: 640px; font-size: 17px; line-height: 1.6; color: #5C5850">Pick the models you depend on. We only ping you about those, in the channel you choose.</p>
+  <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; background: #FFFFFF; overflow: hidden">
+      <div style="padding: 12px 20px; border-bottom: 1px solid #F4F0EA; font-size: 13px; font-weight: 600; color: #8A857C">Email</div>
+      <div style="padding: 20px">
+        <div style="font-size: 13px; color: #8A857C">From V1Model Alerts</div>
+        <div style="margin-top: 6px; font-weight: 600">Heads up: gpt-image-1-mini was removed</div>
+        <p style="margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: #5C5850">This model is on your watchlist. It stopped appearing in OpenAI's model list at 1:16 PM ET on Dec 1. Requests to it may start failing.</p>
+        <div style="margin-top: 14px; display: inline-block; padding: 9px 14px; border-radius: 999px; background: #16150F; color: #FFFFFF; font-size: 13px; font-weight: 500">See similar live models</div>
+      </div>
+    </div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; background: #FFFFFF; overflow: hidden">
+      <div style="padding: 12px 20px; border-bottom: 1px solid #F4F0EA; font-size: 13px; font-weight: 600; color: #8A857C">Slack or Discord</div>
+      <div style="padding: 20px; display: flex; gap: 12px">
+        <div style="flex: none; width: 40px; height: 40px; border-radius: 10px; background: #FFF4EE; border: 1px solid #F6D9CB; display: flex; align-items: center; justify-content: center; font-family: Lora, serif; font-weight: 600; color: #D9643A">/</div>
+        <div style="min-width: 0"><div style="font-size: 14px"><span style="font-weight: 600">v1model</span><span style="margin-left: 8px; font-size: 11px; font-weight: 600; color: #6B675F; background: #F3F1EC; padding: 2px 6px; border-radius: 4px">APP</span><span style="margin-left: 8px; color: #8A857C">1:16 PM</span></div>
+        <div style="margin-top: 6px; font-size: 14px; line-height: 1.6"><span style="color: #1F7A43; font-weight: 600">● 4 new OpenAI models</span><br><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #3A3833">gpt-6.2-astra-healthcare<br>gpt-6.2-sol-healthcare<br>gpt-6-astra-healthcare<br>gpt-6.1-sol-healthcare</span></div></div>
+      </div>
+    </div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; background: #FFFFFF; overflow: hidden">
+      <div style="padding: 12px 20px; border-bottom: 1px solid #F4F0EA; font-size: 13px; font-weight: 600; color: #8A857C">Webhook</div>
+      <pre style="margin: 0; padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.65; color: #3A3833; white-space: pre-wrap; word-break: break-word">{
+  "event": <span style="color: #C4522A">"model.removed"</span>,
+  "provider": <span style="color: #C4522A">"openai"</span>,
+  "model": <span style="color: #C4522A">"gpt-image-1-mini"</span>,
+  "detected_at": <span style="color: #C4522A">"2026-12-01T18:16:00Z"</span>,
+  "on_watchlist": <span style="color: #1F7A43">true</span>
+}</pre>
+    </div>
+  </div>
+  <div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 14px; color: #5C5850">
+    <span style="font-weight: 600; color: #16150F; margin-right: 6px">Also delivered to</span>
+    <span style="padding: 7px 14px; border: 1px solid #ECE7DF; border-radius: 999px">Push notifications</span><span style="padding: 7px 14px; border: 1px solid #ECE7DF; border-radius: 999px">@v1models on X</span><span style="padding: 7px 14px; border: 1px solid #ECE7DF; border-radius: 999px">Weekly digest</span><span style="padding: 7px 14px; border: 1px solid #ECE7DF; border-radius: 999px">REST API</span><span style="padding: 7px 14px; border: 1px solid #ECE7DF; border-radius: 999px">MCP</span>
+  </div>
+</section>
+
+<section id="how" style="background: #FCFBF8; border-top: 1px solid #F1ECE4; border-bottom: 1px solid #F1ECE4">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 104px 32px">
+    <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1.2px; color: #C4522A">HOW IT WORKS</p>
+    <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 50px; letter-spacing: -1.2px">Watch. Detect. Deliver.</h2>
+    <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px">
+      <div><div style="width: 48px; height: 48px; border-radius: 14px; background: #FCEEE7; color: #C4522A; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 500">01</div><h3 style="margin: 20px 0 8px; font-size: 21px; font-weight: 600">We watch</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5C5850">Our engine calls each provider's official model list every 30 seconds, plus their pricing and status pages.</p></div>
+      <div><div style="width: 48px; height: 48px; border-radius: 14px; background: #FCEEE7; color: #C4522A; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 500">02</div><h3 style="margin: 20px 0 8px; font-size: 21px; font-weight: 600">We verify</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5C5850">Every difference is double-checked before it's announced, so a provider hiccup never looks like a removed model.</p></div>
+      <div><div style="width: 48px; height: 48px; border-radius: 14px; background: #FCEEE7; color: #C4522A; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 500">03</div><h3 style="margin: 20px 0 8px; font-size: 21px; font-weight: 600">We record</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5C5850">The change is stamped to the second and added to the model's permanent history page.</p></div>
+      <div><div style="width: 48px; height: 48px; border-radius: 14px; background: #FCEEE7; color: #C4522A; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-weight: 500">04</div><h3 style="margin: 20px 0 8px; font-size: 21px; font-weight: 600">You hear first</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #5C5850">Alerts go out within seconds, filtered to the models on your watchlist.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="who" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px">
+  <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1.2px; color: #C4522A">WHO IT'S FOR</p>
+  <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 50px; letter-spacing: -1.2px">Built for anyone who ships on AI.</h2>
+  <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 28px; background: #FFFFFF"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600">Developers</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">Know before a model your app calls is retired, and try new ones the day they land.</p></div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 28px; background: #FFFFFF"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600">Engineering leads</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">Catch price changes and outages that hit your budget or uptime, across every provider you use.</p></div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 28px; background: #FFFFFF"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600">Tool and agent builders</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">Keep your model pickers and routing current with our API and MCP server.</p></div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 28px; background: #FFFFFF"><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600">Writers and researchers</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5C5850">Cite exact release and retirement times from a public, permanent record.</p></div>
+  </div>
+</section>
+
+<section id="coverage" style="background: #FCFBF8; border-top: 1px solid #F1ECE4; border-bottom: 1px solid #F1ECE4">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 104px 32px">
+    <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1.2px; color: #C4522A">COVERAGE</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: end; justify-content: space-between">
+      <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 50px; letter-spacing: -1.2px">What we watch today.</h2>
+      <p style="margin: 0; font-size: 15px; color: #5C5850">Straight from each provider's official API. More added every month.</p>
+    </div>
+    <div style="margin-top: 40px; overflow-x: auto; border: 1px solid #ECE7DF; border-radius: 16px; background: #FFFFFF">
+      <table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 15px">
+        <thead>
+          <tr style="text-align: left; font-size: 13px; color: #8A857C; background: #FCFBF8">
+            <th style="padding: 14px 20px; font-weight: 500">Provider</th>
+            <th style="padding: 14px 20px; font-weight: 500">Source</th>
+            <th style="padding: 14px 20px; font-weight: 500">Last check</th>
+            <th style="padding: 14px 20px; font-weight: 500">Models</th>
+            <th style="padding: 14px 20px; font-weight: 500">Prices</th>
+            <th style="padding: 14px 20px; font-weight: 500">Status</th>
+          </tr>
+        </thead>
+        <tbody id="coverage-rows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px">
+  <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1.2px; color: #C4522A">PRICING</p>
+  <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 50px; letter-spacing: -1.2px">Start free. Scale when you're ready.</h2>
+  <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch">
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 34px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-weight: 600; font-size: 17px">Free</div>
+      <div style="font-family: Lora, serif; font-size: 52px; font-weight: 600">$0</div>
+      <div style="font-size: 14px; color: #8A857C">For following along</div>
+      <div style="font-size: 15px; line-height: 2; color: #5C5850">✓ Public live feed<br>✓ Every model's page and history<br>✓ Weekly email digest<br>✓ @v1models on X and Discord</div>
+      <a href="#signup" style="margin-top: auto; text-align: center; padding: 14px; border: 1px solid #DDD7CC; border-radius: 999px; font-weight: 500">Sign up free</a>
+    </div>
+    <div class="card" style="border: 1.5px solid #D9643A; border-radius: 18px; padding: 34px; background: #FFF8F4; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 50px -30px rgba(217,100,58,.5)">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600; font-size: 17px">Pro</span><span style="font-size: 12px; font-weight: 600; background: #D9643A; color: #FFFFFF; padding: 4px 10px; border-radius: 999px">Most popular</span></div>
+      <div style="font-family: Lora, serif; font-size: 52px; font-weight: 600">$9<span style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 400; color: #8A857C"> /month</span></div>
+      <div style="font-size: 14px; color: #8A857C">For developers shipping on AI</div>
+      <div style="font-size: 15px; line-height: 2; color: #4A4740">✓ Everything in Free<br>✓ Instant email and push alerts<br>✓ Your own model watchlist<br>✓ Price and retirement warnings</div>
+      <a href="#signup" class="btn" style="margin-top: auto; text-align: center; padding: 14px; background: #D9643A; color: #FFFFFF; border-radius: 999px; font-weight: 600">Start Pro</a>
+    </div>
+    <div class="card" style="border: 1px solid #ECE7DF; border-radius: 18px; padding: 34px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
+      <div style="font-weight: 600; font-size: 17px">Team</div>
+      <div style="font-family: Lora, serif; font-size: 52px; font-weight: 600">$49<span style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 400; color: #8A857C"> /month</span></div>
+      <div style="font-size: 14px; color: #8A857C">For teams and companies</div>
+      <div style="font-size: 15px; line-height: 2; color: #5C5850">✓ Everything in Pro<br>✓ Slack, Discord and webhook alerts<br>✓ Outage and SDK change alerts<br>✓ Scan your code for model usage</div>
+      <a href="#signup" style="margin-top: auto; text-align: center; padding: 14px; border: 1px solid #DDD7CC; border-radius: 999px; font-weight: 500">Start Team</a>
+    </div>
+  </div>
+  <p style="margin: 24px 0 0; font-size: 15px; color: #5C5850">Need the raw data? The <span style="font-family: 'JetBrains Mono', monospace; color: #16150F">V1Model API</span> and MCP server are coming for tool builders. <a href="#signup" style="color: #C4522A; font-weight: 500">Join the waitlist →</a></p>
+</section>
+
+<section id="faq" style="background: #FCFBF8; border-top: 1px solid #F1ECE4; border-bottom: 1px solid #F1ECE4">
+  <div style="max-width: 860px; margin: 0 auto; padding: 104px 32px">
+    <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 1.2px; color: #C4522A">FAQ</p>
+    <h2 style="margin: 0 0 36px; font-family: Lora, serif; font-weight: 600; font-size: 50px; letter-spacing: -1.2px">Questions, answered.</h2>
+    <details style="border-top: 1px solid #ECE7DF; padding: 22px 0" open="">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">Are you affiliated with OpenAI, Anthropic or Google?<span style="color: #D9643A">+</span></summary>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5C5850">No. V1Model is independent. We read each provider's public, official model lists and report what changes.</p>
+    </details>
+    <details style="border-top: 1px solid #ECE7DF; padding: 22px 0">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">How fast are alerts?<span style="color: #D9643A">+</span></summary>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5C5850">We check every provider every 30 seconds, so most changes reach you within a minute of appearing in the API, often before any announcement.</p>
+    </details>
+    <details style="border-top: 1px solid #ECE7DF; padding: 22px 0">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">Do I need to give you my API keys?<span style="color: #D9643A">+</span></summary>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5C5850">No. You just pick the models to watch. The optional code scan on Team reads model names from your repository and never needs provider keys.</p>
+    </details>
+    <details style="border-top: 1px solid #ECE7DF; padding: 22px 0">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">What counts as "removed"?<span style="color: #D9643A">+</span></summary>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5C5850">A model that stops appearing in a provider's official list and stays gone on re-check. Empty or failed responses are ignored, so outages don't trigger false alarms.</p>
+    </details>
+    <details style="border-top: 1px solid #ECE7DF; border-bottom: 1px solid #ECE7DF; padding: 22px 0">
+      <summary style="display: flex; justify-content: space-between; gap: 16px; font-size: 18px; font-weight: 600">Is the free plan really free?<span style="color: #D9643A">+</span></summary>
+      <p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5C5850">Yes. The live feed, model pages and weekly digest are free forever. Pay only when you want instant alerts for your own watchlist.</p>
+    </details>
+  </div>
+</section>
+
+<section id="signup" style="max-width: 1200px; margin: 0 auto; padding: 112px 32px">
+  <div style="position: relative; overflow: hidden; background: #D9643A; color: #FFFFFF; border-radius: 28px; padding: 80px 40px; text-align: center">
+    <div class="grid" aria-hidden="true" style="position: absolute; inset: 0; opacity: .5; filter: invert(1)"></div>
+    <h2 style="position: relative; margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 56px; line-height: 1.05; letter-spacing: -1.5px">Never be the last to know.</h2>
+    <p style="position: relative; margin: 14px 0 0; font-size: 18px; color: #FFE7DC">Free weekly digest. Instant alerts when you're ready.</p>
+    <form class="signup" style="position: relative; margin: 34px auto 0; max-width: 520px; display: flex; flex-wrap: wrap; gap: 8px; padding: 6px; border-radius: 999px; background: #FFFFFF">
+      <label for="email" style="position: absolute; left: -9999px">Email address</label>
+      <input id="email" type="email" placeholder="you@company.com" style="flex: 1 1 220px; min-width: 0; height: 50px; padding: 0 20px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 16px; color: #16150F">
+      <button type="submit" style="height: 50px; padding: 0 26px; border: 0; border-radius: 999px; background: #16150F; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Get alerts</button>
+    </form>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid #F1ECE4; background: #FCFBF8">
+  <div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 32px; display: flex; flex-wrap: wrap; gap: 40px 64px; justify-content: space-between">
+    <div style="flex: 1 1 280px; min-width: 0">
+      <div style="font-family: Lora, serif; font-weight: 600; font-size: 24px"><span style="color: #D9643A">/</span>v1model</div>
+      <p style="margin: 12px 0 0; max-width: 300px; font-size: 14px; line-height: 1.6; color: #5C5850">The change feed for everything your AI runs on.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px 72px; font-size: 14px">
+      <div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">Product</span><a href="#feed" style="color: #5C5850">Live feed</a><a href="#models" style="color: #5C5850">Model pages</a><a href="#alerts" style="color: #5C5850">Alerts</a><a href="#pricing" style="color: #5C5850">Pricing</a></div>
+      <div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">Developers</span><a href="#coverage" style="color: #5C5850">Coverage</a><a href="#pricing" style="color: #5C5850">API (soon)</a><a href="#pricing" style="color: #5C5850">MCP (soon)</a><a href="#alerts" style="color: #5C5850">Webhooks</a></div>
+      <div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">Company</span><a href="#top" style="color: #5C5850">About</a><a href="#faq" style="color: #5C5850">FAQ</a><a href="https://x.com/v1models" rel="noopener" style="color: #5C5850">@v1models on X</a><a href="#contact" style="color: #5C5850">Contact</a></div>
+    </div>
+  </div>
+  <div style="max-width: 1200px; margin: 0 auto; padding: 22px 32px 36px; border-top: 1px solid #F1ECE4; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px; color: #8A857C">
+    <span>© 2026 V1Model. Independent. Not affiliated with any AI provider.</span>
+    <span style="display: flex; gap: 20px"><a href="#privacy" style="color: #8A857C">Privacy</a><a href="#terms" style="color: #8A857C">Terms</a></span>
+  </div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var FALLBACK = {"updated_at":null,"check_interval_s":30,"providers":[{"key":"openrouter","name":"OpenRouter","source":"openrouter.ai/api/v1/models","models":737,"last_checked":null},{"key":"openai","name":"OpenAI","source":"api.openai.com/v1/models","models":100,"last_checked":null},{"key":"anthropic","name":"Anthropic","source":"api.anthropic.com/v1/models","models":14,"last_checked":null},{"key":"google","name":"Google","source":"generativelanguage.googleapis.com","models":67,"last_checked":null},{"key":"xai","name":"xAI","source":"api.x.ai/v1/models","models":12,"last_checked":null},{"key":"mistral","name":"Mistral","source":"api.mistral.ai/v1/models","models":51,"last_checked":null},{"key":"deepseek","name":"DeepSeek","source":"api.deepseek.com/models","models":2,"last_checked":null},{"key":"cohere","name":"Cohere","source":"api.cohere.com/v1/models","models":37,"last_checked":null},{"key":"moonshot","name":"Moonshot","source":"api.moonshot.ai/v1/models","models":2,"last_checked":null},{"key":"groq","name":"Groq","source":"api.groq.com/openai/v1/models","models":11,"last_checked":null}],"events":[{"ts":"2026-12-01T18:16:00Z","kind":"new","provider":"openai","provider_name":"OpenAI","model":"gpt-6-astra-healthcare","detail":"Appeared in the model list"},{"ts":"2026-12-01T18:16:00Z","kind":"new","provider":"openai","provider_name":"OpenAI","model":"gpt-6.1-sol-healthcare","detail":"Appeared in the model list"},{"ts":"2026-12-01T18:16:00Z","kind":"new","provider":"openai","provider_name":"OpenAI","model":"gpt-6.2-astra-healthcare","detail":"Appeared in the model list"},{"ts":"2026-12-01T18:16:00Z","kind":"new","provider":"openai","provider_name":"OpenAI","model":"gpt-6.2-sol-healthcare","detail":"Appeared in the model list"},{"ts":"2026-12-01T18:16:00Z","kind":"removed","provider":"openai","provider_name":"OpenAI","model":"chatgpt-image-latest","detail":"No longer listed in the API"},{"ts":"2026-12-01T18:16:00Z","kind":"removed","provider":"openai","provider_name":"OpenAI","model":"gpt-image-1-mini","detail":"No longer listed in the API"},{"ts":"2026-12-01T18:16:00Z","kind":"removed","provider":"openai","provider_name":"OpenAI","model":"gpt-image-1.5","detail":"No longer listed in the API"}]};
+  var KIND = {
+    "new":     { label: "NEW",     fg: "#1F7A43", bg: "#E8F5EC" },
+    "removed": { label: "REMOVED", fg: "#A8322A", bg: "#FBEAE8" },
+    "price":   { label: "PRICE",   fg: "#A4441F", bg: "#FCEEE7" },
+    "outage":  { label: "OUTAGE",  fg: "#8A6410", bg: "#FBF3DC" }
+  };
+  var FILTERS = [["all", "All"], ["new", "New"], ["removed", "Removed"]];
+  var state = { feed: FALLBACK, filter: "all", live: false };
+
+  function el(tag, style, text) {
+    var e = document.createElement(tag);
+    if (style) e.setAttribute("style", style);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function ago(iso) {
+    if (!iso) return "";
+    var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+    if (s < 60) return Math.round(s) + "s ago";
+    if (s < 3600) return Math.round(s / 60) + "m ago";
+    if (s < 86400) return Math.round(s / 3600) + "h ago";
+    var d = new Date(iso);
+    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ", " +
+           d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  }
+
+  function renderTabs() {
+    var box = document.getElementById("tabs");
+    if (!box) return;
+    box.textContent = "";
+    FILTERS.forEach(function (f) {
+      var on = f[0] === state.filter;
+      var b = el("button", "height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid " + (on ? "#16150F" : "#E4DED4") +
+        "; background: " + (on ? "#16150F" : "#FFFFFF") + "; color: " + (on ? "#FFFFFF" : "#4A4740") +
+        "; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer", f[1]);
+      b.type = "button";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.onclick = function () { state.filter = f[0]; renderTabs(); renderEvents(); };
+      box.appendChild(b);
+    });
+  }
+
+  function renderEvents() {
+    var box = document.getElementById("events");
+    if (!box) return;
+    box.textContent = "";
+    var list = (state.feed.events || []).filter(function (e) { return state.filter === "all" || e.kind === state.filter; }).slice(0, 6);
+    if (!list.length) {
+      box.appendChild(el("div", "padding: 28px 22px; font-size: 15px; color: #8A857C", "No changes in this view yet. The bot is watching."));
+      return;
+    }
+    list.forEach(function (e, i) {
+      var k = KIND[e.kind] || KIND["new"];
+      var row = el("div", "display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 16px 22px; border-bottom: 1px solid #F4F0EA; opacity: " + (1 - i * 0.12));
+      row.className = "ev-enter";
+      row.style.animationDelay = (i * 0.05) + "s";
+      row.appendChild(el("span", "font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: .6px; color: " + k.fg + "; background: " + k.bg + "; padding: 5px 10px; border-radius: 999px; width: 92px; text-align: center", k.label));
+      var mid = el("span", "flex: 1 1 280px; min-width: 0");
+      mid.appendChild(el("span", "display: block; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #16150F; overflow-wrap: anywhere; text-decoration: " + (e.kind === "removed" ? "line-through" : "none"), e.model));
+      mid.appendChild(el("span", "display: block; margin-top: 3px; font-size: 13px; color: #8A857C", e.detail || ""));
+      row.appendChild(mid);
+      row.appendChild(el("span", "font-size: 13px; color: #8A857C", (e.provider_name || e.provider) + " · " + ago(e.ts)));
+      box.appendChild(row);
+    });
+  }
+
+  function renderCoverage() {
+    var body = document.getElementById("coverage-rows");
+    if (!body) return;
+    body.textContent = "";
+    var provs = state.feed.providers || [];
+    var total = 0;
+    provs.forEach(function (p) {
+      total += p.models || 0;
+      var tr = el("tr", "border-top: 1px solid #F4F0EA");
+      tr.appendChild(el("td", "padding: 14px 20px; font-weight: 600", p.name));
+      tr.appendChild(el("td", "padding: 14px 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C5850", p.source || ""));
+      tr.appendChild(el("td", "padding: 14px 20px; color: #5C5850", p.last_checked ? ago(p.last_checked) : "Every 30s"));
+      var m = el("td", "padding: 14px 20px; white-space: nowrap");
+      m.appendChild(el("span", "font-size: 12px; font-weight: 600; color: #1F7A43; background: #E8F5EC; padding: 4px 10px; border-radius: 999px", "Live"));
+      m.appendChild(el("span", "margin-left: 10px; font-size: 14px; color: #5C5850", (p.models || 0).toLocaleString() + " models"));
+      tr.appendChild(m);
+      ["Next", "Next"].forEach(function (t) {
+        var c = el("td", "padding: 14px 20px");
+        c.appendChild(el("span", "font-size: 12px; font-weight: 600; color: #A4441F; background: #FCEEE7; padding: 4px 10px; border-radius: 999px", t));
+        tr.appendChild(c);
+      });
+      body.appendChild(tr);
+    });
+    var pc = document.getElementById("prov-count"); if (pc && provs.length) pc.textContent = provs.length;
+    var mc = document.getElementById("model-count"); if (mc && total) mc.textContent = total.toLocaleString();
+  }
+
+  function renderStatus() {
+    var s = document.getElementById("feed-status");
+    if (!s) return;
+    s.textContent = state.live && state.feed.updated_at
+      ? "Live from the V1Model bot · updated " + ago(state.feed.updated_at) + ". Price and outage alerts are coming next."
+      : "Showing recent changes. Live updates appear here once the bot publishes.";
+  }
+
+  function renderAll() { renderTabs(); renderEvents(); renderCoverage(); renderStatus(); }
+
+  function load() {
+    fetch("feed.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (data) { state.feed = data; state.live = true; renderAll(); })
+      .catch(function () { renderAll(); });
+  }
+
+  var count = 30;
+  setInterval(function () {
+    count = count <= 1 ? 30 : count - 1;
+    var cs = document.querySelectorAll(".countdown");
+    for (var i = 0; i < cs.length; i++) cs[i].textContent = count;
+    if (count % 10 === 0) { renderEvents(); renderStatus(); } // keep "x ago" fresh
+  }, 1000);
+
+  var forms = document.querySelectorAll("form.signup");
+  for (var i = 0; i < forms.length; i++) {
+    forms[i].addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var b = this.querySelector("button");
+      if (b) b.textContent = "Signups open soon";
+    });
+  }
+
+  renderAll();
+  load();
+  setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>
