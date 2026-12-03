@@ -2,6 +2,9 @@
 // The publishable key is meant to be public: every table is protected by Row Level Security.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+// Clean URLs: show /models instead of /models.html (old links keep working)
+if (/\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
+
 const SUPABASE_URL = "https://mqcpmuqjjapdmidzayef.supabase.co";
 const SUPABASE_KEY = "sb_publishable_krrg7pnwrLLIOFts74HzUA_OzaZz90S";
 
@@ -96,7 +99,7 @@ function renderAuthSlot() {
   slot.textContent = "";
   if (currentUser) {
     slot.append(
-      el("a", { href: "lists.html", class: "primary" }, "My lists"),
+      el("a", { href: "/lists", class: "primary" }, "My lists"),
       el("button", { type: "button", onclick: async () => { await sb.auth.signOut(); toast("Signed out"); } }, "Sign out"),
     );
   } else {
@@ -126,7 +129,7 @@ export function openSignIn(message) {
         status.textContent = "Sending…";
         const { error } = await sb.auth.signInWithOtp({
           email: email.value.trim(),
-          options: { emailRedirectTo: location.origin + "/lists.html" },
+          options: { emailRedirectTo: location.origin + "/lists" },
         });
         submit.disabled = false;
         status.textContent = error ? "Couldn't send the link: " + error.message
@@ -183,4 +186,4 @@ sb.auth.onAuthStateChange((_event, session) => {
 
 // Used by the homepage's email forms: send a sign-in link (creates the account on first use).
 window.v1SignIn = (email) =>
-  sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + "/lists.html" } });
+  sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + "/lists" } });
