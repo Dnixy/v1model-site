@@ -25,6 +25,16 @@ export function el(tag, attrs, ...kids) {
   return e;
 }
 
+// Provider logos live in /logos/<key>.png (transparent, square). Unknown providers just show the name.
+const LOGO_KEYS = new Set(["openai", "anthropic", "google", "xai", "mistral", "deepseek", "cohere", "moonshot", "groq", "openrouter"]);
+export function provLogo(key, size = 18) {
+  if (!LOGO_KEYS.has(key)) return null;
+  return el("img", { class: "plogo", src: `/logos/${key}.png`, alt: "", width: size, height: size, style: `width:${size}px;height:${size}px`, decoding: "async" });
+}
+export function provLabel(key, name, size) {
+  return el("span", { class: "prov" }, provLogo(key, size), name || key);
+}
+
 export function ago(iso) {
   if (!iso) return "";
   const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
