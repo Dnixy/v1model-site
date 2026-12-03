@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T03:50:08Z",
+ "updated_at": "2026-12-03T03:54:34Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,73 +7,81 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 737,
-   "last_checked": "2026-12-03T03:50:04Z"
+   "last_checked": "2026-12-03T03:54:30Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-03T03:50:05Z"
+   "last_checked": "2026-12-03T03:54:31Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-03T03:50:05Z"
+   "last_checked": "2026-12-03T03:54:31Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 67,
-   "last_checked": "2026-12-03T03:50:05Z"
+   "last_checked": "2026-12-03T03:54:31Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-03T03:50:06Z"
+   "last_checked": "2026-12-03T03:54:32Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-03T03:50:06Z"
+   "last_checked": "2026-12-03T03:54:32Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-03T03:50:07Z"
+   "last_checked": "2026-12-03T03:54:33Z"
   },
   {
    "key": "cohere",
    "name": "Cohere",
    "source": "api.cohere.com/v1/models",
    "models": 37,
-   "last_checked": "2026-12-03T03:50:07Z"
+   "last_checked": "2026-12-03T03:54:33Z"
   },
   {
    "key": "moonshot",
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-03T03:50:08Z"
+   "last_checked": "2026-12-03T03:54:34Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-03T03:50:08Z"
+   "last_checked": "2026-12-03T03:54:34Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-03T03:54:29Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "qwen/qwen3.5-9b",
+   "detail": "Input $0.09 \u2192 $0.08 (\u22122%) \u00b7 Output $0.12 \u2192 $0.12 (\u22122%) per 1M"
+  },
   {
    "ts": "2026-12-01T18:16:00Z",
    "kind": "new",
