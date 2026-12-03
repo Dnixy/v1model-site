@@ -101,7 +101,7 @@
 <footer class="v1-footer"><div class="wrap"><span>© 2026 V1Model. Independent. Not affiliated with any AI provider.</span><span><a href="https://x.com/v1models">@v1models on X</a></span></div></footer>
 
 <script type="module">
-import { sb, el, ago, fmtDate, describe, onUser, openSignIn, getLists, getItems, removeItem, toast } from "./app.js";
+import { sb, el, ago, fmtDate, describe, onUser, openSignIn, getLists, getItems, removeItem, toast, provLogo, provLabel } from "./app.js";
 
 const $ = (id) => document.getElementById(id);
 let me = null, lists = [], items = [], current = null, models = new Map(), deleteArmed = false;
@@ -169,7 +169,7 @@ function renderItems() {
     const desc = m ? describe(m.details) : "";
     body.append(el("tr", {},
       el("td", {}, el("span", { class: "id" + (m && m.removed_at ? " removed-id" : "") }, it.model_id), desc ? el("span", { class: "sub" }, desc) : null),
-      el("td", {}, names[it.provider] || it.provider),
+      el("td", {}, provLabel(it.provider, names[it.provider])),
       el("td", {}, status),
       el("td", { class: "muted" }, ago(it.added_at)),
       el("td", {}, el("button", { type: "button", class: "row-x", "aria-label": "Remove " + it.model_id + " from this list",
@@ -200,7 +200,7 @@ async function renderEvents() {
     box.append(el("div", { class: "ev" },
       el("span", { class: "pill " + cls, style: "min-width: 78px; justify-content: center" }, e.kind.toUpperCase()),
       el("span", { class: "id mono", style: "flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere" }, e.model_id),
-      el("span", { class: "faint", style: "font-size: 13px" }, (e.provider_name || e.provider) + " · " + ago(e.ts))));
+      el("span", { class: "faint prov", style: "font-size: 13px; gap: 7px" }, provLogo(e.provider, 16), (e.provider_name || e.provider) + " · " + ago(e.ts))));
   }
 }
 
