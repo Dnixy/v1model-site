@@ -17,6 +17,7 @@
     <nav class="v1-nav">
       <a href="/#feed">Live feed</a>
       <a href="/models" class="active">All models</a>
+      <a href="/prices">Price history</a>
       <a href="/lists">My lists</a>
       <a href="/#pricing">Pricing</a>
       <span id="auth-slot"></span>
@@ -120,7 +121,8 @@ function render() {
     const desc = describe(m.details);
     body.append(el("tr", {},
       el("td", {}, star),
-      el("td", {}, el("span", { class: "id" + (m.removed_at ? " removed-id" : "") }, m.model_id), desc ? el("span", { class: "sub" }, desc) : null),
+      el("td", {}, el("span", { class: "id" + (m.removed_at ? " removed-id" : "") }, m.model_id), desc ? el("span", { class: "sub" }, desc, m.provider === "openrouter" && m.details && m.details.price_in != null && m.details.price_in >= 0
+        ? [" · ", el("a", { href: "/prices?m=" + encodeURIComponent(m.model_id), style: "color: var(--clay-d)" }, "Price history")] : null) : null),
       el("td", {}, provLabel(m.provider, names[m.provider])),
       el("td", { class: "muted" }, fmtDate(m.first_seen)),
       el("td", {}, m.removed_at ? el("span", { class: "pill removed" }, "Removed " + ago(m.removed_at)) : el("span", { class: "pill live" }, "Live")),
