@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI model price history · V1Model</title>
+<meta name="description" content="Input and output prices for every AI model, with every price and context window change recorded. Updated every 30 seconds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFF8F4'/%3E%3Cpath d='M30 12h8L30 52h-8z' fill='%23D9643A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=564c0d4bc9">
+<style>
+main.wrap { padding-top: 56px; padding-bottom: 96px; }
+[hidden] { display: none !important; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.stat { padding: 20px 22px; }
+.stat .label { font-size: 13px; color: var(--faint); font-weight: 500; }
+.stat .num { margin-top: 8px; font-family: Lora, serif; font-size: 34px; font-weight: 600; letter-spacing: -.6px; line-height: 1.05; }
+.stat .sub { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.stat.green .num { color: var(--green); } .stat.red .num { color: var(--red); }
+@media (max-width: 600px) { .stat { padding: 16px; } .stat .num { font-size: 26px; } }
+
+.sect { padding: 24px; margin-top: 14px; }
+.sect h2 { margin: 0; font-family: Lora, serif; font-size: 24px; letter-spacing: -.4px; }
+.sect .hint { margin: 4px 0 0; font-size: 14px; color: var(--faint); }
+.changes { margin: 14px 0 0; padding: 0; list-style: none; }
+.changes li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 0; border-top: 1px solid var(--line2); cursor: pointer; }
+.changes li:first-child { border-top: 0; }
+.changes li:hover .mid .id { color: var(--clay-d); }
+.changes .tag { width: 92px; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .5px; }
+.changes .mid { flex: 1 1 320px; min-width: 0; }
+.changes .id { display: block; font-family: 'JetBrains Mono', monospace; font-size: 14px; overflow-wrap: anywhere; }
+.changes .det { display: block; margin-top: 3px; font-size: 13px; color: var(--muted); }
+.changes .when { font-size: 13px; color: var(--faint); white-space: nowrap; }
+.pill.drop { color: var(--green); background: var(--green-bg); }
+.pill.up { color: var(--red); background: var(--red-bg); }
+.pill.ctx { color: #2F4A9A; background: #E9EEFB; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+.toolbar .field { flex: 1 1 280px; max-width: 460px; }
+.toolbar select.field { flex: 0 0 auto; width: auto; padding-right: 36px; }
+table.v1 td.num, table.v1 th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.v1 tbody tr { cursor: pointer; }
+table.v1 tbody tr:hover td { background: #FDFBF8; }
+.delta { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.delta.drop { color: var(--green); } .delta.up { color: var(--red); } .delta.ctx { color: #2F4A9A; }
+.more { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--faint); }
+.source { margin-top: 14px; font-size: 13px; color: var(--faint); line-height: 1.6; }
+
+/* model panel */
+.scrim { position: fixed; inset: 0; background: rgba(22,21,15,.3); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(580px, 100vw); background: #fff; z-index: 41; overflow-y: auto;
+  transform: translateX(104%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
+.panel.open { transform: none; visibility: visible; transition: transform .25s ease; box-shadow: -30px 0 80px -40px rgba(22,21,15,.5); }
+.panel .inner { padding: 28px 28px 60px; }
+.panel .x { float: right; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 20px; cursor: pointer; color: var(--muted); }
+.panel h2 { margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 20px; overflow-wrap: anywhere; padding-right: 50px; line-height: 1.35; }
+.panel .name { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.nowgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
+.now { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.now .label { font-size: 12px; color: var(--faint); }
+.now .v { margin-top: 6px; font-family: Lora, serif; font-size: 26px; font-weight: 600; letter-spacing: -.4px; }
+.chartbox { margin-top: 22px; border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 10px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; background: var(--c); }
+.chart { display: block; width: 100%; height: auto; margin-top: 8px; }
+.block { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line2); }
+.block h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.hist { margin: 0; padding: 0; list-style: none; }
+.hist li { display: flex; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line2); font-size: 14px; line-height: 1.5; }
+.hist li:first-child { border-top: 0; }
+.hist time { flex: none; width: 112px; color: var(--faint); font-size: 13px; }
+.ext { display: inline-flex; margin-top: 18px; font-size: 14px; font-weight: 500; color: var(--clay-d); }
+</style>
+</head>
+<body>
+<header class="v1-header">
+  <div class="wrap">
+    <a href="/" class="v1-logo"><span>/</span>v1model</a>
+    <nav class="v1-nav">
+      <a href="/#feed">Live feed</a>
+      <a href="/models">All models</a>
+      <a href="/prices" class="active">Price history</a>
+      <a href="/lists">My lists</a>
+      <span id="auth-slot"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="eyebrow">PRICE HISTORY</p>
+  <h1 class="page">What every model costs, and every change.</h1>
+  <p class="lede">Input and output prices per 1M tokens for every model on OpenRouter, plus context window changes from all 10 providers. Checked every 30 seconds, and every change is kept.</p>
+
+  <section class="stats" id="stats" aria-label="Price change numbers"></section>
+
+  <section class="card sect">
+    <h2>Recent changes</h2>
+    <p class="hint" id="changes-hint">Price and context window changes, newest first.</p>
+    <ul class="changes" id="changes"><li class="faint" style="cursor: default">Loading…</li></ul>
+  </section>
+
+  <section class="card sect">
+    <h2>All prices</h2>
+    <p class="hint">Click a model to see its price history.</p>
+    <div class="toolbar">
+      <label for="q" style="position:absolute;left:-9999px">Search models</label>
+      <input id="q" class="field" type="search" placeholder="Search models, e.g. claude, gpt, gemini, llama" autocomplete="off">
+      <label for="sort" style="position:absolute;left:-9999px">Sort by</label>
+      <select id="sort" class="field">
+        <option value="changed">Recently changed first</option>
+        <option value="in-asc">Input price: low to high</option>
+        <option value="in-desc">Input price: high to low</option>
+        <option value="out-asc">Output price: low to high</option>
+        <option value="out-desc">Output price: high to low</option>
+        <option value="ctx-desc">Largest context first</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="chips" id="vendors" style="margin-top: 14px"></div>
+    <div class="tablebox" style="margin-top: 16px">
+      <table class="v1">
+        <thead><tr><th>Model</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Context</th><th>Last change</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5" class="empty">Loading prices…</td></tr></tbody>
+      </table>
+    </div>
+    <div class="more"><span id="count"></span><button id="show-more" class="btn small" type="button" hidden>Show more</button></div>
+    <p class="source">Prices are list prices in US dollars as published by OpenRouter, which passes through each provider's own pricing for most models. Free means $0 for input and output.</p>
+  </section>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-id" aria-hidden="true">
+  <div class="inner">
+    <button class="x" id="p-close" type="button" aria-label="Close">×</button>
+    <p class="eyebrow" style="margin-bottom: 10px" id="p-vendor"></p>
+    <h2 id="p-id"></h2>
+    <p class="name" id="p-name"></p>
+    <div class="nowgrid" id="p-now"></div>
+    <div class="chartbox">
+      <div class="legend" id="p-legend"></div>
+      <svg class="chart" id="p-chart" viewBox="0 0 520 220" role="img"></svg>
+    </div>
+    <div class="block">
+      <h3>History</h3>
+      <ul class="hist" id="p-hist"></ul>
+    </div>
+    <a class="ext" id="p-ext" target="_blank" rel="noopener">View on OpenRouter ↗</a>
+  </div>
+</aside>
+
+<script type="module">
+import { sb, el, ago, fmtDate, fetchAll, toast, provLogo } from "./app.js?v=a852d86143";
+
+const $ = (id) => document.getElementById(id);
+const PAGE = 100;
+// OpenRouter model IDs start with the lab's name; map it to our logos and display names
+const VENDORS = { openai: ["openai", "OpenAI"], anthropic: ["anthropic", "Anthropic"], google: ["google", "Google"],
+  "x-ai": ["xai", "xAI"], mistralai: ["mistral", "Mistral"], deepseek: ["deepseek", "DeepSeek"], cohere: ["cohere", "Cohere"],
+  moonshotai: ["moonshot", "Moonshot"], "meta-llama": [null, "Meta"], qwen: [null, "Qwen"] };
+const PROVIDER_NAMES = { openrouter: "OpenRouter", openai: "OpenAI", anthropic: "Anthropic", google: "Google", xai: "xAI",
+  mistral: "Mistral", deepseek: "DeepSeek", cohere: "Cohere", moonshot: "Moonshot", groq: "Groq" };
+const CHIPS = ["openai", "anthropic", "google", "x-ai", "mistralai", "deepseek", "meta-llama", "qwen", "cohere", "moonshotai"];
+
+let models = [], changes = [], since = null, vendor = "all", shown = PAGE, current = null;
+const lastChange = new Map();   // "provider|model" -> newest change row
+
+// ---------- formatting ----------
+const num = (v) => (v === null || v === undefined || v === "" ? null : Number(v));
+function usd(v) {
+  v = num(v); if (v === null || v < 0) return "—";
+  if (v === 0) return "Free";
+  if (v < 0.01) return "$" + v.toFixed(4).replace(/0+$/, "");
+  const s = v.toFixed(2); return "$" + (s.endsWith(".00") ? s.slice(0, -3) : s);
+}
+const usdPlain = (v) => (num(v) === 0 ? "$0" : usd(v));
+function tokens(n) {
+  n = num(n); if (!n) return "—";
+  return n >= 1e6 ? +(n / 1e6).toFixed(2) + "M" : Math.round(n / 1000) + "K";
+}
+function pct(a, b) {
+  a = num(a); b = num(b); if (!a || b === null) return "";
+  const p = ((b - a) / a) * 100; if (Math.abs(p) < 0.5) return "";
+  return ` (${p > 0 ? "+" : "−"}${Math.abs(p).toFixed(0)}%)`;
+}
+function vendorOf(m) {
+  if (m.provider !== "openrouter") return [m.provider, PROVIDER_NAMES[m.provider] || m.provider];
+  const pre = m.model_id.split("/")[0];
+  const v = VENDORS[pre];
+  return [v ? v[0] : null, v ? v[1] : pre.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())];
+}
+// What kind of change is this row?
+function classify(r) {
+  const d = [];
+  for (const [a, b] of [[r.prev_price_in, r.price_in], [r.prev_price_out, r.price_out]])
+    if (num(a) !== null && num(b) !== null && num(a) !== num(b)) d.push(num(b) - num(a));
+  if (!d.length) return { kind: "ctx", label: "CONTEXT" };
+  if (d.every((x) => x < 0)) return { kind: "drop", label: "PRICE DROP" };
+  if (d.every((x) => x > 0)) return { kind: "up", label: "PRICE UP" };
+  return { kind: "ctx", label: "PRICE" };
+}
+function describeChange(r) {
+  const parts = [];
+  for (const [label, a, b] of [["Input", r.prev_price_in, r.price_in], ["Output", r.prev_price_out, r.price_out]])
+    if (num(a) !== null && num(b) !== null && num(a) !== num(b)) parts.push(`${label} ${usdPlain(a)} → ${usdPlain(b)}${pct(a, b)}`);
+  if (parts.length) parts[parts.length - 1] += " per 1M";
+  if (num(r.prev_context) !== null && num(r.context) !== null && num(r.prev_context) !== num(r.context))
+    parts.push(`Context ${tokens(r.prev_context)} → ${tokens(r.context)}`);
+  return parts.join(" · ");
+}
+function deltaLabel(r) {
+  const c = classify(r);
+  const main = num(r.prev_price_in) !== null && num(r.price_in) !== null && num(r.prev_price_in) !== num(r.price_in)
+    ? [r.prev_price_in, r.price_in] : [r.prev_price_out, r.price_out];
+  const p = c.kind === "ctx" ? (num(r.context) > num(r.prev_context) ? "Context ↑" : "Context ↓") : pct(main[0], main[1]).replace(/[()]/g, "").trim() || "Changed";
+  return el("span", { class: "delta " + c.kind }, (c.kind === "drop" ? "▼ " : c.kind === "up" ? "▲ " : "") + p,
+    el("span", { class: "faint", style: "font-weight: 400" }, " · " + ago(r.observed_at)));
+}
+
+// ---------- load ----------
+async function load() {
+  try {
+    const [m, ch, first] = await Promise.all([
+      fetchAll(() => sb.from("models").select("provider,model_id,name,details,first_seen").eq("provider", "openrouter").is("removed_at", null).order("model_id")),
+      fetchAll(() => sb.from("price_history").select("provider,model_id,observed_at,price_in,price_out,context,prev_price_in,prev_price_out,prev_context").eq("baseline", false).order("observed_at", { ascending: false })),
+      sb.from("price_history").select("observed_at").order("observed_at", { ascending: true }).limit(1),
+    ]);
+    models = m.filter((x) => x.details && num(x.details.price_in) !== null && num(x.details.price_in) >= 0);
+    changes = ch;
+    since = first.data && first.data[0] ? first.data[0].observed_at : null;
+  } catch (e) {
+    $("rows").replaceChildren(el("tr", {}, el("td", { colspan: "5", class: "empty" }, "Couldn't load prices. Try again in a moment.")));
+    return;
+  }
+  for (const r of changes) { const k = r.provider + "|" + r.model_id; if (!lastChange.has(k)) lastChange.set(k, r); }
+  renderStats(); renderChanges(); renderVendors(); render();
+  const q = new URLSearchParams(location.search);
+  if (q.get("m")) openModel(q.get("p") || "openrouter", q.get("m"));
+}
+
+// ---------- stats + recent changes ----------
+function stat(label, value, sub, tone) {
+  return el("div", { class: "card stat" + (tone ? " " + tone : "") }, el("div", { class: "label" }, label),
+    el("div", { class: "num" }, value), el("div", { class: "sub" }, sub));
+}
+function renderStats() {
+  const month = changes.filter((r) => new Date(r.observed_at) > Date.now() - 30 * 864e5);
+  const kinds = month.map(classify);
+  $("stats").replaceChildren(
+    stat("Models with prices", models.length.toLocaleString(), ((n) => `${n.toLocaleString()} ${n === 1 ? "is" : "are"} free`)(models.filter((m) => num(m.details.price_in) === 0 && num(m.details.price_out) === 0).length)),
+    stat("Changes, 30 days", month.length.toLocaleString(), "Price and context window"),
+    stat("Price drops", kinds.filter((k) => k.kind === "drop").length.toLocaleString(), "Last 30 days", "green"),
+    stat("Price increases", kinds.filter((k) => k.kind === "up").length.toLocaleString(), "Last 30 days", "red"),
+  );
+}
+function renderChanges() {
+  const recent = changes.slice(0, 12);
+  $("changes-hint").textContent = since
+    ? `Price and context window changes, newest first. Tracking since ${fmtDate(since)}.`
+    : "Price and context window changes, newest first.";
+  if (!recent.length) {
+    $("changes").replaceChildren(el("li", { class: "faint", style: "cursor: default" },
+      since ? `No changes yet. We've been tracking since ${fmtDate(since)}, and changes show up here within a minute.` : "No changes yet."));
+    return;
+  }
+  $("changes").replaceChildren(...recent.map((r) => {
+    const c = classify(r), [logoKey, vname] = vendorOf(r);
+    return el("li", { onclick: () => openModel(r.provider, r.model_id), tabindex: "0", onkeydown: (e) => { if (e.key === "Enter") openModel(r.provider, r.model_id); } },
+      el("span", { class: "pill tag " + c.kind }, c.label),
+      el("span", { class: "mid" }, el("span", { class: "id" }, r.model_id), el("span", { class: "det" }, describeChange(r))),
+      el("span", { class: "when prov", style: "gap: 7px" }, provLogo(logoKey, 16), vname + " · " + ago(r.observed_at)));
+  }));
+}
+
+// ---------- table ----------
+function renderVendors() {
+  const count = (pre) => models.filter((m) => m.model_id.startsWith(pre + "/")).length;
+  const known = new Set(CHIPS);
+  const chips = [["all", "All", models.length, null]]
+    .concat(CHIPS.map((pre) => [pre, VENDORS[pre][1], count(pre), VENDORS[pre][0]]).filter((c) => c[2] > 0))
+    .concat([["other", "Others", models.filter((m) => !known.has(m.model_id.split("/")[0])).length, null]]);
+  $("vendors").replaceChildren(...chips.map(([k, label, n, logo]) => el("button", {
+    type: "button", class: "chip", "aria-pressed": String(k === vendor),
+    onclick: () => { vendor = k; shown = PAGE; renderVendors(); render(); },
+  }, logo ? provLogo(logo, 16) : null, label, el("span", { class: "n" }, n.toLocaleString()))));
+}
+function filtered() {
+  const q = $("q").value.trim().toLowerCase();
+  const pre = (m) => m.model_id.split("/")[0];
+  let list = models.filter((m) =>
+    (vendor === "all" || (vendor === "other" ? !CHIPS.includes(pre(m)) : pre(m) === vendor)) &&
+    (!q || m.model_id.toLowerCase().includes(q) || (m.name || "").toLowerCase().includes(q)));
+  const d = (m, f) => num(m.details[f]);
+  const lc = (m) => lastChange.get("openrouter|" + m.model_id);
+  const by = {
+    "changed": (a, b) => ((lc(b) ? +new Date(lc(b).observed_at) : 0) - (lc(a) ? +new Date(lc(a).observed_at) : 0)) || a.model_id.localeCompare(b.model_id),
+    "in-asc": (a, b) => d(a, "price_in") - d(b, "price_in"), "in-desc": (a, b) => d(b, "price_in") - d(a, "price_in"),
+    "out-asc": (a, b) => (d(a, "price_out") ?? 0) - (d(b, "price_out") ?? 0), "out-desc": (a, b) => (d(b, "price_out") ?? 0) - (d(a, "price_out") ?? 0),
+    "ctx-desc": (a, b) => (d(b, "context") ?? 0) - (d(a, "context") ?? 0), "name": (a, b) => a.model_id.localeCompare(b.model_id),
+  }[$("sort").value];
+  return list.sort(by);
+}
+function render() {
+  const list = filtered();
+  const rows = list.slice(0, shown).map((m) => {
+    const lc = lastChange.get("openrouter|" + m.model_id);
+    const name = m.name && m.name.toLowerCase() !== m.model_id.toLowerCase() ? m.name : "";
+    return el("tr", { onclick: () => openModel("openrouter", m.model_id) },
+      el("td", {}, el("span", { class: "id" }, m.model_id), name ? el("span", { class: "sub" }, name) : null),
+      el("td", { class: "num" }, usd(m.details.price_in)),
+      el("td", { class: "num" }, usd(m.details.price_out)),
+      el("td", { class: "num muted" }, tokens(m.details.context)),
+      el("td", {}, lc ? deltaLabel(lc) : el("span", { class: "faint", style: "font-size: 13px" }, "No change")));
+  });
+  $("rows").replaceChildren(...(rows.length ? rows : [el("tr", {}, el("td", { colspan: "5", class: "empty" }, "No models match."))]));
+  $("count").textContent = `Showing ${Math.min(shown, list.length).toLocaleString()} of ${list.length.toLocaleString()}`;
+  $("show-more").hidden = shown >= list.length;
+}
+$("show-more").onclick = () => { shown += PAGE; render(); };
+let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { shown = PAGE; render(); }, 150); });
+$("sort").onchange = () => { shown = PAGE; render(); };
+
+// ---------- model panel ----------
+async function openModel(provider, modelId) {
+  current = provider + "|" + modelId;
+  const m = provider === "openrouter" ? models.find((x) => x.model_id === modelId) : null;
+  const [logoKey, vname] = vendorOf({ provider, model_id: modelId });
+  $("p-vendor").replaceChildren(el("span", { class: "prov", style: "gap: 8px" }, provLogo(logoKey, 16), vname.toUpperCase()));
+  $("p-id").textContent = modelId;
+  $("p-name").textContent = m && m.name && m.name.toLowerCase() !== modelId.toLowerCase() ? m.name : "";
+  $("p-ext").hidden = provider !== "openrouter";
+  $("p-ext").href = "https://openrouter.ai/" + modelId;
+  $("p-now").replaceChildren(); $("p-hist").replaceChildren(el("li", { class: "faint" }, "Loading…"));
+  $("p-chart").replaceChildren(); $("p-legend").replaceChildren();
+  $("panel").inert = false; $("panel").classList.add("open"); $("scrim").classList.add("open"); $("panel").setAttribute("aria-hidden", "false");
+  history.replaceState(null, "", "?m=" + encodeURIComponent(modelId) + (provider !== "openrouter" ? "&p=" + provider : ""));
+  setTimeout(() => $("p-close").focus(), 50);
+
+  const { data, error } = await sb.from("price_history")
+    .select("observed_at,price_in,price_out,context,prev_price_in,prev_price_out,prev_context,baseline")
+    .eq("provider", provider).eq("model_id", modelId).order("observed_at", { ascending: true });
+  if (current !== provider + "|" + modelId) return;
+  if (error) { $("p-hist").replaceChildren(el("li", { class: "faint" }, "Couldn't load the history.")); return; }
+  const rows = data || [];
+  const last = rows[rows.length - 1] || (m ? { price_in: m.details.price_in, price_out: m.details.price_out, context: m.details.context } : {});
+  const tile = (label, v) => el("div", { class: "now" }, el("div", { class: "label" }, label), el("div", { class: "v" }, v));
+  $("p-now").replaceChildren(tile("Input / 1M", usd(last.price_in)), tile("Output / 1M", usd(last.price_out)), tile("Context", tokens(last.context)));
+  drawChart(rows);
+  const items = rows.slice().reverse().map((r) => el("li", {},
+    el("time", { datetime: r.observed_at }, fmtDate(r.observed_at)),
+    el("span", {}, r.baseline
+      ? `Tracking started · ${[num(r.price_in) !== null ? "Input " + usdPlain(r.price_in) : "", num(r.price_out) !== null ? "Output " + usdPlain(r.price_out) + " per 1M" : "", num(r.context) ? tokens(r.context) + " context" : ""].filter(Boolean).join(" · ")}`
+      : describeChange(r))));
+  $("p-hist").replaceChildren(...(items.length ? items : [el("li", { class: "faint" }, "We haven't recorded this model yet.")]));
+}
+
+function drawChart(rows) {
+  const svg = $("p-chart"), NS = "http://www.w3.org/2000/svg";
+  const small = svg.getBoundingClientRect().width < 420;   // phones: bigger labels, since the chart is scaled down
+  const FS = small ? 17 : 11, W = 520, H = 220, L = small ? 70 : 52, R = 12, T = 12, B = small ? 34 : 28;
+  const priced = rows.some((r) => num(r.price_in) !== null || num(r.price_out) !== null);
+  const series = priced
+    ? [["price_in", "Input", "#D9643A"], ["price_out", "Output", "#16150F"]]
+    : [["context", "Context window", "#2F4A9A"]];
+  const fmt = priced ? usdPlain : tokens;
+  const mk = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  svg.replaceChildren();
+  $("p-legend").replaceChildren(...series.map(([, label, c]) => el("span", { style: `--c: ${c}` }, label)));
+  if (!rows.length) { svg.append(mk("text", { x: W / 2, y: H / 2, "text-anchor": "middle", fill: "#8A857C", "font-size": 13 }, "No data yet")); return; }
+  const t0 = +new Date(rows[0].observed_at), t1 = Math.max(Date.now(), t0 + 864e5);
+  const vals = rows.flatMap((r) => series.map(([f]) => num(r[f]))).filter((v) => v !== null);
+  const nice = (v) => { const e = Math.pow(10, Math.floor(Math.log10(v))), f = v / e;
+    return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; };   // round the top of the axis to 1/2/2.5/5/10
+  const vmax = nice(Math.max(...vals, 0) * 1.08 || 1);
+  const tick = (v) => (v === 0 ? (priced ? "$0" : "0") : fmt(v));
+  const x = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - R), y = (v) => T + (1 - v / vmax) * (H - T - B);
+  for (const f of [0, 0.5, 1]) {   // light grid with three labels
+    const v = vmax * f;
+    svg.append(mk("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "#F1ECE4" }));
+    svg.append(mk("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end", fill: "#8A857C", "font-size": FS }, tick(v)));
+  }
+  svg.append(mk("text", { x: L, y: H - 8, fill: "#8A857C", "font-size": FS }, fmtDate(rows[0].observed_at)));
+  svg.append(mk("text", { x: W - R, y: H - 8, "text-anchor": "end", fill: "#8A857C", "font-size": FS }, "Now"));
+  for (const [f, label, c] of series) {   // step line: a price holds until the next change
+    const pts = rows.filter((r) => num(r[f]) !== null);
+    if (!pts.length) continue;
+    let d = `M${x(+new Date(pts[0].observed_at))},${y(num(pts[0][f]))}`;
+    for (let i = 1; i < pts.length; i++) d += ` H${x(+new Date(pts[i].observed_at))} V${y(num(pts[i][f]))}`;
+    d += ` H${x(t1)}`;
+    svg.append(mk("path", { d, fill: "none", stroke: c, "stroke-width": 2.5, "stroke-linejoin": "round" }));
+    for (const p of pts) svg.append(mk("circle", { cx: x(+new Date(p.observed_at)), cy: y(num(p[f])), r: 3.5, fill: c }));
+  }
+  const lastRow = rows[rows.length - 1];
+  svg.setAttribute("aria-label", series.map(([f, label]) => `${label} ${fmt(lastRow[f])}`).join(", ") + ` now. ${rows.length - 1} change${rows.length === 2 ? "" : "s"} since ${fmtDate(rows[0].observed_at)}.`);
+}
+
+function closePanel() {
+  $("panel").classList.remove("open"); $("scrim").classList.remove("open"); $("panel").setAttribute("aria-hidden", "true");
+  $("panel").inert = true; current = null;
+  history.replaceState(null, "", location.pathname);
+}
+$("p-close").onclick = closePanel; $("scrim").onclick = closePanel;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current) closePanel(); });
+$("panel").inert = true;
+
+load();
+</script>
+</body>
+</html>
