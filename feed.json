@@ -1,79 +1,87 @@
 {
- "updated_at": "2026-12-03T04:02:24Z",
+ "updated_at": "2026-12-03T04:09:05Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 738,
-   "last_checked": "2026-12-03T04:02:21Z"
+   "models": 737,
+   "last_checked": "2026-12-03T04:09:01Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-03T04:02:21Z"
+   "last_checked": "2026-12-03T04:09:02Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-03T04:02:22Z"
+   "last_checked": "2026-12-03T04:09:02Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 67,
-   "last_checked": "2026-12-03T04:02:22Z"
+   "last_checked": "2026-12-03T04:09:02Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-03T04:02:22Z"
+   "last_checked": "2026-12-03T04:09:02Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-03T04:02:23Z"
+   "last_checked": "2026-12-03T04:09:03Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-03T04:02:23Z"
+   "last_checked": "2026-12-03T04:09:03Z"
   },
   {
    "key": "cohere",
    "name": "Cohere",
    "source": "api.cohere.com/v1/models",
    "models": 37,
-   "last_checked": "2026-12-03T04:02:24Z"
+   "last_checked": "2026-12-03T04:09:04Z"
   },
   {
    "key": "moonshot",
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-03T04:02:24Z"
+   "last_checked": "2026-12-03T04:09:04Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-03T04:02:24Z"
+   "last_checked": "2026-12-03T04:09:05Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-03T04:09:00Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "stepfun/step-5-preview",
+   "detail": "StepFun: Step 5 Preview \u00b7 262K context \u00b7 $1 in / $2.7 out per 1M \u00b7 Vision \u00b7 Live since Oct 2026 (1 month)"
+  },
   {
    "ts": "2026-12-03T04:02:20Z",
    "kind": "new",
