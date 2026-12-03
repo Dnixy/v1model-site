@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All AI models · V1Model</title>
+<meta name="description" content="Every model from OpenAI, Anthropic, Google, xAI, Mistral, DeepSeek, Cohere, Moonshot, Groq and OpenRouter, updated every 30 seconds.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFF8F4'/%3E%3Cpath d='M30 12h8L30 52h-8z' fill='%23D9643A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="v1-header">
+  <div class="wrap">
+    <a href="index.html" class="v1-logo"><span>/</span>v1model</a>
+    <nav class="v1-nav">
+      <a href="index.html#feed">Live feed</a>
+      <a href="models.html" class="active">All models</a>
+      <a href="lists.html">My lists</a>
+      <a href="index.html#pricing">Pricing</a>
+      <span id="auth-slot"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top: 56px">
+  <p class="eyebrow">ALL MODELS</p>
+  <h1 class="page">Every model, every provider.</h1>
+  <p class="lede">Straight from each provider's official API, checked every 30 seconds. Star a model to add it to your list and get told when it changes.</p>
+
+  <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+    <div style="flex: 1 1 320px; min-width: 0">
+      <label for="q" class="sr">Search models</label>
+      <input id="q" class="field" type="search" placeholder="Search models, e.g. gpt, claude, gemini, llama">
+    </div>
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted)">
+      <input id="show-removed" type="checkbox"> Show removed
+    </label>
+    <div id="list-picker" style="display: none; align-items: center; gap: 8px; font-size: 14px; color: var(--muted)">
+      <label for="list-select">Adding to</label>
+      <select id="list-select" class="field" style="height: 40px; width: auto; padding: 0 12px"></select>
+    </div>
+  </div>
+  <div id="chips" class="chips" style="margin-top: 16px"></div>
+
+  <p id="summary" class="faint" style="margin: 20px 0 10px; font-size: 14px">Loading models…</p>
+  <div class="tablebox">
+    <table class="v1">
+      <thead><tr><th style="width: 54px"></th><th>Model</th><th>Provider</th><th>First seen</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div style="margin-top: 16px; text-align: center"><button id="more" class="btn" type="button" style="display: none">Show more</button></div>
+</main>
+
+<footer class="v1-footer"><div class="wrap"><span>© 2026 V1Model. Independent. Not affiliated with any AI provider.</span><span><a href="https://x.com/v1models">@v1models on X</a></span></div></footer>
+
+<script type="module">
+import { sb, el, ago, fmtDate, describe, fetchAll, onUser, user, openSignIn, getLists, getItems, addItem, removeItem, toast, STAR_SVG } from "./app.js";
+
+const PAGE = 100;
+let models = [], providers = [], filter = "all", shown = PAGE, loaded = false;
+let lists = [], activeList = null, starred = new Set(); // keys "provider|model_id" in the active list
+
+const $ = (id) => document.getElementById(id);
+const key = (p, m) => p + "|" + m;
+
+async function load() {
+  try {
+    const [p, m] = await Promise.all([
+      sb.from("providers").select("key,name,model_count,last_checked").order("name"),
+      fetchAll(() => sb.from("models").select("provider,model_id,name,details,first_seen,removed_at").order("first_seen", { ascending: false }).order("model_id")),
+    ]);
+    if (p.error) throw p.error;
+    providers = p.data;
+    models = m;
+    loaded = true;
+    renderChips();
+    render();
+  } catch (e) {
+    $("summary").textContent = "Couldn't load models right now. Please refresh in a minute.";
+    console.error(e);
+  }
+}
+
+function renderChips() {
+  const box = $("chips");
+  box.textContent = "";
+  const live = models.filter((m) => !m.removed_at);
+  const all = [{ key: "all", name: "All", n: live.length }].concat(
+    providers.map((p) => ({ key: p.key, name: p.name, n: live.filter((m) => m.provider === p.key).length })));
+  for (const c of all) {
+    box.append(el("button", { type: "button", class: "chip", "aria-pressed": String(c.key === filter),
+      onclick: () => { filter = c.key; shown = PAGE; renderChips(); render(); } }, c.name, el("span", { class: "n" }, c.n.toLocaleString())));
+  }
+}
+
+function filtered() {
+  const q = $("q").value.trim().toLowerCase();
+  const showRemoved = $("show-removed").checked;
+  return models.filter((m) =>
+    (filter === "all" || m.provider === filter) &&
+    (showRemoved || !m.removed_at) &&
+    (!q || m.model_id.toLowerCase().includes(q) || (m.name || "").toLowerCase().includes(q)));
+}
+
+function render() {
+  if (!loaded) return;
+  const list = filtered();
+  const names = Object.fromEntries(providers.map((p) => [p.key, p.name]));
+  const body = $("rows");
+  body.textContent = "";
+  for (const m of list.slice(0, shown)) {
+    const on = starred.has(key(m.provider, m.model_id));
+    const star = el("button", { type: "button", class: "star", "aria-pressed": String(on),
+      "aria-label": (on ? "Remove " : "Add ") + m.model_id + (on ? " from" : " to") + " your list",
+      onclick: () => toggle(m, star) });
+    star.innerHTML = STAR_SVG;
+    const desc = describe(m.details);
+    body.append(el("tr", {},
+      el("td", {}, star),
+      el("td", {}, el("span", { class: "id" + (m.removed_at ? " removed-id" : "") }, m.model_id), desc ? el("span", { class: "sub" }, desc) : null),
+      el("td", {}, names[m.provider] || m.provider),
+      el("td", { class: "muted" }, fmtDate(m.first_seen)),
+      el("td", {}, m.removed_at ? el("span", { class: "pill removed" }, "Removed " + ago(m.removed_at)) : el("span", { class: "pill live" }, "Live")),
+    ));
+  }
+  if (!list.length) body.append(el("tr", {}, el("td", { colspan: "5", class: "empty" }, "No models match.")));
+  $("summary").textContent = `${list.length.toLocaleString()} model${list.length === 1 ? "" : "s"}` +
+    (providers.length ? ` · last check ${ago(providers.map((p) => p.last_checked).filter(Boolean).sort().pop())}` : "");
+  $("more").style.display = list.length > shown ? "" : "none";
+}
+
+async function toggle(m, btn) {
+  if (!user()) return openSignIn("Sign in to save models to your lists. No password: we email you a link.");
+  if (!activeList) return toast("Your list is still loading…");
+  const k = key(m.provider, m.model_id);
+  const on = starred.has(k);
+  btn.disabled = true;
+  try {
+    if (on) { await removeItem(activeList, m.provider, m.model_id); starred.delete(k); toast("Removed from " + listName()); }
+    else { await addItem(activeList, m.provider, m.model_id); starred.add(k); toast("Added to " + listName()); }
+    btn.setAttribute("aria-pressed", String(!on));
+  } catch (e) { toast("Couldn't update your list"); console.error(e); }
+  btn.disabled = false;
+}
+
+const listName = () => (lists.find((l) => l.id === activeList) || {}).name || "your list";
+
+async function loadStarred() {
+  starred = new Set();
+  if (!activeList) return render();
+  const items = await getItems([activeList]);
+  items.forEach((i) => starred.add(key(i.provider, i.model_id)));
+  render();
+}
+
+onUser(async (u) => {
+  const picker = $("list-picker");
+  if (!u) { lists = []; activeList = null; starred = new Set(); picker.style.display = "none"; render(); return; }
+  try {
+    lists = await getLists();
+    activeList = lists[0] ? lists[0].id : null;
+    const sel = $("list-select");
+    sel.textContent = "";
+    lists.forEach((l) => sel.append(el("option", { value: l.id }, l.name)));
+    picker.style.display = lists.length > 1 ? "flex" : "none";
+    await loadStarred();
+  } catch (e) { console.error(e); }
+});
+
+$("list-select").addEventListener("change", (e) => { activeList = e.target.value; loadStarred(); });
+$("q").addEventListener("input", () => { shown = PAGE; render(); });
+$("show-removed").addEventListener("change", () => { shown = PAGE; render(); });
+$("more").addEventListener("click", () => { shown += PAGE; render(); });
+load();
+</script>
+</body>
+</html>
