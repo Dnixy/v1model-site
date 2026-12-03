@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · V1Model</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFF8F4'/%3E%3Cpath d='M30 12h8L30 52h-8z' fill='%23D9643A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=564c0d4bc9">
+<style>
+main.wrap { padding-top: 56px; padding-bottom: 96px; }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.gate { margin-top: 36px; padding: 40px; text-align: center; }
+.gate h2 { margin: 0; font-family: Lora, serif; font-size: 28px; letter-spacing: -.4px; }
+.gate p { margin: 10px auto 22px; max-width: 460px; color: var(--muted); line-height: 1.6; }
+[hidden] { display: none !important; }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 36px; }
+@media (max-width: 900px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .stat { padding: 16px; } .stat .num { font-size: 30px; } }
+.stat { padding: 20px 22px; }
+.stat .label { font-size: 13px; color: var(--faint); font-weight: 500; }
+.stat .num { margin-top: 8px; font-family: Lora, serif; font-size: 38px; font-weight: 600; letter-spacing: -.8px; line-height: 1; }
+.stat .sub { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.stat.clay .num { color: var(--clay-d); }
+.stat.red .num { color: var(--red); }
+
+.two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px; margin-top: 14px; }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.sect { padding: 24px; }
+.sect h2 { margin: 0; font-family: Lora, serif; font-size: 24px; letter-spacing: -.4px; }
+.sect .hint { margin: 4px 0 0; font-size: 14px; color: var(--faint); }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 132px; margin-top: 22px; padding-bottom: 2px; border-bottom: 1px solid var(--line); }
+.bars div { flex: 1; min-width: 3px; background: #F3C4AE; border-radius: 4px 4px 0 0; }
+.bars div.on { background: var(--clay); }
+.bars div:hover { background: var(--clay-d); }
+.axis { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--faint); }
+.top-models { margin: 16px 0 0; padding: 0; list-style: none; }
+.top-models li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line2); font-size: 14px; }
+.top-models li:first-child { border-top: 0; }
+.top-models .id { flex: 1; min-width: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; overflow-wrap: anywhere; }
+.top-models .n { font-size: 13px; color: var(--faint); white-space: nowrap; }
+
+.users-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 18px; }
+.toolbar .field { flex: 1 1 280px; max-width: 420px; }
+.who { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.who .em { font-weight: 600; overflow-wrap: anywhere; }
+.who .meta { font-size: 12px; color: var(--faint); }
+.pill.free { color: var(--muted); background: #F1EEE8; }
+.pill.pro { color: #A4441F; background: var(--clay-bg); }
+.pill.team { color: #fff; background: var(--ink); }
+.pill.expired { opacity: .55; text-decoration: line-through; }
+.pill.admin { color: #2F4A9A; background: #E9EEFB; }
+.pill.unconfirmed { color: #8A6410; background: #FBF3DC; }
+.more { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--faint); }
+
+.log { margin: 16px 0 0; padding: 0; list-style: none; }
+.log li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line2); font-size: 14px; line-height: 1.5; }
+.log li:first-child { border-top: 0; }
+.log time { flex: none; width: 128px; white-space: nowrap; color: var(--faint); font-size: 13px; }
+@media (max-width: 600px) { .log li { flex-direction: column; gap: 2px; } }
+
+/* manage panel */
+.scrim { position: fixed; inset: 0; background: rgba(22,21,15,.3); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.scrim.open { opacity: 1; pointer-events: auto; }
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(540px, 100vw); background: #fff; z-index: 41; overflow-y: auto;
+  transform: translateX(104%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
+.panel.open { transform: none; visibility: visible; transition: transform .25s ease; box-shadow: -30px 0 80px -40px rgba(22,21,15,.5); }
+.panel .inner { padding: 28px 28px 60px; }
+.panel .x { float: right; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 20px; cursor: pointer; color: var(--muted); }
+.panel h2 { margin: 0; font-family: Lora, serif; font-size: 26px; letter-spacing: -.4px; overflow-wrap: anywhere; padding-right: 50px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 18px 0 0; font-size: 14px; }
+.facts dt { color: var(--faint); } .facts dd { margin: 0; overflow-wrap: anywhere; }
+.copy { border: 0; background: none; color: var(--clay-d); font: inherit; font-size: 13px; cursor: pointer; padding: 0 0 0 6px; }
+.block { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line2); }
+.block h3 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: 999px; background: #F4F1EC; }
+.seg button { height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(22,21,15,.15); }
+.seg.status button[data-v="suspended"][aria-pressed="true"] { color: var(--red); }
+.form-row { margin-top: 16px; }
+.form-row label.lbl { display: block; font-size: 13px; color: var(--faint); margin-bottom: 6px; }
+.inline { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.inline .field { width: auto; flex: 0 1 200px; }
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink2); }
+.field:disabled { opacity: .5; }
+textarea.field { height: 96px; padding: 12px 16px; resize: vertical; line-height: 1.5; }
+.note { margin: 8px 0 0; font-size: 13px; color: var(--faint); line-height: 1.5; }
+.save-row { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.ulist { margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 6px 14px; }
+.ulist .name { display: flex; justify-content: space-between; padding: 10px 0 6px; font-weight: 600; font-size: 14px; }
+.ulist .item { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 6px 0; font-size: 13px; }
+.ulist .item .id { font-family: 'JetBrains Mono', monospace; overflow-wrap: anywhere; }
+.danger { margin-top: 26px; padding: 18px; border: 1px solid #F1CFCB; border-radius: 14px; background: #FFF9F8; }
+.danger h3 { margin: 0; color: var(--red); font-size: 15px; }
+.btn.red { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="v1-header">
+  <div class="wrap">
+    <a href="/" class="v1-logo"><span>/</span>v1model</a>
+    <nav class="v1-nav">
+      <a href="/#feed">Live feed</a>
+      <a href="/models">All models</a>
+      <a href="/lists">My lists</a>
+      <span id="auth-slot"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="top">
+    <div>
+      <p class="eyebrow">ADMIN</p>
+      <h1 class="page">Dashboard</h1>
+      <p class="lede">Accounts, plans and activity across V1Model.</p>
+    </div>
+    <button id="refresh" class="btn small" type="button" hidden>Refresh</button>
+  </div>
+
+  <div id="gate" class="card gate">
+    <h2 id="gate-title">Loading…</h2>
+    <p id="gate-text"></p>
+    <button id="gate-btn" class="btn clay" type="button" hidden>Sign in</button>
+  </div>
+
+  <div id="app" hidden>
+    <section class="stats" id="stats" aria-label="Key numbers"></section>
+
+    <div class="two">
+      <section class="card sect">
+        <h2>Sign-ups</h2>
+        <p class="hint" id="signup-hint">Last 30 days</p>
+        <div class="bars" id="bars" role="img"></div>
+        <div class="axis"><span id="axis-start"></span><span>Today</span></div>
+      </section>
+      <section class="card sect">
+        <h2>Most watched</h2>
+        <p class="hint">Models on the most people's lists</p>
+        <ul class="top-models" id="top-models"></ul>
+      </section>
+    </div>
+
+    <section class="card sect" style="margin-top: 14px">
+      <div class="users-head">
+        <div><h2>Users</h2><p class="hint">Click a user to change their plan or status.</p></div>
+      </div>
+      <div class="toolbar">
+        <label for="q" class="sr" style="position:absolute;left:-9999px">Search users</label>
+        <input id="q" class="field" type="search" placeholder="Search by email or user ID" autocomplete="off">
+        <div class="chips" id="filters"></div>
+      </div>
+      <div class="tablebox" style="margin-top: 16px">
+        <table class="v1">
+          <thead><tr><th>User</th><th>Plan</th><th>Status</th><th>Lists · models</th><th>Last sign-in</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="more"><span id="count"></span><button id="load-more" class="btn small" type="button" hidden>Load more</button></div>
+    </section>
+
+    <section class="card sect" style="margin-top: 14px">
+      <h2>Admin activity</h2>
+      <p class="hint">Every plan, status and account change, newest first.</p>
+      <ul class="log" id="log"></ul>
+    </section>
+  </div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="p-email" aria-hidden="true">
+  <div class="inner">
+    <button class="x" id="p-close" type="button" aria-label="Close">×</button>
+    <p class="eyebrow" style="margin-bottom: 8px">USER</p>
+    <h2 id="p-email"></h2>
+    <dl class="facts" id="p-facts"></dl>
+
+    <div class="block">
+      <h3>Plan</h3>
+      <div class="seg plan" id="p-plan" role="group" aria-label="Plan">
+        <button type="button" data-v="free">Free</button><button type="button" data-v="pro">Pro</button><button type="button" data-v="team">Team</button>
+      </div>
+      <div class="form-row" id="p-expiry-row">
+        <label class="lbl" for="p-expires">Plan ends</label>
+        <div class="inline">
+          <input id="p-expires" class="field" type="date">
+          <label class="check"><input id="p-noend" type="checkbox"> No end date</label>
+        </div>
+        <p class="note">After this day the account counts as Free again. Use an end date for trials and comped accounts.</p>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Status</h3>
+      <div class="seg status" id="p-status" role="group" aria-label="Status">
+        <button type="button" data-v="active">Active</button><button type="button" data-v="suspended">Suspended</button>
+      </div>
+      <p class="note">A suspended account can't sign in or open its lists. Nothing is deleted, and you can switch it back any time.</p>
+    </div>
+
+    <div class="block">
+      <h3><label for="p-notes">Private notes</label></h3>
+      <textarea id="p-notes" class="field" maxlength="2000" placeholder="Only admins see this. E.g. &quot;Comped Pro for beta feedback&quot;"></textarea>
+      <div class="save-row">
+        <button id="p-save" class="btn clay" type="button" disabled>Save changes</button>
+        <span id="p-saved" class="faint" style="font-size: 14px" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Lists</h3>
+      <div id="p-lists"><p class="faint" style="margin:0">Loading…</p></div>
+    </div>
+
+    <div class="block">
+      <h3>History</h3>
+      <ul class="log" id="p-log" style="margin-top: 0"></ul>
+    </div>
+
+    <div class="danger" id="p-danger">
+      <h3>Delete account</h3>
+      <p class="note">Removes the account, its lists and sign-in for good. This can't be undone. Type the user's email to confirm.</p>
+      <div class="inline" style="margin-top: 12px">
+        <label for="p-del-email" style="position:absolute;left:-9999px">Type the email to confirm</label>
+        <input id="p-del-email" class="field" type="email" placeholder="user@example.com" autocomplete="off" style="flex: 1 1 220px">
+        <button id="p-del" class="btn red small" type="button" disabled>Delete</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script type="module">
+import { sb, el, ago, fmtDate, toast, onUser, openSignIn, isAdmin, provLabel } from "./app.js?v=a852d86143";
+
+const PROVIDERS = { openai: "OpenAI", anthropic: "Anthropic", google: "Google", xai: "xAI", mistral: "Mistral", deepseek: "DeepSeek", cohere: "Cohere", moonshot: "Moonshot", groq: "Groq", openrouter: "OpenRouter" };
+
+const $ = (id) => document.getElementById(id);
+const PAGE = 50;
+const PLAN_NAMES = { free: "Free", pro: "Pro", team: "Team" };
+const FILTERS = [["all", "All"], ["free", "Free"], ["pro", "Pro"], ["team", "Team"], ["suspended", "Suspended"], ["admins", "Admins"]];
+let me = null, filter = "all", users = [], total = 0, searchTimer = null, current = null, draft = null;
+
+// ---------- access ----------
+function gate(title, text, button) {
+  $("app").hidden = true; $("refresh").hidden = true; $("gate").hidden = false;
+  $("gate-title").textContent = title;
+  $("gate-text").textContent = text || "";
+  $("gate-btn").hidden = !button;
+}
+$("gate-btn").onclick = () => openSignIn("Sign in with your admin email. We'll send you a link back to the dashboard.", "/admin");
+
+let sessionKnown = false;  // the first call happens before the saved session has loaded
+onUser(async (u) => {
+  if (!sessionKnown) { sessionKnown = true; if (!u) return; }
+  me = u;
+  if (!u) return gate("Admins only", "Sign in with an admin account to manage V1Model.", true);
+  gate("Checking access…");
+  if (!(await isAdmin())) return gate("Admins only", `You're signed in as ${u.email}, which isn't an admin account.`);
+  $("gate").hidden = true; $("app").hidden = false; $("refresh").hidden = false;
+  loadAll();
+});
+$("refresh").onclick = () => { loadAll(); toast("Refreshed"); };
+
+function loadAll() { loadStats(); loadUsers(true); loadLog(); }
+
+// ---------- numbers ----------
+function stat(label, value, sub, tone) {
+  return el("div", { class: "card stat" + (tone ? " " + tone : "") },
+    el("div", { class: "label" }, label), el("div", { class: "num" }, Number(value || 0).toLocaleString()), el("div", { class: "sub" }, sub || ""));
+}
+
+async function loadStats() {
+  const { data: s, error } = await sb.rpc("admin_stats");
+  if (error) { toast("Couldn't load stats: " + error.message); return; }
+  const paid = (s.pro || 0) + (s.team || 0);
+  $("stats").replaceChildren(
+    stat("Users", s.users, `${s.new_30d} joined in 30 days`),
+    stat("New this week", s.new_7d, "Sign-ups, last 7 days", "clay"),
+    stat("Active this week", s.active_7d, "Signed in, last 7 days"),
+    stat("Pro", s.pro, "Active Pro plans"),
+    stat("Team", s.team, "Active Team plans"),
+    stat("Paid plans", paid, paid ? `${Math.round((paid / Math.max(s.users, 1)) * 100)}% of users` : "None yet"),
+    stat("Watched models", s.watched, `${s.lists} lists · ${s.alerts_on} with alerts on`),
+    stat("Suspended", s.suspended, "Blocked accounts", s.suspended ? "red" : ""),
+  );
+  // 30 days of sign-ups, oldest first
+  const byDay = Object.fromEntries((s.signups || []).map((d) => [d.day, d.n]));
+  const days = [];
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i);
+    const key = d.toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    days.push({ key, label: d.toLocaleDateString(undefined, { month: "short", day: "numeric" }), n: byDay[key] || 0 });
+  }
+  const max = Math.max(1, ...days.map((d) => d.n));
+  $("bars").replaceChildren(...days.map((d) => el("div", {
+    class: d.n ? "on" : "", title: `${d.label}: ${d.n} sign-up${d.n === 1 ? "" : "s"}`,
+    style: `height: ${d.n ? Math.max(6, (d.n / max) * 100) : 2}%`,
+  })));
+  $("bars").setAttribute("aria-label", `Sign-ups per day for the last 30 days. Total ${s.new_30d}.`);
+  $("axis-start").textContent = days[0].label;
+  $("signup-hint").textContent = `Last 30 days · ${Number(s.new_30d).toLocaleString()} sign-up${s.new_30d === 1 ? "" : "s"}`;
+  const top = s.top_models || [];
+  $("top-models").replaceChildren(...(top.length ? top.map((m) => el("li", {},
+      provLabel(m.provider, PROVIDERS[m.provider] || m.provider, 18), el("span", { class: "id" }, m.model_id),
+      el("span", { class: "n" }, `${m.watchers} ${m.watchers === 1 ? "person" : "people"}`)))
+    : [el("li", { class: "faint" }, "No one has starred a model yet.")]));
+}
+
+// ---------- users ----------
+function planPill(u) {
+  const expired = u.plan !== "free" && u.plan_expires_at && new Date(u.plan_expires_at) < new Date();
+  const pill = el("span", { class: `pill ${u.plan}${expired ? " expired" : ""}` }, PLAN_NAMES[u.plan] || u.plan);
+  const sub = u.plan === "free" ? null
+    : expired ? el("span", { class: "sub" }, "Expired " + fmtDate(u.plan_expires_at))
+    : u.plan_expires_at ? el("span", { class: "sub" }, "Until " + fmtDate(u.plan_expires_at))
+    : el("span", { class: "sub" }, "No end date");
+  return [pill, sub];
+}
+
+function renderFilters() {
+  $("filters").replaceChildren(...FILTERS.map(([k, label]) => el("button", {
+    type: "button", class: "chip", "aria-pressed": String(k === filter),
+    onclick: () => { filter = k; renderFilters(); loadUsers(true); },
+  }, label)));
+}
+
+async function loadUsers(reset) {
+  if (reset) users = [];
+  const { data, error } = await sb.rpc("admin_list_users", { p_search: $("q").value.trim(), p_filter: filter, p_limit: PAGE, p_offset: users.length });
+  if (error) { toast("Couldn't load users: " + error.message); return; }
+  users = users.concat(data);
+  total = data.length ? Number(data[0].total) : (reset ? 0 : total);
+  renderUsers();
+}
+
+function renderUsers() {
+  const rows = users.map((u) => el("tr", { style: "cursor: pointer", onclick: () => openUser(u) },
+    el("td", {}, el("div", { class: "who" },
+      el("span", { class: "em" }, u.email || "(no email)"),
+      el("span", { class: "meta" }, "Joined " + fmtDate(u.created_at),
+        u.is_admin ? el("span", { class: "pill admin", style: "margin-left: 8px; padding: 2px 8px" }, "Admin") : null,
+        !u.confirmed ? el("span", { class: "pill unconfirmed", style: "margin-left: 8px; padding: 2px 8px" }, "Not confirmed") : null))),
+    el("td", {}, ...planPill(u)),
+    el("td", {}, u.status === "suspended" ? el("span", { class: "pill removed" }, "Suspended") : el("span", { class: "pill live" }, "Active")),
+    el("td", { class: "muted" }, `${u.lists} · ${u.models}`),
+    el("td", { class: "muted" }, u.last_sign_in_at ? ago(u.last_sign_in_at) : "Never"),
+    el("td", { style: "text-align: right" }, el("button", { type: "button", class: "btn small", onclick: (e) => { e.stopPropagation(); openUser(u); } }, "Manage")),
+  ));
+  $("rows").replaceChildren(...(rows.length ? rows
+    : [el("tr", {}, el("td", { colspan: "6", class: "empty" }, $("q").value.trim() ? "No users match that search." : "No users in this view yet."))]));
+  $("count").textContent = total ? `Showing ${users.length.toLocaleString()} of ${total.toLocaleString()}` : "";
+  $("load-more").hidden = users.length >= total;
+}
+$("load-more").onclick = () => loadUsers(false);
+$("q").addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => loadUsers(true), 250); });
+
+// ---------- activity log ----------
+const fmtWhen = (iso) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" }) + ", " +
+  new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+function describeAction(a) {
+  const d = a.details || {};
+  if (a.action === "delete") return "deleted the account";
+  const parts = [];
+  if (d.plan) parts.push(`plan ${PLAN_NAMES[d.plan[0]] || d.plan[0]} → ${PLAN_NAMES[d.plan[1]] || d.plan[1]}`);
+  if (d.expires) parts.push(d.expires[1] ? `ends ${fmtDate(d.expires[1])}` : "no end date");
+  if (d.status) parts.push(d.status[1] === "suspended" ? "suspended" : "re-activated");
+  if (d.notes) parts.push("notes edited");
+  return parts.join(", ") || a.action;
+}
+function logItem(a, withTarget) {
+  return el("li", {}, el("time", { datetime: a.at }, fmtWhen(a.at)),
+    el("span", {}, el("strong", {}, a.admin_email.split("@")[0]), " ",
+      withTarget ? [describeAction(a), " for ", el("strong", {}, a.target_email || "a deleted user")] : describeAction(a)));
+}
+async function loadLog() {
+  const { data, error } = await sb.rpc("admin_recent_actions", { p_limit: 30 });
+  if (error) { toast("Couldn't load activity: " + error.message); return; }
+  $("log").replaceChildren(...(data.length ? data.map((a) => logItem(a, true)) : [el("li", { class: "faint" }, "Nothing yet. Changes you make show up here.")]));
+}
+
+// ---------- manage panel ----------
+const toDateInput = (iso) => iso ? new Date(iso).toLocaleDateString("en-CA") : "";
+const fromDateInput = (v) => v ? new Date(v + "T23:59:59").toISOString() : null;
+
+function openUser(u) {
+  current = u;
+  draft = { plan: u.plan, expires: u.plan_expires_at, status: u.status, notes: u.notes || "" };
+  $("p-email").textContent = u.email || "(no email)";
+  $("p-facts").replaceChildren(
+    el("dt", {}, "User ID"), el("dd", {}, el("span", { class: "mono", style: "font-size: 12px" }, u.user_id),
+      el("button", { type: "button", class: "copy", onclick: () => navigator.clipboard.writeText(u.user_id).then(() => toast("Copied")) }, "Copy")),
+    el("dt", {}, "Joined"), el("dd", {}, fmtDate(u.created_at)),
+    el("dt", {}, "Last sign-in"), el("dd", {}, u.last_sign_in_at ? ago(u.last_sign_in_at) : "Never"),
+    el("dt", {}, "Email"), el("dd", {}, u.confirmed ? "Confirmed" : "Not confirmed yet"),
+    el("dt", {}, "Alerts"), el("dd", {}, u.email_alerts ? "Email alerts on" : "Email alerts off"),
+  );
+  $("p-notes").value = draft.notes;
+  $("p-del-email").value = ""; $("p-del").disabled = true;
+  const self = me && u.email && me.email && u.email.toLowerCase() === me.email.toLowerCase();
+  $("p-danger").hidden = !!self;
+  $("p-status").querySelector('[data-v="suspended"]').disabled = !!self;
+  $("p-saved").textContent = self ? "This is your account." : "";
+  syncForm();
+  $("p-lists").replaceChildren(el("p", { class: "faint", style: "margin: 0" }, "Loading…"));
+  $("p-log").replaceChildren();
+  $("panel").inert = false;
+  $("panel").classList.add("open"); $("scrim").classList.add("open"); $("panel").setAttribute("aria-hidden", "false");
+  setTimeout(() => $("p-close").focus(), 50);
+  loadDetail(u.user_id);
+}
+function closePanel() {
+  $("panel").classList.remove("open"); $("scrim").classList.remove("open"); $("panel").setAttribute("aria-hidden", "true");
+  $("panel").inert = true;
+  current = null;
+}
+$("p-close").onclick = closePanel; $("scrim").onclick = closePanel;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && current) closePanel(); });
+
+function dirty() {
+  if (!current) return false;
+  return draft.plan !== current.plan || draft.status !== current.status || (draft.notes || "") !== (current.notes || "") ||
+    (draft.plan !== "free" && toDateInput(draft.expires) !== toDateInput(current.plan_expires_at));
+}
+function syncForm() {
+  for (const b of $("p-plan").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.v === draft.plan));
+  for (const b of $("p-status").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.v === draft.status));
+  const paid = draft.plan !== "free";
+  $("p-expiry-row").hidden = !paid;
+  $("p-noend").checked = !draft.expires;
+  $("p-expires").disabled = !draft.expires;
+  $("p-expires").value = toDateInput(draft.expires);
+  $("p-save").disabled = !dirty();
+}
+$("p-plan").onclick = (e) => {
+  const v = e.target.closest("button")?.dataset.v; if (!v) return;
+  draft.plan = v;
+  if (v === "free") draft.expires = null;
+  syncForm();
+};
+$("p-status").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  draft.status = b.dataset.v; syncForm();
+};
+$("p-noend").onchange = (e) => {
+  if (e.target.checked) draft.expires = null;
+  else { const d = new Date(); d.setDate(d.getDate() + 30); draft.expires = fromDateInput(d.toLocaleDateString("en-CA")); }
+  syncForm();
+};
+$("p-expires").onchange = (e) => { draft.expires = fromDateInput(e.target.value); syncForm(); };
+$("p-notes").oninput = (e) => { draft.notes = e.target.value; $("p-save").disabled = !dirty(); };
+
+$("p-save").onclick = async () => {
+  if (!current) return;
+  $("p-save").disabled = true; $("p-saved").textContent = "Saving…";
+  const { data, error } = await sb.rpc("admin_update_account", {
+    p_user: current.user_id, p_plan: draft.plan, p_expires: draft.plan === "free" ? null : draft.expires,
+    p_status: draft.status, p_notes: draft.notes,
+  });
+  if (error) { $("p-saved").textContent = ""; $("p-save").disabled = false; toast("Couldn't save: " + error.message); return; }
+  Object.assign(current, { plan: data.plan, plan_expires_at: data.plan_expires_at, status: data.status, notes: data.notes });
+  $("p-saved").textContent = data.status === "suspended" && data.signin_blocked === null && data.changes && data.changes.status
+    ? "Saved. Their lists are locked, but sign-in couldn't be blocked automatically."
+    : "Saved.";
+  syncForm(); renderUsers(); loadStats(); loadLog(); loadDetail(current.user_id);
+};
+
+async function loadDetail(userId) {
+  const { data, error } = await sb.rpc("admin_user_detail", { p_user: userId });
+  if (!current || current.user_id !== userId) return;
+  if (error) { $("p-lists").replaceChildren(el("p", { class: "faint", style: "margin: 0" }, "Couldn't load lists.")); return; }
+  const lists = data.lists || [];
+  $("p-lists").replaceChildren(...(lists.length ? lists.map((l) => el("div", { class: "ulist" },
+      el("div", { class: "name" }, el("span", {}, l.name), el("span", { class: "faint", style: "font-weight: 500" }, `${l.items.length} model${l.items.length === 1 ? "" : "s"}`)),
+      ...(l.items.length ? l.items.map((i) => el("div", { class: "item" },
+          el("span", { class: "id" }, i.model_id), provLabel(i.provider, PROVIDERS[i.provider] || i.provider, 16)))
+        : [el("div", { class: "item faint" }, "Empty")])))
+    : [el("p", { class: "faint", style: "margin: 0" }, "No lists.")]));
+  const acts = data.actions || [];
+  $("p-log").replaceChildren(...(acts.length ? acts.map((a) => logItem(a, false)) : [el("li", { class: "faint" }, "No admin changes yet.")]));
+}
+
+$("p-del-email").oninput = (e) => {
+  $("p-del").disabled = !current || e.target.value.trim().toLowerCase() !== (current.email || "").toLowerCase();
+};
+$("p-del").onclick = async () => {
+  if (!current) return;
+  const target = current;
+  $("p-del").disabled = true;
+  const { error } = await sb.rpc("admin_delete_user", { p_user: target.user_id, p_confirm_email: $("p-del-email").value.trim() });
+  if (error) { toast("Couldn't delete: " + error.message); $("p-del").disabled = false; return; }
+  closePanel();
+  toast(`Deleted ${target.email}`);
+  loadAll();
+};
+
+$("panel").inert = true;
+renderFilters();
+</script>
+</body>
+</html>
