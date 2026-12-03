@@ -87,8 +87,8 @@ html{scroll-behavior:smooth}
 
 <div style="border-top: 1px solid #F1ECE4; border-bottom: 1px solid #F1ECE4; padding: 20px 0; overflow: hidden; white-space: nowrap; background: #FCFBF8">
   <div class="marquee" style="display: inline-flex; gap: 56px; font-size: 16px; font-weight: 500; color: #8A857C">
-    <span>OpenAI</span><span>Anthropic</span><span>Google</span><span>xAI</span><span>Mistral</span><span>DeepSeek</span><span>Cohere</span><span>Moonshot</span><span>Groq</span><span>OpenRouter</span>
-    <span>OpenAI</span><span>Anthropic</span><span>Google</span><span>xAI</span><span>Mistral</span><span>DeepSeek</span><span>Cohere</span><span>Moonshot</span><span>Groq</span><span>OpenRouter</span>
+    <span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/openai.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">OpenAI</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/anthropic.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Anthropic</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/google.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Google</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/xai.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">xAI</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/mistral.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Mistral</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/deepseek.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">DeepSeek</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/cohere.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Cohere</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/moonshot.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Moonshot</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/groq.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Groq</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/openrouter.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">OpenRouter</span>
+    <span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/openai.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">OpenAI</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/anthropic.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Anthropic</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/google.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Google</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/xai.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">xAI</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/mistral.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Mistral</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/deepseek.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">DeepSeek</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/cohere.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Cohere</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/moonshot.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Moonshot</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/groq.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">Groq</span><span style="display: inline-flex; align-items: center; gap: 10px"><img src="/logos/openrouter.png" alt="" width="24" height="24" style="width: 24px; height: 24px; object-fit: contain">OpenRouter</span>
   </div>
 </div>
 
@@ -344,6 +344,14 @@ html{scroll-behavior:smooth}
     if (text != null) e.textContent = text;
     return e;
   }
+  var LOGOS = { openai: 1, anthropic: 1, google: 1, xai: 1, mistral: 1, deepseek: 1, cohere: 1, moonshot: 1, groq: 1, openrouter: 1 };
+  function logo(key, size) {
+    if (!LOGOS[key]) return null;
+    var i = document.createElement("img");
+    i.src = "/logos/" + key + ".png"; i.alt = ""; i.width = size; i.height = size; i.decoding = "async";
+    i.setAttribute("style", "width: " + size + "px; height: " + size + "px; object-fit: contain; flex: none");
+    return i;
+  }
   function ago(iso) {
     if (!iso) return "";
     var s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
@@ -390,7 +398,10 @@ html{scroll-behavior:smooth}
       mid.appendChild(el("span", "display: block; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #16150F; overflow-wrap: anywhere; text-decoration: " + (e.kind === "removed" ? "line-through" : "none"), e.model));
       mid.appendChild(el("span", "display: block; margin-top: 3px; font-size: 13px; color: #8A857C", e.detail || ""));
       row.appendChild(mid);
-      row.appendChild(el("span", "font-size: 13px; color: #8A857C", (e.provider_name || e.provider) + " · " + ago(e.ts)));
+      var who = el("span", "display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #8A857C");
+      var li = logo(e.provider, 18); if (li) who.appendChild(li);
+      who.appendChild(document.createTextNode((e.provider_name || e.provider) + " · " + ago(e.ts)));
+      row.appendChild(who);
       box.appendChild(row);
     });
   }
@@ -404,7 +415,12 @@ html{scroll-behavior:smooth}
     provs.forEach(function (p) {
       total += p.models || 0;
       var tr = el("tr", "border-top: 1px solid #F4F0EA");
-      tr.appendChild(el("td", "padding: 14px 20px; font-weight: 600", p.name));
+      var nameTd = el("td", "padding: 14px 20px; font-weight: 600");
+      var nameWrap = el("span", "display: inline-flex; align-items: center; gap: 12px");
+      var pl = logo(p.key, 22); if (pl) nameWrap.appendChild(pl);
+      nameWrap.appendChild(document.createTextNode(p.name));
+      nameTd.appendChild(nameWrap);
+      tr.appendChild(nameTd);
       tr.appendChild(el("td", "padding: 14px 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #5C5850", p.source || ""));
       tr.appendChild(el("td", "padding: 14px 20px; color: #5C5850", p.last_checked ? ago(p.last_checked) : "Every 30s"));
       var m = el("td", "padding: 14px 20px; white-space: nowrap");
