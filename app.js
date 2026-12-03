@@ -101,6 +101,15 @@ const AUTH_CSS = `.v1-auth{display:inline-flex;gap:8px;align-items:center}
 .v1-auth .primary{background:#16150F;border-color:#16150F;color:#fff}
 .v1-auth a:hover,.v1-auth button:hover{transform:translateY(-1px)}`;
 
+// Asks the database whether the signed-in user is an admin (cached per user).
+const adminCheck = new Map();
+export function isAdmin() {
+  if (!currentUser) return Promise.resolve(false);
+  if (!adminCheck.has(currentUser.id))
+    adminCheck.set(currentUser.id, sb.rpc("is_admin").then(({ data }) => data === true, () => false));
+  return adminCheck.get(currentUser.id);
+}
+
 function renderAuthSlot() {
   const slot = document.getElementById("auth-slot");
   if (!slot) return;
@@ -108,6 +117,11 @@ function renderAuthSlot() {
   slot.className = "v1-auth";
   slot.textContent = "";
   if (currentUser) {
+    const forUser = currentUser.id;
+    isAdmin().then((yes) => {
+      if (yes && currentUser && currentUser.id === forUser && !slot.querySelector(".admin-link"))
+        slot.prepend(el("a", { href: "/admin", class: "admin-link" }, "Admin"));
+    });
     slot.append(
       el("a", { href: "/lists", class: "primary" }, "My lists"),
       el("button", { type: "button", onclick: async () => { await sb.auth.signOut(); toast("Signed out"); } }, "Sign out"),
@@ -126,7 +140,9 @@ const MODAL_CSS = `.modal-bg{position:fixed;inset:0;background:rgba(22,21,15,.35
 .modal .go{height:46px;border:0;border-radius:999px;background:#D9643A;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .modal .go:disabled{opacity:.6}.modal .sr{position:absolute;left:-9999px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#16150F;color:#fff;padding:12px 18px;border-radius:999px;font:14px Inter,sans-serif;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}`;
-export function openSignIn(message) {
+let signInRedirect = "/lists";
+export function openSignIn(message, redirectPath) {
+  signInRedirect = redirectPath || "/lists";
   if (!document.getElementById("v1-modal-css")) document.head.append(el("style", { id: "v1-modal-css" }, MODAL_CSS));
   if (!modal) {
     const email = el("input", { id: "signin-email", class: "field", type: "email", required: true, placeholder: "you@company.com", autocomplete: "email" });
@@ -139,7 +155,7 @@ export function openSignIn(message) {
         status.textContent = "Sending…";
         const { error } = await sb.auth.signInWithOtp({
           email: email.value.trim(),
-          options: { emailRedirectTo: location.origin + "/lists" },
+          options: { emailRedirectTo: location.origin + signInRedirect },
         });
         submit.disabled = false;
         status.textContent = error ? "Couldn't send the link: " + error.message
