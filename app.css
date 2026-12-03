@@ -41,6 +41,13 @@ h1.page { margin: 0; font-family: Lora, serif; font-weight: 600; font-size: 48px
 .chip { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E4DED4; background: #fff; color: var(--ink2); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .chip .n { opacity: .6; margin-left: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; }
+.chip .n { margin-left: 0; }
+
+/* provider logos: small white tile so dark logos stay visible on dark chips */
+.prov { display: inline-flex; align-items: center; gap: 9px; }
+.plogo { flex: none; box-sizing: content-box; padding: 2px; background: #fff; border-radius: 6px; object-fit: contain; }
+.chip .plogo { margin-left: -6px; }
 
 .field { height: 46px; width: 100%; padding: 0 16px; border: 1px solid #DDD7CC; border-radius: 12px; background: #fff; font: inherit; font-size: 15px; color: var(--ink); }
 .field:focus { outline: 2px solid #F3C4AE; border-color: var(--clay); }
