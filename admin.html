@@ -56,6 +56,17 @@ main.wrap { padding-top: 56px; padding-bottom: 96px; }
 .pill.unconfirmed { color: #8A6410; background: #FBF3DC; }
 .more { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--faint); }
 
+.ev-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.ev-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: var(--faint); }
+.ev-form .wide { grid-column: 1 / -1; }
+.ev-form .go { grid-column: 1 / -1; justify-self: start; }
+@media (max-width: 700px) { .ev-form { grid-template-columns: 1fr; } }
+.ev-list { margin: 16px 0 0; padding: 0; list-style: none; }
+.ev-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 0; border-top: 1px solid var(--line2); font-size: 14px; }
+.ev-list .pill { min-width: 122px; justify-content: center; }
+.ev-list .t { flex: 1 1 260px; min-width: 0; }
+.ev-list .t strong { display: block; }
+.ev-list .t span { font-size: 12px; color: var(--faint); }
 .log { margin: 16px 0 0; padding: 0; list-style: none; }
 .log li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line2); font-size: 14px; line-height: 1.5; }
 .log li:first-child { border-top: 0; }
@@ -130,6 +141,20 @@ textarea.field { height: 96px; padding: 12px 16px; resize: vertical; line-height
 
   <div id="app" hidden>
     <section class="stats" id="stats" aria-label="Key numbers"></section>
+
+    <section class="card sect" style="margin-top: 14px">
+      <h2>Live events</h2>
+      <p class="hint">Adds a banner to every page: "Starts in …" for the 24 hours before, then "LIVE NOW" until it ends.</p>
+      <form id="ev-form" class="ev-form" autocomplete="off">
+        <label class="wide"><span>Event name</span><input class="field" id="ev-title" required minlength="3" maxlength="120" placeholder="OpenAI DevDay 2026"></label>
+        <label><span>Company (shows its logo)</span><select class="field" id="ev-prov"><option value="">None</option></select></label>
+        <label><span>Where to watch (optional)</span><input class="field" id="ev-url" type="url" placeholder="https://www.youtube.com/@OpenAI/live"></label>
+        <label><span>Starts (your time)</span><input class="field" id="ev-start" type="datetime-local" required></label>
+        <label><span>Ends (your time)</span><input class="field" id="ev-end" type="datetime-local" required></label>
+        <button class="btn clay go" id="ev-add" type="submit">Add event</button>
+      </form>
+      <ul class="ev-list" id="ev-list"></ul>
+    </section>
 
     <div class="two">
       <section class="card sect">
@@ -234,7 +259,7 @@ textarea.field { height: 96px; padding: 12px 16px; resize: vertical; line-height
 </aside>
 
 <script type="module">
-import { sb, el, ago, fmtDate, toast, onUser, openSignIn, isAdmin, provLabel } from "./app.js?v=29f38b1509";
+import { sb, el, ago, fmtDate, toast, onUser, openSignIn, isAdmin, provLabel } from "./app.js?v=7baf46077c";
 
 const PROVIDERS = { openai: "OpenAI", anthropic: "Anthropic", google: "Google", xai: "xAI", mistral: "Mistral", deepseek: "DeepSeek", cohere: "Cohere", moonshot: "Moonshot", groq: "Groq", openrouter: "OpenRouter" };
 
@@ -265,7 +290,7 @@ onUser(async (u) => {
 });
 $("refresh").onclick = () => { loadAll(); toast("Refreshed"); };
 
-function loadAll() { loadStats(); loadUsers(true); loadLog(); }
+function loadAll() { loadStats(); loadUsers(true); loadLog(); loadEvents(); }
 
 // ---------- numbers ----------
 function stat(label, value, sub, tone) {
@@ -381,6 +406,71 @@ async function loadLog() {
   if (error) { toast("Couldn't load activity: " + error.message); return; }
   $("log").replaceChildren(...(data.length ? data.map((a) => logItem(a, true)) : [el("li", { class: "faint" }, "Nothing yet. Changes you make show up here.")]));
 }
+
+// ---------- live events (site banner) ----------
+const localInput = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+const evWhen = (iso) => new Date(iso).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+function evDefaults() {
+  const s = new Date(); s.setMinutes(0, 0, 0); s.setHours(s.getHours() + 1);
+  $("ev-start").value = localInput(s);
+  $("ev-end").value = localInput(new Date(s.getTime() + 2 * 3600e3));
+}
+$("ev-prov").append(...Object.entries(PROVIDERS).filter(([k]) => k !== "openrouter").map(([k, n]) => el("option", { value: k }, n)));
+evDefaults();
+$("ev-start").onchange = () => {  // keep the end after the start (2 hours by default)
+  const s = new Date($("ev-start").value), e = new Date($("ev-end").value);
+  if (!(e > s)) $("ev-end").value = localInput(new Date(s.getTime() + 2 * 3600e3));
+};
+function evState(e) {
+  const now = Date.now(), s = Date.parse(e.starts_at), end = Date.parse(e.ends_at);
+  if (now >= end) return ["Ended", "free"];
+  if (now >= s) return ["Live now", "live"];
+  if (s - now <= 864e5) return ["Banner showing", "clay"];
+  return ["Scheduled", "free"];
+}
+async function loadEvents() {
+  const since = new Date(Date.now() - 7 * 864e5).toISOString();
+  const { data, error } = await sb.from("live_events").select("*").gte("ends_at", since).order("starts_at");
+  if (error) {
+    const missing = /live_events|schema cache|does not exist/i.test(error.message);
+    $("ev-list").replaceChildren(el("li", { class: "faint" }, missing ? "Run supabase/live_events.sql in Supabase once, then refresh." : "Couldn't load events: " + error.message));
+    return;
+  }
+  if (!data.length) { $("ev-list").replaceChildren(el("li", { class: "faint" }, "No events yet. Add one above.")); return; }
+  $("ev-list").replaceChildren(...data.map((e) => {
+    const [label, tone] = evState(e);
+    const del = el("button", { class: "btn small", type: "button" }, "Delete");
+    let armed = false;
+    del.onclick = async () => {
+      if (!armed) { armed = true; del.textContent = "Delete?"; setTimeout(() => { armed = false; del.textContent = "Delete"; }, 3000); return; }
+      const { error: err } = await sb.from("live_events").delete().eq("id", e.id);
+      if (err) return toast("Couldn't delete: " + err.message);
+      toast("Event deleted"); loadEvents();
+    };
+    return el("li", {},
+      el("span", { class: `pill ${tone}` }, label),
+      el("div", { class: "t" }, el("strong", {}, e.title), el("span", {}, `${evWhen(e.starts_at)} → ${evWhen(e.ends_at)}${e.provider ? " · " + (PROVIDERS[e.provider] || e.provider) : ""}`)),
+      e.url ? el("a", { href: e.url, target: "_blank", rel: "noopener", class: "btn small" }, "Link") : null,
+      del);
+  }));
+}
+$("ev-form").onsubmit = async (ev) => {
+  ev.preventDefault();
+  const start = new Date($("ev-start").value), end = new Date($("ev-end").value);
+  if (!(end > start)) return toast("The end has to be after the start");
+  const url = $("ev-url").value.trim();
+  if (url && !url.startsWith("https://")) return toast("The link has to start with https://");
+  $("ev-add").disabled = true;
+  const { error } = await sb.from("live_events").insert({
+    title: $("ev-title").value.trim(), provider: $("ev-prov").value || null, url: url || null,
+    starts_at: start.toISOString(), ends_at: end.toISOString(),
+  });
+  $("ev-add").disabled = false;
+  if (error) return toast("Couldn't add the event: " + error.message);
+  $("ev-form").reset(); evDefaults();
+  toast(end.getTime() - Date.now() > 0 && start.getTime() - Date.now() <= 864e5 ? "Added. The banner is on now." : "Added. The banner appears 24 hours before it starts.");
+  loadEvents();
+};
 
 // ---------- manage panel ----------
 const toDateInput = (iso) => iso ? new Date(iso).toLocaleDateString("en-CA") : "";
