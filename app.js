@@ -1,6 +1,7 @@
 // V1Model shared app code: Supabase client, sign-in, header, helpers.
 // The publishable key is meant to be public: every table is protected by Row Level Security.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import "./banner.js"; // live event banner (DevDay etc.) on every page
 
 // Clean URLs: show /models instead of /models.html (old links keep working)
 if (/\.html$/.test(location.pathname)) history.replaceState(null, "", location.pathname.replace(/(index)?\.html$/, "") + location.search + location.hash);
