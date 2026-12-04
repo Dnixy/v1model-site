@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>All AI models · V1Model</title>
 <meta name="description" content="Every model from OpenAI, Anthropic, Google, xAI, Mistral, DeepSeek, Cohere, Moonshot, Groq and OpenRouter, updated every 30 seconds.">
+<meta property="og:title" content="All AI models · V1Model">
+<meta property="og:description" content="Every model from 10 AI providers, live status and price, updated every 30 seconds.">
+<meta property="og:image" content="https://v1model.com/og/v1model.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFF8F4'/%3E%3Cpath d='M30 12h8L30 52h-8z' fill='%23D9643A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -58,7 +62,7 @@
 <footer class="v1-footer"><div class="wrap"><span>© 2026 V1Model. Independent. Not affiliated with any AI provider.</span><span><a href="https://x.com/v1models">@v1models on X</a></span></div></footer>
 
 <script type="module">
-import { sb, el, ago, fmtDate, describe, fetchAll, onUser, user, openSignIn, getLists, getItems, addItem, removeItem, toast, STAR_SVG, provLogo, provLabel } from "./app.js?v=a852d86143";
+import { sb, el, ago, fmtDate, describe, fetchAll, onUser, user, openSignIn, getLists, getItems, addItem, removeItem, toast, STAR_SVG, provLogo, provLabel, modelPath } from "./app.js?v=29f38b1509";
 
 const PAGE = 100;
 let models = [], providers = [], filter = "all", shown = PAGE, loaded = false;
@@ -121,7 +125,7 @@ function render() {
     const desc = describe(m.details);
     body.append(el("tr", {},
       el("td", {}, star),
-      el("td", {}, el("span", { class: "id" + (m.removed_at ? " removed-id" : "") }, m.model_id), desc ? el("span", { class: "sub" }, desc, m.provider === "openrouter" && m.details && m.details.price_in != null && m.details.price_in >= 0
+      el("td", {}, el("a", { class: "id" + (m.removed_at ? " removed-id" : ""), href: modelPath(m.provider, m.model_id) }, m.model_id), desc ? el("span", { class: "sub" }, desc, m.provider === "openrouter" && m.details && m.details.price_in != null && m.details.price_in >= 0
         ? [" · ", el("a", { href: "/prices?m=" + encodeURIComponent(m.model_id), style: "color: var(--clay-d)" }, "Price history")] : null) : null),
       el("td", {}, provLabel(m.provider, names[m.provider])),
       el("td", { class: "muted" }, fmtDate(m.first_seen)),
@@ -173,6 +177,7 @@ onUser(async (u) => {
 });
 
 $("list-select").addEventListener("change", (e) => { activeList = e.target.value; loadStarred(); });
+$("q").value = new URLSearchParams(location.search).get("q") || "";  // /models?q=gpt-5 (links from model pages)
 $("q").addEventListener("input", () => { shown = PAGE; render(); });
 $("show-removed").addEventListener("change", () => { shown = PAGE; render(); });
 $("more").addEventListener("click", () => { shown += PAGE; render(); });
