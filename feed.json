@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-04T06:50:47Z",
+ "updated_at": "2026-12-04T07:20:56Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 743,
-   "last_checked": "2026-12-04T06:50:44Z"
+   "last_checked": "2026-12-04T07:20:53Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-04T06:50:45Z"
+   "last_checked": "2026-12-04T07:20:54Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-04T06:50:45Z"
+   "last_checked": "2026-12-04T07:20:54Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 67,
-   "last_checked": "2026-12-04T06:50:45Z"
+   "last_checked": "2026-12-04T07:20:54Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-04T06:50:46Z"
+   "last_checked": "2026-12-04T07:20:54Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-04T06:50:46Z"
+   "last_checked": "2026-12-04T07:20:55Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-04T06:50:46Z"
+   "last_checked": "2026-12-04T07:20:55Z"
   },
   {
    "key": "cohere",
@@ -63,14 +63,14 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-04T06:50:47Z"
+   "last_checked": "2026-12-04T07:20:56Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-04T06:50:47Z"
+   "last_checked": "2026-12-04T07:20:56Z"
   }
  ],
  "events": [
