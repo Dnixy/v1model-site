@@ -31,6 +31,16 @@ export function provLogo(key, size = 18) {
   if (!LOGO_KEYS.has(key)) return null;
   return el("img", { class: "plogo", src: `/logos/${key}.png`, alt: "", width: size, height: size, style: `width:${size}px;height:${size}px`, decoding: "async" });
 }
+// Each model has a static page at /m/<provider>/<id>/ (built on the Pi by pages.py, same cleanup rule).
+export function modelPath(provider, id) {
+  const parts = id.replace(/^\/+|\/+$/g, "").split("/").map((p) => {
+    const alias = p.startsWith("~");
+    p = p.replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^[-._]+|[-._]+$/g, "");
+    return (alias ? "alias-" : "") + (p || "model");
+  });
+  return `/m/${provider}/${parts.join("/")}/`;
+}
+
 export function provLabel(key, name, size) {
   return el("span", { class: "prov" }, provLogo(key, size), name || key);
 }
