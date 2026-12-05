@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-05T12:25:35Z",
+ "updated_at": "2026-12-05T12:35:24Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 746,
-   "last_checked": "2026-12-05T12:25:33Z"
+   "models": 747,
+   "last_checked": "2026-12-05T12:35:21Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-05T12:25:34Z"
+   "last_checked": "2026-12-05T12:35:22Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-05T12:25:34Z"
+   "last_checked": "2026-12-05T12:35:22Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 67,
-   "last_checked": "2026-12-05T12:25:34Z"
+   "last_checked": "2026-12-05T12:35:22Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-05T12:25:34Z"
+   "last_checked": "2026-12-05T12:35:22Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-05T12:25:34Z"
+   "last_checked": "2026-12-05T12:35:23Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-05T12:25:35Z"
+   "last_checked": "2026-12-05T12:35:23Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-05T12:25:35Z"
+   "last_checked": "2026-12-05T12:35:23Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-05T12:25:35Z"
+   "last_checked": "2026-12-05T12:35:24Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-05T12:35:20Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "xiaomi/mimo-v2.6-flash-mopd",
+   "detail": "Xiaomi: MiMo-V2.6-Flash-MOPD \u00b7 1M context \u00b7 $0.25 in / $0.5 out per 1M \u00b7 Vision"
+  },
   {
    "ts": "2026-12-05T11:55:02Z",
    "kind": "removed",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v4-pro",
    "detail": "Input $0.63 \u2192 $0.62 (\u22122%) \u00b7 Output $1.58 \u2192 $1.51 (\u22124%) per 1M"
-  },
-  {
-   "ts": "2026-12-03T22:55:40Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3.5-9b",
-   "detail": "Input $0.09 \u2192 $0.08 (\u22122%) \u00b7 Output $0.12 \u2192 $0.12 (\u22122%) per 1M"
   }
  ]
 }
