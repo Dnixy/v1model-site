@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your 2026 AI Wrapped · V1Model</title>
+<meta name="description" content="Your year with AI, wrapped. Paste one prompt into ChatGPT, Claude, Gemini or your coding agent and get a Spotify-style story of your 2026.">
+<meta property="og:title" content="Your 2026 AI Wrapped · V1Model">
+<meta property="og:description" content="Your top models, your bugs, your 2am debugging sessions. Your year with AI, wrapped.">
+<meta property="og:image" content="https://v1model.com/og/v1model.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E1E21">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFF8F4'/%3E%3Cpath d='M30 12h8L30 52h-8z' fill='%23D9643A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Figtree:wght@400;500;600;700;800;900&family=Lora:wght@600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wrapped.css">
+</head>
+<body>
+<canvas id="glow" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<main id="landing">
+  <header class="w-top">
+    <a href="/" class="w-logo"><span>/</span>v1model</a>
+    <nav class="w-nav" aria-label="Main">
+      <a href="/models">Models</a>
+      <a href="/prices">Prices</a>
+      <a href="#how">How it works</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">AI WRAPPED 2026</p>
+    <h1>Your year with AI,<br>wrapped.</h1>
+    <p class="lede">Your top models, your hardest bug, your 2&nbsp;AM debugging sessions. One prompt, pasted into the AI you use most, turns your year into a story you can share.</p>
+    <div class="hero-ctas">
+      <a href="#get" class="pill lime">Get my Wrapped</a>
+      <button type="button" class="pill ghost" id="demo-btn">See a demo</button>
+    </div>
+    <p class="privacy">Your chats never touch our servers. Your AI writes the summary, you paste it here, and it stays in your browser.</p>
+  </section>
+
+  <section id="how" class="steps" aria-label="How it works">
+    <div class="step"><span class="n lime-t">01</span><h3>Pick your AI</h3><p>ChatGPT, Claude, Gemini, or a coding agent like Cursor or Claude Code.</p></div>
+    <div class="step"><span class="n lav-t">02</span><h3>Paste one prompt</h3><p>Your AI looks back over your year and replies with a short summary.</p></div>
+    <div class="step"><span class="n coral-t">03</span><h3>Get your story</h3><p>Paste the reply back here and swipe through your Wrapped.</p></div>
+  </section>
+
+  <section id="get" class="get">
+    <h2>Step 1 · Pick your AI</h2>
+    <div class="tabs" role="tablist" aria-label="Choose your AI" id="tabs"></div>
+    <div class="prompt-card">
+      <div class="prompt-head">
+        <div>
+          <h3 id="prompt-title">ChatGPT prompt</h3>
+          <p id="prompt-tip" class="tip"></p>
+        </div>
+        <button type="button" class="pill lime" id="copy-btn">Copy prompt</button>
+      </div>
+      <pre id="prompt-text" tabindex="0"></pre>
+      <a id="open-ai" class="open-ai" href="#" target="_blank" rel="noopener">Open ChatGPT ↗</a>
+    </div>
+
+    <h2 class="mt">Step 2 · Paste your AI's answer</h2>
+    <label for="answer" class="sr">Your AI's answer</label>
+    <textarea id="answer" rows="7" spellcheck="false" placeholder='{ "year": 2026, ... }'></textarea>
+    <p id="answer-err" class="err" role="alert"></p>
+    <button type="button" class="pill white big" id="make-btn">Make my Wrapped →</button>
+  </section>
+
+  <footer class="w-foot">
+    <span>© 2026 V1Model</span>
+    <a href="/">The change feed for AI models</a>
+    <button type="button" id="motion-btn" class="linkish">Reduce motion: off</button>
+  </footer>
+</main>
+
+<div id="story" hidden>
+  <div class="s-bar" id="s-bar"></div>
+  <div class="s-top">
+    <a href="/" class="s-logo"><span>/</span>v1model</a>
+    <div class="s-actions">
+      <button type="button" class="sq" id="s-share" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></button>
+      <button type="button" class="sq" id="s-close" aria-label="Close Wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+  <div class="s-stage" id="s-stage" aria-live="polite"></div>
+  <canvas id="warp" aria-hidden="true"></canvas>
+  <div class="s-nav">
+    <button type="button" class="sq" id="s-prev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+    <button type="button" class="sq" id="s-next" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+  </div>
+  <button type="button" class="tap tap-l" id="tap-l" aria-hidden="true" tabindex="-1"></button>
+  <button type="button" class="tap tap-r" id="tap-r" aria-hidden="true" tabindex="-1"></button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/wrapped.js"></script>
+</body>
+</html>
