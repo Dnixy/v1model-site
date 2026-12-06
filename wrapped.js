@@ -120,10 +120,38 @@ Reply with ONLY this JSON, no other text:
     s = s.replace(/^```[a-z]*\s*/i, '').replace(/```\s*$/, '');
     const a = s.indexOf('{'), b = s.lastIndexOf('}');
     if (a < 0 || b < a) throw new Error('That doesn\'t look like the JSON reply. Ask your AI to "reply with only the JSON".');
-    s = s.slice(a, b + 1).replace(/,\s*([}\]])/g, '$1').replace(/[“”]/g, '"');
-    try { return JSON.parse(s); } catch (e) {
-      throw new Error('Almost: the reply has a formatting mistake. Ask your AI to "send it again as valid JSON only".');
+    s = s.slice(a, b + 1).replace(/ /g, ' ');
+    const noTrail = (x) => x.replace(/,\s*([}\]])/g, '$1');
+    for (const attempt of [s, repairJSON(s)]) {
+      try { return JSON.parse(noTrail(attempt)); } catch (e) {}
     }
+    throw new Error('Almost: the reply has a formatting mistake. Ask your AI to "send it again as valid JSON only".');
+  }
+  /* Fixes what copy-paste does to JSON: curly quotes, lost backslashes before inner quotes
+     ("he said "hi""), raw line breaks inside strings, and missing commas between lines.
+     A quote closes a string only if the next non-space character is , } ] : or a new key. */
+  function repairJSON(s) {
+    const Q = /["“”„]/;
+    let out = '', inStr = false;
+    for (let i = 0; i < s.length; i++) {
+      const c = s[i];
+      if (!inStr) {
+        if (Q.test(c)) { inStr = true; out += '"'; continue; }
+        out += c; continue;
+      }
+      if (c === '\\' && i + 1 < s.length) { out += c + s[++i]; continue; }
+      if (Q.test(c)) {
+        let j = i + 1; while (j < s.length && /\s/.test(s[j])) j++;
+        const n = s[j], nl = /\n/.test(s.slice(i + 1, j));
+        if (n === undefined || ',}]:'.includes(n)) { out += '"'; inStr = false; continue; }
+        if (nl && Q.test(n)) { out += '",'; inStr = false; continue; } // missing comma before the next key
+        out += c === '"' ? '\\"' : c; continue;
+      }
+      if (c === '\n') { out += '\\n'; continue; }
+      if (c === '\r' || c === '\t') { out += ' '; continue; }
+      out += c;
+    }
+    return out;
   }
   const num = (v) => { const n = typeof v === 'string' ? parseFloat(v.replace(/[^0-9.\-]/g, '')) : v; return Number.isFinite(n) ? n : null; };
   const str = (v) => (typeof v === 'string' && v.trim() && !/^(null|n\/a|unknown|none|e\.g\.)/i.test(v.trim()) ? v.trim() : null);
@@ -153,6 +181,7 @@ Reply with ONLY this JSON, no other text:
       demo: j.source === 'demo',
     };
   }
+  const lowerFirst = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
   const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e5 ? Math.round(n / 1e3) + 'K' : Math.round(n).toLocaleString('en-US'));
 
   /* ------------------------------------------------------------------ landing */
@@ -308,7 +337,7 @@ gl_FragColor=vec4(vec3(.118,.118,.129)+c,1.);}`;
     if (d.models.length) {
       add('coral', `<h2 class="k-md split">${split('Now for your top models.')}</h2>`);
       const rest = d.models.slice(1).reverse();
-      if (rest.length) {
+      if (rest.length >= 2) {
         add('coral', `<div class="ring"><h2>Top Models</h2><div class="rows">${rest.map((m) => {
           const rank = d.models.indexOf(m) + 1;
           return `<div class="row" data-row><span class="r">${rank}</span><span class="nm">${esc(m.name)}</span>${m.share ? `<span class="v">${Math.round(m.share)}%<small>of chats</small></span>` : ''}</div>`;
@@ -343,7 +372,7 @@ gl_FragColor=vec4(vec3(.118,.118,.129)+c,1.);}`;
     }
     if (d.first || d.longest || d.catchphrase) {
       add('lav', `${d.first ? `<div class="k-sm split">${split(`Your first chat of 2026${d.first.date ? ', ' + d.first.date : ''}:`)}</div><h2 class="k-md split">${split(d.first.topic)}</h2>` : ''}
-        ${d.longest ? `<p class="body split">${split(`Your longest conversation${d.longest.n ? ' (' + d.longest.n + ' messages)' : ''} was about ${d.longest.topic}.`)}</p>` : ''}
+        ${d.longest ? `<p class="body split">${split(`Your longest conversation${d.longest.n ? ' (' + d.longest.n + ' messages)' : ''} was about ${lowerFirst(d.longest.topic)}.`)}</p>` : ''}
         ${d.catchphrase ? `<p class="body">And you typed <b>“${esc(d.catchphrase)}”</b> more than anything else.</p>` : ''}`);
     }
     if (d.rabbit || d.skill || d.topics.length) {
@@ -367,7 +396,7 @@ gl_FragColor=vec4(vec3(.118,.118,.129)+c,1.);}`;
     const lang = d.langs[0] ? d.langs[0].name : d.lang;
     return `<div class="summary"><div class="art"><i style="left:-30px;top:-30px;width:220px;height:90px;border:18px solid #2FD3C1"></i><i style="right:-40px;bottom:-40px;width:240px;height:100px;border:18px solid #FF4D6D"></i><i style="left:90px;bottom:10px;width:140px;height:50px;background:#8BD13A;filter:blur(16px)"></i><b>${esc(d.persona || 'My year with AI')}</b></div>
       <div class="grid2"><div><div class="lbl">Top Models</div><ol>${li(d.models.map((m) => m.name)) || '<li>—</li>'}</ol></div><div><div class="lbl">Top Topics</div><ol>${li(d.topics.length ? d.topics : d.tools) || '<li>—</li>'}</ol></div></div>
-      <div class="grid2"><div><div class="lbl">${d.messages ? 'Messages Sent' : 'Chats'}</div><div class="big2">${d.messages || d.chats ? fmt(d.messages || d.chats) : '—'}</div></div><div><div class="lbl">Top Language</div><div class="big2">${esc(lang || '—')}</div></div></div>
+      <div class="grid2"><div><div class="lbl">${d.messages ? 'Messages Sent' : d.chats ? 'Chats' : d.busiestMonth ? 'Busiest Month' : 'Top Tool'}</div><div class="big2">${esc(d.messages || d.chats ? fmt(d.messages || d.chats) : d.busiestMonth || d.tools[0] || '—')}</div></div><div><div class="lbl">Top Language</div><div class="big2">${esc(lang || '—')}</div></div></div>
       <div class="foot"><span>AI WRAPPED 2026</span><span>V1MODEL.COM/WRAPPED</span></div></div>`;
   }
 
@@ -488,7 +517,7 @@ gl_FragColor=vec4(vec3(.118,.118,.129)+c,1.);}`;
     c.textAlign = 'left'; const col = (x, y, title, items) => { c.fillStyle = '#9A9AA4'; c.font = '600 30px Figtree'; c.fillText(title, x, y); c.fillStyle = '#F4F4F0'; c.font = '800 40px Figtree'; items.slice(0, 5).forEach((t, i) => c.fillText(`${i + 1}  ${clip(c, t, 400)}`, x, y + 66 + i * 62)); };
     col(110, 760, 'Top Models', data.models.map((m) => m.name)); col(580, 760, 'Top Topics', data.topics.length ? data.topics : data.tools);
     const big = (x, y, t, v) => { c.fillStyle = '#9A9AA4'; c.font = '600 30px Figtree'; c.fillText(t, x, y); c.fillStyle = '#F7948B'; c.font = '62px "Krona One"'; c.fillText(clip(c, v, 420), x, y + 80); };
-    big(110, 1240, data.messages ? 'Messages Sent' : 'Chats', data.messages || data.chats ? fmt(data.messages || data.chats) : '—');
+    big(110, 1240, data.messages ? 'Messages Sent' : data.chats ? 'Chats' : data.busiestMonth ? 'Busiest Month' : 'Top Tool', data.messages || data.chats ? fmt(data.messages || data.chats) : data.busiestMonth || data.tools[0] || '—');
     big(580, 1240, 'Top Language', (data.langs[0] && data.langs[0].name) || data.lang || '—');
     if (data.roast) { c.fillStyle = '#C9C9D1'; c.font = 'italic 500 34px Figtree'; c.textAlign = 'center'; wrapText(c, '“' + data.roast + '”', W / 2, 1480, 860, 46); }
     c.textAlign = 'center'; c.fillStyle = '#F7948B'; c.font = '800 32px Figtree'; c.fillText('V1MODEL.COM/WRAPPED', W / 2, 1760);
