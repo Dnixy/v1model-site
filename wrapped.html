@@ -79,7 +79,9 @@
   <div class="s-bar" id="s-bar"></div>
   <div class="s-top">
     <a href="/" class="s-logo"><span>/</span>v1model</a>
+    <div class="now-playing" id="now-playing" aria-hidden="true"><i></i><i></i><i></i><span>Now playing</span></div>
     <div class="s-actions">
+      <button type="button" class="sq" id="s-mute" aria-label="Mute soundtrack" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button>
       <button type="button" class="sq" id="s-share" aria-label="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/></svg></button>
       <button type="button" class="sq" id="s-close" aria-label="Close Wrapped"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
@@ -94,6 +96,8 @@
   <button type="button" class="tap tap-r" id="tap-r" aria-hidden="true" tabindex="-1"></button>
 </div>
 
+<!-- Soundtrack. Swap the file or the credit here; remove src to turn music off. -->
+<audio id="song" src="/wrapped-song.mp3" data-title="Can U (Toilet Break in a Shitty Nightclub)" data-artist="" preload="none" loop></audio>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="/wrapped.js"></script>
 </body>
