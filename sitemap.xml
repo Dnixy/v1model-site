@@ -442,7 +442,7 @@
 <url><loc>https://v1model.com/m/openrouter/deepgram/nova-3/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-chat-v3-0324/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-chat-v3.1/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-chat/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-chat/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-r1-0528/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v3.1-terminus/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v3.2-exp/</loc><lastmod>2026-12-03</lastmod></url>
@@ -532,7 +532,7 @@
 <url><loc>https://v1model.com/m/openrouter/google/gemini-omni-1.2-flash/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-2-27b-it/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-3-12b-it/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/google/gemma-3-27b-it/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/google/gemma-3-27b-it/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-3-4b-it/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-26b-a4b-it-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-26b-a4b-it/</loc><lastmod>2026-12-04</lastmod></url>
@@ -763,7 +763,7 @@
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol-pro-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol-pro/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-terra-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-terra-pro-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-terra-pro/</loc><lastmod>2026-12-03</lastmod></url>
@@ -972,9 +972,9 @@
 <url><loc>https://v1model.com/m/openrouter/tencent/hy-mt2-30b-a3b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy-mt2-7b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy-world-2.1-panorama/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/tencent/hy3/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/tencent/hy3/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy4-flash/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/tencent/hy4-preview/</loc><lastmod>2026-12-06</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/tencent/hy4-preview/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy4/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/thedrummer/cydonia-24b-v4.1/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/thedrummer/skyfall-36b-v2/</loc><lastmod>2026-12-03</lastmod></url>
