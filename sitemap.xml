@@ -536,6 +536,7 @@
 <url><loc>https://v1model.com/m/openrouter/google/gemma-3-27b-it/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-3-4b-it/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-26b-a4b-it-free/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/google/gemma-4-26b-a4b-it-tee/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-26b-a4b-it/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-31b-it-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-31b-it/</loc><lastmod>2026-12-03</lastmod></url>
@@ -983,6 +984,7 @@
 <url><loc>https://v1model.com/m/openrouter/thedrummer/unslopnemo-12b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/thenlper/gte-base/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/thenlper/gte-large/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/thinkingmachines/inkling-2-mini-tee/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/thinkingmachines/inkling-2-mini/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/thinkingmachines/inkling-2-small/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/thinkingmachines/inkling-small-batch/</loc><lastmod>2026-12-03</lastmod></url>
@@ -1028,7 +1030,9 @@
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-4.7-flash/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-4.7/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5-turbo/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1-tee/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2-tee/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.3-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.3-flash-batch/</loc><lastmod>2026-12-03</lastmod></url>
