@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-08T05:59:12Z",
+ "updated_at": "2026-12-08T06:00:54Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 756,
-   "last_checked": "2026-12-08T05:59:10Z"
+   "models": 758,
+   "last_checked": "2026-12-08T06:00:52Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-08T05:59:10Z"
+   "last_checked": "2026-12-08T06:00:52Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-08T05:59:11Z"
+   "last_checked": "2026-12-08T06:00:53Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 67,
-   "last_checked": "2026-12-08T05:59:11Z"
+   "last_checked": "2026-12-08T06:00:53Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-08T05:59:11Z"
+   "last_checked": "2026-12-08T06:00:53Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-08T05:59:11Z"
+   "last_checked": "2026-12-08T06:00:53Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-08T05:59:12Z"
+   "last_checked": "2026-12-08T06:00:54Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,33 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-08T05:59:12Z"
+   "last_checked": "2026-12-08T06:00:54Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-08T05:59:12Z"
+   "last_checked": "2026-12-08T06:00:54Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-08T06:00:51Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "cohere/transcribe-2",
+   "detail": "Cohere: Transcribe 2 \u00b7 $25 in / $0 out per 1M"
+  },
+  {
+   "ts": "2026-12-08T06:00:51Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "cohere/transcribe-2-nano",
+   "detail": "Cohere: Transcribe 2 Nano \u00b7 $8.33 in / $0 out per 1M"
+  },
   {
    "ts": "2026-12-08T05:28:57Z",
    "kind": "price",
@@ -857,22 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "mistralai/mistral-saba",
    "detail": "Mistral: Saba \u00b7 33K context \u00b7 $0.2 in / $0.6 out per 1M \u00b7 Live since Feb 2025 (21 months)"
-  },
-  {
-   "ts": "2026-12-05T19:07:40Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "mistralai/mixtral-8x22b-instruct",
-   "detail": "Mistral: Mixtral 8x22B Instruct \u00b7 66K context \u00b7 $2 in / $6 out per 1M \u00b7 Live since Apr 2024 (2 years)"
-  },
-  {
-   "ts": "2026-12-05T18:51:53Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "openai/gpt-3.5-turbo-0613",
-   "detail": "OpenAI: GPT-3.5 Turbo (older v0613) \u00b7 4K context \u00b7 $1 in / $2 out per 1M \u00b7 Live since Jan 2024 (2 years)"
   }
  ]
 }
