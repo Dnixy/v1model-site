@@ -532,6 +532,7 @@
 <url><loc>https://v1model.com/m/openrouter/google/gemini-embedding-2-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-embedding-2-preview/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-embedding-2/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/google/gemini-nano-banana-2.1-batch/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-nano-banana-2.1/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-omni-1.1-flash/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-omni-1.2-flash/</loc><lastmod>2026-12-03</lastmod></url>
@@ -810,8 +811,11 @@
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-chat-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2.5-flare-batch/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2.5-flare/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2.5-sunburst-batch/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2.5-sunburst/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2.6-flare-batch/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2.6-flare/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2.6-sunburst-batch/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2.6-sunburst/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-oss-120b-batch/</loc><lastmod>2026-12-03</lastmod></url>
