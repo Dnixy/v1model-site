@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-08T04:58:59Z",
+ "updated_at": "2026-12-08T05:04:59Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 751,
-   "last_checked": "2026-12-08T04:58:56Z"
+   "models": 752,
+   "last_checked": "2026-12-08T05:04:57Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-08T04:58:57Z"
+   "last_checked": "2026-12-08T05:04:58Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-08T04:58:57Z"
+   "last_checked": "2026-12-08T05:04:58Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 67,
-   "last_checked": "2026-12-08T04:58:57Z"
+   "last_checked": "2026-12-08T05:04:58Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-08T04:58:57Z"
+   "last_checked": "2026-12-08T05:04:58Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-08T04:58:58Z"
+   "last_checked": "2026-12-08T05:04:58Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-08T04:58:58Z"
+   "last_checked": "2026-12-08T05:04:59Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-08T04:58:58Z"
+   "last_checked": "2026-12-08T05:04:59Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-08T04:58:59Z"
+   "last_checked": "2026-12-08T05:04:59Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-08T05:04:56Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "x-ai/grok-imagine-image-2.0:batch",
+   "detail": "xAI: Grok Imagine Image 2.0 (batch) \u00b7 66K context \u00b7 Free \u00b7 Vision"
+  },
   {
    "ts": "2026-12-08T04:58:55Z",
    "kind": "new",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "qwen/qwen3.6-35b-a3b",
    "detail": "Input $0.12 \u2192 $0.10 (\u221214%) \u00b7 Output $0.90 \u2192 $0.78 (\u221214%) per 1M"
-  },
-  {
-   "ts": "2026-12-05T10:44:40Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "deepseek/deepseek-v4-pro",
-   "detail": "Input $0.64 \u2192 $0.32 (\u221249%) \u00b7 Output $1.58 \u2192 $1.53 (\u22123%) per 1M"
   }
  ]
 }
