@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-08T05:04:59Z",
+ "updated_at": "2026-12-08T05:18:34Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 752,
-   "last_checked": "2026-12-08T05:04:57Z"
+   "models": 756,
+   "last_checked": "2026-12-08T05:18:31Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-08T05:04:58Z"
+   "last_checked": "2026-12-08T05:18:32Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-08T05:04:58Z"
+   "last_checked": "2026-12-08T05:18:32Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 67,
-   "last_checked": "2026-12-08T05:04:58Z"
+   "last_checked": "2026-12-08T05:18:32Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-08T05:04:58Z"
+   "last_checked": "2026-12-08T05:18:32Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-08T05:04:58Z"
+   "last_checked": "2026-12-08T05:18:33Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-08T05:04:59Z"
+   "last_checked": "2026-12-08T05:18:33Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,49 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-08T05:04:59Z"
+   "last_checked": "2026-12-08T05:18:33Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-08T05:04:59Z"
+   "last_checked": "2026-12-08T05:18:34Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-08T05:18:30Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemini-nano-banana-2.1:batch",
+   "detail": "Google: Nano Banana 2.1 (batch) \u00b7 66K context \u00b7 $0.75 in / $3.75 out per 1M \u00b7 Vision"
+  },
+  {
+   "ts": "2026-12-08T05:18:30Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/gpt-image-2.5-sunburst:batch",
+   "detail": "OpenAI: GPT Image 2.5 Sunburst (batch) \u00b7 400K context \u00b7 $4 in / $4 out per 1M \u00b7 Vision"
+  },
+  {
+   "ts": "2026-12-08T05:18:30Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/gpt-image-2.6-flare:batch",
+   "detail": "OpenAI: GPT Image 2.6 Flare (batch) \u00b7 400K context \u00b7 $4 in / $4 out per 1M \u00b7 Vision"
+  },
+  {
+   "ts": "2026-12-08T05:18:30Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/gpt-image-2.6-sunburst:batch",
+   "detail": "OpenAI: GPT Image 2.6 Sunburst (batch) \u00b7 400K context \u00b7 $4 in / $4 out per 1M \u00b7 Vision"
+  },
   {
    "ts": "2026-12-08T05:04:56Z",
    "kind": "new",
@@ -841,38 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "qwen/qwen3.6-35b-a3b",
    "detail": "Input $0.095 \u2192 $0.102 (+7%) \u00b7 Output $0.71 \u2192 $0.77 (+8%) per 1M"
-  },
-  {
-   "ts": "2026-12-05T13:46:04Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3.6-35b-a3b",
-   "detail": "Input $0.103 \u2192 $0.095 (\u22128%) \u00b7 Output $0.78 \u2192 $0.71 (\u22128%) per 1M"
-  },
-  {
-   "ts": "2026-12-05T12:35:20Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "xiaomi/mimo-v2.6-flash-mopd",
-   "detail": "Xiaomi: MiMo-V2.6-Flash-MOPD \u00b7 1M context \u00b7 $0.25 in / $0.5 out per 1M \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-05T11:55:02Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "xiaomi/mimo-v2.6-flash-mopd",
-   "detail": "Xiaomi: MiMo-V2.6-Flash-MOPD \u00b7 1M context \u00b7 $0.25 in / $0.5 out per 1M \u00b7 Vision \u00b7 Live since Nov 2026 (under a month)"
-  },
-  {
-   "ts": "2026-12-05T11:45:26Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3.6-35b-a3b",
-   "detail": "Input $0.12 \u2192 $0.10 (\u221214%) \u00b7 Output $0.90 \u2192 $0.78 (\u221214%) per 1M"
   }
  ]
 }
