@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T00:35:43Z",
+ "updated_at": "2026-12-09T00:37:55Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 763,
-   "last_checked": "2026-12-09T00:35:41Z"
+   "last_checked": "2026-12-09T00:37:53Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-09T00:35:41Z"
+   "last_checked": "2026-12-09T00:37:54Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-09T00:35:42Z"
+   "last_checked": "2026-12-09T00:37:54Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 68,
-   "last_checked": "2026-12-09T00:35:42Z"
+   "last_checked": "2026-12-09T00:37:54Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-09T00:35:42Z"
+   "last_checked": "2026-12-09T00:37:54Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-09T00:35:42Z"
+   "last_checked": "2026-12-09T00:37:54Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-09T00:35:43Z"
+   "last_checked": "2026-12-09T00:37:55Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,49 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-09T00:35:43Z"
+   "last_checked": "2026-12-09T00:37:55Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-09T00:35:43Z"
+   "last_checked": "2026-12-09T00:37:55Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-09T00:37:52Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "detail": "Input $0.05 \u2192 $0.12 (+140%) per 1M"
+  },
+  {
+   "ts": "2026-12-09T00:37:52Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b",
+   "detail": "Input $0.25 \u2192 $0.50 (+100%) \u00b7 Output $2 \u2192 $2.20 (+10%) per 1M"
+  },
+  {
+   "ts": "2026-12-09T00:37:52Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "qwen/qwen3-coder-30b-a3b-instruct",
+   "detail": "Input $0.07 \u2192 $0.15 (+114%) \u00b7 Output $0.28 \u2192 $0.60 (+114%) per 1M"
+  },
+  {
+   "ts": "2026-12-09T00:37:52Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "qwen/qwen3.6-35b-a3b",
+   "detail": "Input $0.12 \u2192 $0.10 (\u221217%) per 1M"
+  },
   {
    "ts": "2026-12-09T00:35:39Z",
    "kind": "price",
@@ -841,38 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v4-pro-0813",
    "detail": "Input $0.22 \u2192 $0.19 (\u221210%) per 1M"
-  },
-  {
-   "ts": "2026-12-07T15:14:33Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3.6-27b",
-   "detail": "Output $2 \u2192 $2.43 (+22%) per 1M"
-  },
-  {
-   "ts": "2026-12-07T14:11:54Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "deepseek/deepseek-v4-pro-0813",
-   "detail": "Input $0.30 \u2192 $0.22 (\u221228%) per 1M"
-  },
-  {
-   "ts": "2026-12-07T13:02:50Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "google/gemma-4-26b-a4b-it",
-   "detail": "Output $0.30 \u2192 $0.27 (\u221210%) per 1M"
-  },
-  {
-   "ts": "2026-12-07T11:44:21Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "inclusionai/lingsante-3.1-air-vl",
-   "detail": "Input $0.06 \u2192 $0.12 (+100%) \u00b7 Output $0.18 \u2192 $0.36 (+100%) per 1M"
   }
  ]
 }
