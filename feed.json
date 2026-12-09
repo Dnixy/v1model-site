@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-09T22:21:53Z",
+ "updated_at": "2026-12-09T22:31:08Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 763,
-   "last_checked": "2026-12-09T22:21:50Z"
+   "last_checked": "2026-12-09T22:31:06Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-09T22:21:50Z"
+   "last_checked": "2026-12-09T22:31:07Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-09T22:21:50Z"
+   "last_checked": "2026-12-09T22:31:07Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 68,
-   "last_checked": "2026-12-09T22:21:51Z"
+   "last_checked": "2026-12-09T22:31:07Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-09T22:21:51Z"
+   "last_checked": "2026-12-09T22:31:07Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-09T22:21:52Z"
+   "last_checked": "2026-12-09T22:31:08Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-09T22:21:52Z"
+   "last_checked": "2026-12-09T22:31:08Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-09T22:21:53Z"
+   "last_checked": "2026-12-09T22:31:08Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-09T22:21:53Z"
+   "last_checked": "2026-12-09T22:31:08Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-09T22:31:04Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "inclusionai/ling-3.2-flash",
+   "detail": "Context 262K \u2192 1M"
+  },
   {
    "ts": "2026-12-09T21:20:52Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "amazon/nova-premier-v1",
    "detail": "Amazon: Nova Premier 1.0 \u00b7 1M context \u00b7 $2.5 in / $12 out per 1M \u00b7 Vision \u00b7 Live since Oct 2025 (13 months)"
-  },
-  {
-   "ts": "2026-12-08T02:06:19Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "nvidia/nemotron-3-embed-1b:free",
-   "detail": "NVIDIA: Nemotron 3 Embed 1B (free) \u00b7 4K context \u00b7 Free \u00b7 Live since Jul 2026 (4 months)"
   }
  ]
 }
