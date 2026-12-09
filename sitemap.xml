@@ -465,7 +465,7 @@
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1017-tee/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1017/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-batch/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/elevenlabs/eleven-flash-v2.5/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/elevenlabs/eleven-flash-v2/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/elevenlabs/eleven-multilingual-v2/</loc><lastmod>2026-12-03</lastmod></url>
@@ -708,7 +708,7 @@
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3-super-120b-a12b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3-ultra-550b-a55b-free/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3-ultra-550b-a55b/</loc><lastmod>2026-12-07</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3-ultra-550b-a55b/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-asr-streaming-multilingual-0.6b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-embed-1b-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-embed-8b-free/</loc><lastmod>2026-12-03</lastmod></url>
@@ -893,7 +893,7 @@
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-32b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-asr-0.6b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-asr-1.7b/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/qwen/qwen3-coder-30b-a3b-instruct/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/qwen/qwen3-coder-30b-a3b-instruct/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-coder-flash/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-coder-next/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-coder/</loc><lastmod>2026-12-03</lastmod></url>
@@ -917,7 +917,7 @@
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-plus-20260420/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.6-27b-tee/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.6-27b/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/qwen/qwen3.6-35b-a3b/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/qwen/qwen3.6-35b-a3b/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.6-flash/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.6-plus/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.7-flash/</loc><lastmod>2026-12-03</lastmod></url>
@@ -999,7 +999,7 @@
 <url><loc>https://v1model.com/m/openrouter/tencent/hy-mt2-30b-a3b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy-mt2-7b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy-world-2.1-panorama/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/tencent/hy3/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/tencent/hy3/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy4-flash/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy4-preview/</loc><lastmod>2026-12-07</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy4/</loc><lastmod>2026-12-05</lastmod></url>
