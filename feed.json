@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T08:21:07Z",
+ "updated_at": "2026-12-10T08:41:47Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 762,
-   "last_checked": "2026-12-10T08:21:05Z"
+   "last_checked": "2026-12-10T08:41:45Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-10T08:21:06Z"
+   "last_checked": "2026-12-10T08:41:45Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-10T08:21:06Z"
+   "last_checked": "2026-12-10T08:41:45Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 68,
-   "last_checked": "2026-12-10T08:21:06Z"
+   "last_checked": "2026-12-10T08:41:45Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-10T08:21:06Z"
+   "last_checked": "2026-12-10T08:41:46Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-10T08:21:06Z"
+   "last_checked": "2026-12-10T08:41:46Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-10T08:21:07Z"
+   "last_checked": "2026-12-10T08:41:46Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-10T08:21:07Z"
+   "last_checked": "2026-12-10T08:41:47Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-10T08:21:07Z"
+   "last_checked": "2026-12-10T08:41:47Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-10T08:41:43Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "z-ai/glm-5.1",
+   "detail": "Input $0.94 \u2192 $1.40 (+49%) \u00b7 Output $2.95 \u2192 $4.40 (+49%) per 1M"
+  },
   {
    "ts": "2026-12-10T07:20:26Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "cohere/transcribe-2",
    "detail": "Cohere: Transcribe 2 \u00b7 $25 in / $0 out per 1M"
-  },
-  {
-   "ts": "2026-12-08T06:00:51Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "cohere/transcribe-2-nano",
-   "detail": "Cohere: Transcribe 2 Nano \u00b7 $8.33 in / $0 out per 1M"
   }
  ]
 }
