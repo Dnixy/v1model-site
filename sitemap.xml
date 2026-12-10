@@ -671,12 +671,14 @@
 <url><loc>https://v1model.com/m/openrouter/mistralai/mixtral-8x22b-instruct/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/pixtral-large-2502/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-mini-3b-2507/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-mini-transcribe-3-0-batch/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-mini-transcribe-3-0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-mini-transcribe/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-mini-tts-2603/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-mini-tts-3-0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-small-24b-2507-stt/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-small-24b-2507/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-small-transcribe-3-0-batch/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/voxtral-small-transcribe-3-0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mongodb/rerank-2.5-lite/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mongodb/rerank-2.5/</loc><lastmod>2026-12-03</lastmod></url>
@@ -721,6 +723,7 @@
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-super-vl-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-super-vl/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-transcribe/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/nvidia/parakeet-tdt-0.6b-v3-batch/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/parakeet-tdt-0.6b-v3/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/switchyard/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-3.5-turbo-0613/</loc><lastmod>2026-12-05</lastmod></url>
@@ -845,6 +848,7 @@
 <url><loc>https://v1model.com/m/openrouter/openai/text-embedding-ada-002-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/text-embedding-ada-002/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/whisper-1/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/openai/whisper-large-v3-batch/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/whisper-large-v3-turbo/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/whisper-large-v3/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openrouter/auto-beta/</loc><lastmod>2026-12-03</lastmod></url>
