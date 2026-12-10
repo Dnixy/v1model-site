@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-10T20:51:39Z",
+ "updated_at": "2026-12-10T20:53:22Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 765,
-   "last_checked": "2026-12-10T20:51:37Z"
+   "models": 764,
+   "last_checked": "2026-12-10T20:53:20Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-10T20:51:37Z"
+   "last_checked": "2026-12-10T20:53:21Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-10T20:51:37Z"
+   "last_checked": "2026-12-10T20:53:21Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 70,
-   "last_checked": "2026-12-10T20:51:38Z"
+   "last_checked": "2026-12-10T20:53:21Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-10T20:51:38Z"
+   "last_checked": "2026-12-10T20:53:21Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-10T20:51:38Z"
+   "last_checked": "2026-12-10T20:53:22Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-10T20:51:38Z"
+   "last_checked": "2026-12-10T20:53:22Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-10T20:51:39Z"
+   "last_checked": "2026-12-10T20:53:22Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-10T20:51:39Z"
+   "last_checked": "2026-12-10T20:53:22Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-10T20:53:19Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "nvidia/parakeet-tdt-0.6b-v3:batch",
+   "detail": "NVIDIA: Parakeet TDT 0.6B v3 (batch) \u00b7 $12 in / $0 out per 1M \u00b7 Live since May 2026 (6 months)"
+  },
   {
    "ts": "2026-12-10T20:51:35Z",
    "kind": "removed",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "google/gemma-4-31b-it:tee",
    "detail": "Google: Gemma 4 31B (TEE) \u00b7 131K context \u00b7 $0.1 in / $0.3 out per 1M \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-08T15:50:53Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3.6-27b:tee",
-   "detail": "Qwen: Qwen3.6 27B (TEE) \u00b7 262K context \u00b7 $0.25 in / $2.43 out per 1M \u00b7 Vision"
   }
  ]
 }
