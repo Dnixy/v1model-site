@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-10T03:36:12Z",
+ "updated_at": "2026-12-10T03:43:56Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 763,
-   "last_checked": "2026-12-10T03:36:09Z"
+   "models": 762,
+   "last_checked": "2026-12-10T03:43:53Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-10T03:36:10Z"
+   "last_checked": "2026-12-10T03:43:54Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-10T03:36:10Z"
+   "last_checked": "2026-12-10T03:43:54Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 68,
-   "last_checked": "2026-12-10T03:36:10Z"
+   "last_checked": "2026-12-10T03:43:54Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-10T03:36:10Z"
+   "last_checked": "2026-12-10T03:43:54Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-10T03:36:11Z"
+   "last_checked": "2026-12-10T03:43:55Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-10T03:36:11Z"
+   "last_checked": "2026-12-10T03:43:55Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-10T03:36:11Z"
+   "last_checked": "2026-12-10T03:43:56Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-10T03:36:12Z"
+   "last_checked": "2026-12-10T03:43:56Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-10T03:43:52Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "particle-ai/particle-1:free",
+   "detail": "Particle AI: Particle-1 (free) \u00b7 1M context \u00b7 Free \u00b7 Vision \u00b7 Live since Oct 2026 (1 month)"
+  },
   {
    "ts": "2026-12-10T01:35:28Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "openai/gpt-image-2.6-flare:batch",
    "detail": "OpenAI: GPT Image 2.6 Flare (batch) \u00b7 400K context \u00b7 $4 in / $4 out per 1M \u00b7 Vision \u00b7 Live since Nov 2026 (1 month)"
-  },
-  {
-   "ts": "2026-12-08T05:20:46Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "openai/gpt-image-2.6-sunburst:batch",
-   "detail": "OpenAI: GPT Image 2.6 Sunburst (batch) \u00b7 400K context \u00b7 $4 in / $4 out per 1M \u00b7 Vision \u00b7 Live since Nov 2026 (1 month)"
   }
  ]
 }
