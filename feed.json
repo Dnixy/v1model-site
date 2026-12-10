@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T04:37:35Z",
+ "updated_at": "2026-12-10T04:44:11Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 762,
-   "last_checked": "2026-12-10T04:37:33Z"
+   "last_checked": "2026-12-10T04:44:08Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-10T04:37:34Z"
+   "last_checked": "2026-12-10T04:44:08Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-10T04:37:34Z"
+   "last_checked": "2026-12-10T04:44:08Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 68,
-   "last_checked": "2026-12-10T04:37:34Z"
+   "last_checked": "2026-12-10T04:44:08Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-10T04:37:34Z"
+   "last_checked": "2026-12-10T04:44:08Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-10T04:37:34Z"
+   "last_checked": "2026-12-10T04:44:10Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-10T04:37:35Z"
+   "last_checked": "2026-12-10T04:44:10Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,49 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-10T04:37:35Z"
+   "last_checked": "2026-12-10T04:44:10Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-10T04:37:35Z"
+   "last_checked": "2026-12-10T04:44:11Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-10T04:44:07Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemma-4-26b-a4b-it",
+   "detail": "Input $0.04 \u2192 $0.08 (+72%) \u00b7 Output $0.16 \u2192 $0.23 (+41%) per 1M"
+  },
+  {
+   "ts": "2026-12-10T04:44:07Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemma-4-26b-a4b-it:tee",
+   "detail": "Input $0.05 \u2192 $0.04 (\u221213%) per 1M"
+  },
+  {
+   "ts": "2026-12-10T04:44:07Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemma-4-31b-it",
+   "detail": "Input $0.10 \u2192 $0.20 (+100%) \u00b7 Output $0.34 \u2192 $0.40 (+18%) per 1M"
+  },
+  {
+   "ts": "2026-12-10T04:44:07Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemma-4-31b-it:tee",
+   "detail": "Input $0.11 \u2192 $0.10 (\u221213%) per 1M"
+  },
   {
    "ts": "2026-12-10T04:37:31Z",
    "kind": "price",
@@ -841,38 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "openai/gpt-image-2.5-sunburst:batch",
    "detail": "OpenAI: GPT Image 2.5 Sunburst (batch) \u00b7 400K context \u00b7 $4 in / $4 out per 1M \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-08T05:22:27Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "openai/gpt-image-2.6-flare:batch",
-   "detail": "OpenAI: GPT Image 2.6 Flare (batch) \u00b7 400K context \u00b7 $4 in / $4 out per 1M \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-08T05:22:27Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "openai/gpt-image-2.6-sunburst:batch",
-   "detail": "OpenAI: GPT Image 2.6 Sunburst (batch) \u00b7 400K context \u00b7 $4 in / $4 out per 1M \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-08T05:20:46Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "google/gemini-nano-banana-2.1:batch",
-   "detail": "Google: Nano Banana 2.1 (batch) \u00b7 66K context \u00b7 $0.75 in / $3.75 out per 1M \u00b7 Vision \u00b7 Live since Oct 2026 (2 months)"
-  },
-  {
-   "ts": "2026-12-08T05:20:46Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "openai/gpt-image-2.5-sunburst:batch",
-   "detail": "OpenAI: GPT Image 2.5 Sunburst (batch) \u00b7 400K context \u00b7 $4 in / $4 out per 1M \u00b7 Vision \u00b7 Live since Sep 2026 (2 months)"
   }
  ]
 }
