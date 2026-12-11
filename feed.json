@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-11T13:00:30Z",
+ "updated_at": "2026-12-11T13:05:26Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 762,
-   "last_checked": "2026-12-11T13:00:28Z"
+   "models": 752,
+   "last_checked": "2026-12-11T13:05:24Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-11T13:00:28Z"
+   "last_checked": "2026-12-11T13:05:24Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-11T13:00:28Z"
+   "last_checked": "2026-12-11T13:05:25Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 70,
-   "last_checked": "2026-12-11T13:00:28Z"
+   "last_checked": "2026-12-11T13:05:25Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-11T13:00:29Z"
+   "last_checked": "2026-12-11T13:05:25Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-11T13:00:29Z"
+   "last_checked": "2026-12-11T13:05:25Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-11T13:00:29Z"
+   "last_checked": "2026-12-11T13:05:26Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,97 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-11T13:00:30Z"
+   "last_checked": "2026-12-11T13:05:26Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-11T13:00:30Z"
+   "last_checked": "2026-12-11T13:05:26Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "liquid/d1.2-ultra",
+   "detail": "LiquidAI: d1.2-ultra \u00b7 66K context \u00b7 $0.04 in / $0 out per 1M \u00b7 Vision \u00b7 Live since Nov 2026 (under a month)"
+  },
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/gpt-5-image",
+   "detail": "OpenAI: GPT-5 Image \u00b7 400K context \u00b7 $10 in / $10 out per 1M \u00b7 Vision \u00b7 Live since Oct 2025 (13 months)"
+  },
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/gpt-5-mini:batch",
+   "detail": "OpenAI: GPT-5 Mini (batch) \u00b7 400K context \u00b7 $0.12 in / $1 out per 1M \u00b7 Vision \u00b7 Live since Aug 2025 (16 months)"
+  },
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/gpt-5-nano:batch",
+   "detail": "OpenAI: GPT-5 Nano (batch) \u00b7 400K context \u00b7 $0.03 in / $0.2 out per 1M \u00b7 Vision \u00b7 Live since Aug 2025 (16 months)"
+  },
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/gpt-5-pro",
+   "detail": "OpenAI: GPT-5 Pro \u00b7 400K context \u00b7 $15 in / $120 out per 1M \u00b7 Vision \u00b7 Live since Oct 2025 (14 months)"
+  },
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/gpt-5-pro:batch",
+   "detail": "OpenAI: GPT-5 Pro (batch) \u00b7 400K context \u00b7 $7.5 in / $60 out per 1M \u00b7 Vision \u00b7 Live since Oct 2025 (14 months)"
+  },
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/gpt-5:batch",
+   "detail": "OpenAI: GPT-5 (batch) \u00b7 400K context \u00b7 $0.62 in / $5 out per 1M \u00b7 Vision \u00b7 Live since Aug 2025 (16 months)"
+  },
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/o3",
+   "detail": "OpenAI: o3 \u00b7 200K context \u00b7 $2 in / $8 out per 1M \u00b7 Vision \u00b7 Live since Apr 2025 (19 months)"
+  },
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/o3-pro",
+   "detail": "OpenAI: o3 Pro \u00b7 200K context \u00b7 $20 in / $80 out per 1M \u00b7 Vision \u00b7 Live since Jun 2025 (18 months)"
+  },
+  {
+   "ts": "2026-12-11T13:05:23Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "openai/o3:batch",
+   "detail": "OpenAI: o3 (batch) \u00b7 200K context \u00b7 $1 in / $4 out per 1M \u00b7 Vision \u00b7 Live since Apr 2025 (19 months)"
+  },
   {
    "ts": "2026-12-11T13:00:26Z",
    "kind": "new",
@@ -793,86 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "z-ai/glm-5.1:tee",
    "detail": "Input $0.85 \u2192 $0.94 (+11%) \u00b7 Output $2.75 \u2192 $2.95 (+7%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T02:35:42Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "z-ai/glm-5.3-flash",
-   "detail": "Input $0.10 \u2192 $0.04 (\u221260%) \u00b7 Output $0.34 \u2192 $0.18 (\u221246%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T01:36:15Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "nvidia/nemotron-3-ultra-550b-a55b",
-   "detail": "Input $0.50 \u2192 $0.60 (+20%) \u00b7 Output $2.20 \u2192 $2.40 (+9%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T01:34:34Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "minimax/minimax-m3.1-flash",
-   "detail": "Input $0.07 \u2192 $0.15 (+100%) \u00b7 Output $0.30 \u2192 $0.60 (+100%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T00:49:51Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "deepseek/deepseek-v4-pro-0813",
-   "detail": "Input $0.13 \u2192 $0.30 (+138%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T00:37:52Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "deepseek/deepseek-v4.1-flash",
-   "detail": "Input $0.05 \u2192 $0.12 (+140%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T00:37:52Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "nvidia/nemotron-3-ultra-550b-a55b",
-   "detail": "Input $0.25 \u2192 $0.50 (+100%) \u00b7 Output $2 \u2192 $2.20 (+10%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T00:37:52Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3-coder-30b-a3b-instruct",
-   "detail": "Input $0.07 \u2192 $0.15 (+114%) \u00b7 Output $0.28 \u2192 $0.60 (+114%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T00:37:52Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3.6-35b-a3b",
-   "detail": "Input $0.12 \u2192 $0.10 (\u221217%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T00:35:39Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "tencent/hy3",
-   "detail": "Input $0.08 \u2192 $0.13 (+60%) \u00b7 Output $0.33 \u2192 $0.53 (+60%) per 1M"
-  },
-  {
-   "ts": "2026-12-09T00:25:18Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "z-ai/glm-5.1:tee",
-   "detail": "Input $0.77 \u2192 $0.85 (+11%) \u00b7 Output $2.48 \u2192 $2.75 (+11%) per 1M"
   }
  ]
 }
