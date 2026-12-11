@@ -301,7 +301,7 @@
 <url><loc>https://v1model.com/m/openrouter/alias-anthropic/claude-opus-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-anthropic/claude-sonnet-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-flash-latest-tee/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-flash-latest/</loc><lastmod>2026-12-09</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-flash-latest/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-pro-latest/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-v4-flash-latest/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-google/gemini-carbon-latest/</loc><lastmod>2026-12-03</lastmod></url>
@@ -312,7 +312,7 @@
 <url><loc>https://v1model.com/m/openrouter/alias-liquid/d1-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-liquid/d1-ultra-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-moonshotai/kimi-latest/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/alias-moonshotai/kimi-pro-latest/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/alias-moonshotai/kimi-pro-latest/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-openai/gpt-astra-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-openai/gpt-luna-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-openai/gpt-mini-latest/</loc><lastmod>2026-12-03</lastmod></url>
@@ -718,7 +718,7 @@
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-embed-1b-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-embed-8b-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-lightning-free/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-lightning/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-lightning/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-rerank-8b-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-super-vl-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/nvidia/nemotron-3.5-super-vl/</loc><lastmod>2026-12-03</lastmod></url>
