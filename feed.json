@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-11T07:37:50Z",
+ "updated_at": "2026-12-11T07:50:54Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 764,
-   "last_checked": "2026-12-11T07:37:49Z"
+   "models": 763,
+   "last_checked": "2026-12-11T07:50:51Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 100,
-   "last_checked": "2026-12-11T07:37:49Z"
+   "last_checked": "2026-12-11T07:50:52Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-11T07:37:49Z"
+   "last_checked": "2026-12-11T07:50:52Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 70,
-   "last_checked": "2026-12-11T07:37:49Z"
+   "last_checked": "2026-12-11T07:50:52Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-11T07:37:49Z"
+   "last_checked": "2026-12-11T07:50:52Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-11T07:37:50Z"
+   "last_checked": "2026-12-11T07:50:53Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-11T07:37:50Z"
+   "last_checked": "2026-12-11T07:50:53Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-11T07:37:50Z"
+   "last_checked": "2026-12-11T07:50:54Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-11T07:37:50Z"
+   "last_checked": "2026-12-11T07:50:54Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-11T07:50:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "tencent/hy3",
+   "detail": "Tencent: Hy3 \u00b7 262K context \u00b7 $0.13 in / $0.53 out per 1M \u00b7 Live since Jul 2026 (5 months)"
+  },
   {
    "ts": "2026-12-11T06:37:07Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "cloudflare/clef",
    "detail": "Input $0.19 \u2192 $0.24 (+25%) per 1M"
-  },
-  {
-   "ts": "2026-12-08T17:06:10Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "google/gemini-nano-banana-3",
-   "detail": "Google: Nano Banana 3 \u00b7 131K context \u00b7 $1.5 in / $7.5 out per 1M \u00b7 Vision"
   }
  ]
 }
