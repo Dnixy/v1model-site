@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-13T07:09:01Z",
+ "updated_at": "2026-12-13T07:37:07Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 758,
-   "last_checked": "2026-12-13T07:08:59Z"
+   "last_checked": "2026-12-13T07:37:04Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 94,
-   "last_checked": "2026-12-13T07:08:59Z"
+   "last_checked": "2026-12-13T07:37:05Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-13T07:09:00Z"
+   "last_checked": "2026-12-13T07:37:05Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 70,
-   "last_checked": "2026-12-13T07:09:00Z"
+   "last_checked": "2026-12-13T07:37:05Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-13T07:09:00Z"
+   "last_checked": "2026-12-13T07:37:05Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-13T07:09:00Z"
+   "last_checked": "2026-12-13T07:37:06Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-13T07:09:01Z"
+   "last_checked": "2026-12-13T07:37:06Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-13T07:09:01Z"
+   "last_checked": "2026-12-13T07:37:07Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-13T07:09:01Z"
+   "last_checked": "2026-12-13T07:37:07Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-13T07:37:03Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "z-ai/glm-4.7",
+   "detail": "Input $0.60 \u2192 $0.40 (\u221233%) \u00b7 Output $2.20 \u2192 $1.75 (\u221220%) per 1M"
+  },
   {
    "ts": "2026-12-13T03:34:33Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "qwen/qwen3.5-397b-a17b",
    "detail": "Input $0.50 \u2192 $0.45 (\u221210%) \u00b7 Output $3.60 \u2192 $3 (\u221217%) per 1M"
-  },
-  {
-   "ts": "2026-12-10T16:50:45Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "deepseek/deepseek-v4-pro",
-   "detail": "Input $0.89 \u2192 $0.75 (\u221216%) \u00b7 Output $1.5069 \u2192 $1.5075 per 1M"
   }
  ]
 }
