@@ -311,6 +311,7 @@
 <url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-pro-latest/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-v4-flash-latest/</loc><lastmod>2026-12-14</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-google/gemini-carbon-latest/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/alias-google/gemini-decision-latest/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-google/gemini-flash-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-google/gemini-hydrogen-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-google/gemini-neon-latest/</loc><lastmod>2026-12-03</lastmod></url>
@@ -545,6 +546,7 @@
 <url><loc>https://v1model.com/m/openrouter/google/gemini-4-neon-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-4-neon/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-decision-1/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/google/gemini-decision-2/</loc><lastmod>2026-12-15</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-embedding-001-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-embedding-001/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemini-embedding-2-batch/</loc><lastmod>2026-12-03</lastmod></url>
