@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-15T03:13:21Z",
+ "updated_at": "2026-12-15T03:15:41Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 765,
-   "last_checked": "2026-12-15T03:13:19Z"
+   "models": 763,
+   "last_checked": "2026-12-15T03:15:39Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 94,
-   "last_checked": "2026-12-15T03:13:19Z"
+   "last_checked": "2026-12-15T03:15:40Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-15T03:13:19Z"
+   "last_checked": "2026-12-15T03:15:40Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 70,
-   "last_checked": "2026-12-15T03:13:20Z"
+   "last_checked": "2026-12-15T03:15:40Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-15T03:13:20Z"
+   "last_checked": "2026-12-15T03:15:40Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-15T03:13:20Z"
+   "last_checked": "2026-12-15T03:15:41Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-15T03:13:21Z"
+   "last_checked": "2026-12-15T03:15:41Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,33 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-15T03:13:21Z"
+   "last_checked": "2026-12-15T03:15:41Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-15T03:13:21Z"
+   "last_checked": "2026-12-15T03:15:41Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-15T03:15:38Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "stepfun/stepaudio-3-asr-max",
+   "detail": "StepFun: StepAudio 3 ASR Max \u00b7 $167 in / $0 out per 1M \u00b7 Live since Dec 2026 (under a month)"
+  },
+  {
+   "ts": "2026-12-15T03:15:38Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "stepfun/stepaudio-3-tts",
+   "detail": "StepFun: StepAudio 3 TTS \u00b7 $14 in / $0 out per 1M \u00b7 Live since Dec 2026 (under a month)"
+  },
   {
    "ts": "2026-12-15T03:13:18Z",
    "kind": "new",
@@ -857,22 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v4.1-flash",
    "detail": "Input $0.09 \u2192 $0.05 (\u221244%) \u00b7 Output $0.36 \u2192 $0.48 (+33%) per 1M"
-  },
-  {
-   "ts": "2026-12-11T17:10:35Z",
-   "kind": "removed",
-   "provider": "openai",
-   "provider_name": "OpenAI",
-   "model": "gpt-5",
-   "detail": "Live since Aug 2025 (16 months)"
-  },
-  {
-   "ts": "2026-12-11T17:10:35Z",
-   "kind": "removed",
-   "provider": "openai",
-   "provider_name": "OpenAI",
-   "model": "gpt-5-2025-08-07",
-   "detail": "Live since Aug 2025 (16 months)"
   }
  ]
 }
