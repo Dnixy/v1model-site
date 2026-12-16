@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-16T00:07:33Z",
+ "updated_at": "2026-12-16T00:30:31Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 771,
-   "last_checked": "2026-12-16T00:07:31Z"
+   "models": 772,
+   "last_checked": "2026-12-16T00:30:29Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 94,
-   "last_checked": "2026-12-16T00:07:32Z"
+   "last_checked": "2026-12-16T00:30:29Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-16T00:07:32Z"
+   "last_checked": "2026-12-16T00:30:30Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 71,
-   "last_checked": "2026-12-16T00:07:32Z"
+   "last_checked": "2026-12-16T00:30:30Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-16T00:07:32Z"
+   "last_checked": "2026-12-16T00:30:30Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-16T00:07:32Z"
+   "last_checked": "2026-12-16T00:30:30Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-16T00:07:33Z"
+   "last_checked": "2026-12-16T00:30:31Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-16T00:07:33Z"
+   "last_checked": "2026-12-16T00:30:31Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-16T00:07:33Z"
+   "last_checked": "2026-12-16T00:30:31Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-16T00:30:26Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/lyria-4",
+   "detail": "Google: Lyria 4 \u00b7 1M context \u00b7 Free"
+  },
   {
    "ts": "2026-12-15T23:37:02Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "moonshotai/kimi-k2.7-code",
    "detail": "Input $0.89 \u2192 $0.63 (\u221229%) \u00b7 Output $4.30 \u2192 $3.50 (\u221219%) per 1M"
-  },
-  {
-   "ts": "2026-12-13T02:53:53Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "moonshotai/kimi-k2.7-code",
-   "detail": "Input $0.63 \u2192 $0.89 (+41%) \u00b7 Output $3.50 \u2192 $4.30 (+23%) per 1M"
   }
  ]
 }
