@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-16T07:46:10Z",
+ "updated_at": "2026-12-16T08:06:43Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 774,
-   "last_checked": "2026-12-16T07:46:08Z"
+   "models": 773,
+   "last_checked": "2026-12-16T08:06:41Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 94,
-   "last_checked": "2026-12-16T07:46:09Z"
+   "last_checked": "2026-12-16T08:06:41Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-16T07:46:09Z"
+   "last_checked": "2026-12-16T08:06:41Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 71,
-   "last_checked": "2026-12-16T07:46:09Z"
+   "last_checked": "2026-12-16T08:06:42Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-16T07:46:09Z"
+   "last_checked": "2026-12-16T08:06:42Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-16T07:46:09Z"
+   "last_checked": "2026-12-16T08:06:42Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-16T07:46:10Z"
+   "last_checked": "2026-12-16T08:06:42Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-16T07:46:10Z"
+   "last_checked": "2026-12-16T08:06:43Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-16T07:46:10Z"
+   "last_checked": "2026-12-16T08:06:43Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-16T08:06:39Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "meta/muse-ember-1.1:free",
+   "detail": "Meta: Muse Ember 1.1 (free) \u00b7 1M context \u00b7 Free \u00b7 Vision \u00b7 Live since Dec 2026 (under a month)"
+  },
   {
    "ts": "2026-12-16T07:46:07Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "detail": "Input $0.15 \u2192 $0.30 (+100%) \u00b7 Output $0.60 \u2192 $1.20 (+100%) per 1M"
-  },
-  {
-   "ts": "2026-12-14T06:34:56Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "google/gemma-4-26b-a4b-it",
-   "detail": "Input $0.07 \u2192 $0.09 (+33%) \u00b7 Output $0.20 \u2192 $0.27 (+33%) per 1M"
   }
  ]
 }
