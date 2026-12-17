@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-17T15:35:20Z",
+ "updated_at": "2026-12-17T15:41:54Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 780,
-   "last_checked": "2026-12-17T15:35:18Z"
+   "models": 778,
+   "last_checked": "2026-12-17T15:41:51Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 94,
-   "last_checked": "2026-12-17T15:35:18Z"
+   "last_checked": "2026-12-17T15:41:52Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-17T15:35:18Z"
+   "last_checked": "2026-12-17T15:41:52Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 73,
-   "last_checked": "2026-12-17T15:35:18Z"
+   "last_checked": "2026-12-17T15:41:52Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-17T15:35:18Z"
+   "last_checked": "2026-12-17T15:41:52Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-17T15:35:19Z"
+   "last_checked": "2026-12-17T15:41:53Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-17T15:35:19Z"
+   "last_checked": "2026-12-17T15:41:53Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,33 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-17T15:35:20Z"
+   "last_checked": "2026-12-17T15:41:53Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-17T15:35:20Z"
+   "last_checked": "2026-12-17T15:41:54Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-17T15:41:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "morph/morph-v3-fast:batch",
+   "detail": "Morph: Morph V3 Fast (batch) \u00b7 82K context \u00b7 $0.4 in / $0.6 out per 1M \u00b7 Live since Jul 2025 (17 months)"
+  },
+  {
+   "ts": "2026-12-17T15:41:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "morph/morph-v3-large:batch",
+   "detail": "Morph: Morph V3 Large (batch) \u00b7 262K context \u00b7 $0.45 in / $0.95 out per 1M \u00b7 Live since Jul 2025 (17 months)"
+  },
   {
    "ts": "2026-12-17T15:35:16Z",
    "kind": "price",
@@ -857,22 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v3.2",
    "detail": "Input $0.26 \u2192 $0.28 (+8%) \u00b7 Output $0.38 \u2192 $0.42 (+11%) per 1M"
-  },
-  {
-   "ts": "2026-12-15T18:28:53Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "fish-audio/s3-pro",
-   "detail": "Fish Audio: S3 Pro \u00b7 $15 in / $0 out per 1M"
-  },
-  {
-   "ts": "2026-12-15T17:00:51Z",
-   "kind": "removed",
-   "provider": "google",
-   "provider_name": "Google",
-   "model": "lyria-realtime-exp",
-   "detail": "Lyria Realtime Experimental \u00b7 1M context"
   }
  ]
 }
