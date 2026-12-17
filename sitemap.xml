@@ -678,6 +678,8 @@
 <url><loc>https://v1model.com/m/openrouter/mistralai/ministral-3b-2512/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/ministral-8b-2512-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/ministral-8b-2512/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/mistralai/mistral-5-flash/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/mistralai/mistral-5-nano/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/mistral-embed-2312/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/mistral-large-2407/</loc><lastmod>2026-12-05</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mistralai/mistral-large-2512-batch/</loc><lastmod>2026-12-03</lastmod></url>
@@ -1105,6 +1107,7 @@
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5-turbo/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1-tee/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2-batch/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2-tee/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.3-batch/</loc><lastmod>2026-12-03</lastmod></url>
