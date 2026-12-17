@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-17T22:32:48Z",
+ "updated_at": "2026-12-17T22:45:46Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 781,
-   "last_checked": "2026-12-17T22:32:46Z"
+   "models": 779,
+   "last_checked": "2026-12-17T22:45:43Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 94,
-   "last_checked": "2026-12-17T22:32:46Z"
+   "last_checked": "2026-12-17T22:45:44Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-17T22:32:47Z"
+   "last_checked": "2026-12-17T22:45:44Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 73,
-   "last_checked": "2026-12-17T22:32:47Z"
+   "last_checked": "2026-12-17T22:45:44Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-17T22:32:47Z"
+   "last_checked": "2026-12-17T22:45:44Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-17T22:32:47Z"
+   "last_checked": "2026-12-17T22:45:45Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-17T22:32:47Z"
+   "last_checked": "2026-12-17T22:45:45Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,33 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-17T22:32:48Z"
+   "last_checked": "2026-12-17T22:45:45Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-17T22:32:48Z"
+   "last_checked": "2026-12-17T22:45:46Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-17T22:45:42Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "meta/muse-spark-1.2-contributor",
+   "detail": "Meta: Muse Spark 1.2 Contributor \u00b7 1M context \u00b7 $0.1 in / $0.2 out per 1M \u00b7 Vision \u00b7 Live since Aug 2026 (3 months)"
+  },
+  {
+   "ts": "2026-12-17T22:45:42Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "meta/muse-spark-1.3-contributor",
+   "detail": "Meta: Muse Spark 1.3 Contributor \u00b7 1M context \u00b7 $0.1 in / $0.2 out per 1M \u00b7 Vision \u00b7 Live since Sep 2026 (3 months)"
+  },
   {
    "ts": "2026-12-17T22:32:44Z",
    "kind": "price",
@@ -857,22 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "thinkingmachines/inkling-2-small",
    "detail": "Input $0.30 \u2192 $0.15 (\u221250%) \u00b7 Output $1 \u2192 $0.50 (\u221250%) per 1M"
-  },
-  {
-   "ts": "2026-12-16T00:33:49Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "z-ai/glm-4.7",
-   "detail": "Input $0.60 \u2192 $0.40 (\u221233%) \u00b7 Output $2.20 \u2192 $1.75 (\u221220%) per 1M"
-  },
-  {
-   "ts": "2026-12-16T00:30:26Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "google/lyria-4",
-   "detail": "Google: Lyria 4 \u00b7 1M context \u00b7 Free"
   }
  ]
 }
