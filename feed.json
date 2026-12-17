@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-17T00:03:15Z",
+ "updated_at": "2026-12-17T00:21:43Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 780,
-   "last_checked": "2026-12-17T00:03:13Z"
+   "models": 781,
+   "last_checked": "2026-12-17T00:21:40Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 94,
-   "last_checked": "2026-12-17T00:03:14Z"
+   "last_checked": "2026-12-17T00:21:41Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-17T00:03:14Z"
+   "last_checked": "2026-12-17T00:21:41Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 73,
-   "last_checked": "2026-12-17T00:03:14Z"
+   "last_checked": "2026-12-17T00:21:41Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-17T00:03:14Z"
+   "last_checked": "2026-12-17T00:21:41Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-17T00:03:14Z"
+   "last_checked": "2026-12-17T00:21:42Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-17T00:03:15Z"
+   "last_checked": "2026-12-17T00:21:42Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-17T00:03:15Z"
+   "last_checked": "2026-12-17T00:21:42Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-17T00:03:15Z"
+   "last_checked": "2026-12-17T00:21:43Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-17T00:21:39Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "levanto/sage2",
+   "detail": "Levanto: Sage 2 \u00b7 33K context \u00b7 $0.1 in / $1 out per 1M"
+  },
   {
    "ts": "2026-12-17T00:03:11Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "stepfun/stepaudio-3-asr-max",
    "detail": "StepFun: StepAudio 3 ASR Max \u00b7 $167 in / $0 out per 1M"
-  },
-  {
-   "ts": "2026-12-15T03:16:53Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "stepfun/stepaudio-3-tts",
-   "detail": "StepFun: StepAudio 3 TTS \u00b7 $14 in / $0 out per 1M"
   }
  ]
 }
