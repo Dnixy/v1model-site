@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T03:14:13Z",
+ "updated_at": "2026-12-18T03:33:09Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 780,
-   "last_checked": "2026-12-18T03:14:11Z"
+   "last_checked": "2026-12-18T03:33:07Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 94,
-   "last_checked": "2026-12-18T03:14:12Z"
+   "last_checked": "2026-12-18T03:33:07Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-18T03:14:12Z"
+   "last_checked": "2026-12-18T03:33:08Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 73,
-   "last_checked": "2026-12-18T03:14:12Z"
+   "last_checked": "2026-12-18T03:33:08Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-18T03:14:12Z"
+   "last_checked": "2026-12-18T03:33:08Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-18T03:14:12Z"
+   "last_checked": "2026-12-18T03:33:08Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-18T03:14:13Z"
+   "last_checked": "2026-12-18T03:33:08Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-18T03:14:13Z"
+   "last_checked": "2026-12-18T03:33:09Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-18T03:14:13Z"
+   "last_checked": "2026-12-18T03:33:09Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-18T03:33:05Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "mistralai/mistral-5-nano",
+   "detail": "Input $0.05 \u2192 $0.04 (\u221220%) \u00b7 Output $0.15 \u2192 $0.12 (\u221220%) per 1M"
+  },
   {
    "ts": "2026-12-18T01:43:35Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v4-pro",
    "detail": "Input $0.89 \u2192 $0.58 (\u221235%) \u00b7 Output $1.51 \u2192 $1.52 (+1%) per 1M"
-  },
-  {
-   "ts": "2026-12-16T01:45:04Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "nvidia/nemotron-3.5-decision-8b",
-   "detail": "NVIDIA: Nemotron 3.5 Decision 8B \u00b7 131K context \u00b7 $0.04 in / $0 out per 1M"
   }
  ]
 }
