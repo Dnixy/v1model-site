@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-18T18:15:49Z",
+ "updated_at": "2026-12-18T18:33:12Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 784,
-   "last_checked": "2026-12-18T18:15:47Z"
+   "models": 785,
+   "last_checked": "2026-12-18T18:33:06Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-18T18:15:47Z"
+   "last_checked": "2026-12-18T18:33:07Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-18T18:15:48Z"
+   "last_checked": "2026-12-18T18:33:07Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-18T18:15:48Z"
+   "last_checked": "2026-12-18T18:33:07Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-18T18:15:48Z"
+   "last_checked": "2026-12-18T18:33:07Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-18T18:15:48Z"
+   "last_checked": "2026-12-18T18:33:07Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-18T18:15:48Z"
+   "last_checked": "2026-12-18T18:33:12Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-18T18:15:49Z"
+   "last_checked": "2026-12-18T18:33:12Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-18T18:15:49Z"
+   "last_checked": "2026-12-18T18:33:12Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-18T18:33:04Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemini-helium:batch",
+   "detail": "Google: Gemini Helium (batch) \u00b7 1M context \u00b7 $0.75 in / $3.75 out per 1M \u00b7 Vision"
+  },
   {
    "ts": "2026-12-18T17:45:38Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "typesafe/jev-1.16",
    "detail": "TypeSafe: Jev 1.16 \u00b7 262K context \u00b7 $0.02 in / $0 out per 1M \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-16T21:15:27Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3.5-9b",
-   "detail": "Input $0.09 \u2192 $0.07 (\u221213%) \u00b7 Output $0.12 \u2192 $0.11 (\u221214%) per 1M"
   }
  ]
 }
