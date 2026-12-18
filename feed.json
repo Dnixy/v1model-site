@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-18T21:20:59Z",
+ "updated_at": "2026-12-18T21:42:07Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 785,
-   "last_checked": "2026-12-18T21:20:57Z"
+   "models": 787,
+   "last_checked": "2026-12-18T21:42:05Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-18T21:20:57Z"
+   "last_checked": "2026-12-18T21:42:06Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-18T21:20:57Z"
+   "last_checked": "2026-12-18T21:42:06Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-18T21:20:57Z"
+   "last_checked": "2026-12-18T21:42:06Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-18T21:20:57Z"
+   "last_checked": "2026-12-18T21:42:06Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-18T21:20:58Z"
+   "last_checked": "2026-12-18T21:42:06Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-18T21:20:58Z"
+   "last_checked": "2026-12-18T21:42:07Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,33 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-18T21:20:59Z"
+   "last_checked": "2026-12-18T21:42:07Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-18T21:20:59Z"
+   "last_checked": "2026-12-18T21:42:07Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-18T21:42:03Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "moonshotai/kimi-k3:tee",
+   "detail": "MoonshotAI: Kimi K3 (TEE) \u00b7 1M context \u00b7 $1.85 in / $9.5 out per 1M \u00b7 Vision"
+  },
+  {
+   "ts": "2026-12-18T21:42:03Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "~moonshotai/kimi-latest:tee",
+   "detail": "MoonshotAI: Kimi Latest (TEE) \u00b7 1M context \u00b7 $1.85 in / $9.5 out per 1M \u00b7 Vision"
+  },
   {
    "ts": "2026-12-18T20:50:41Z",
    "kind": "new",
@@ -857,22 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "langchain/raven-1",
    "detail": "LangChain: raven-1 \u00b7 5M context \u00b7 $0 in / $0 out per 1M \u00b7 Live since Dec 2026 (under a month)"
-  },
-  {
-   "ts": "2026-12-16T23:10:51Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "reflection/beam-1.0-501b-a23b",
-   "detail": "Input $0.30 \u2192 $0.26 (\u221213%) per 1M"
-  },
-  {
-   "ts": "2026-12-16T22:37:18Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "meta/muse-video-2",
-   "detail": "Meta: Muse Video 2 \u00b7 Free \u00b7 Vision"
   }
  ]
 }
