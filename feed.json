@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T15:35:42Z",
+ "updated_at": "2026-12-18T15:45:31Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 780,
-   "last_checked": "2026-12-18T15:35:40Z"
+   "last_checked": "2026-12-18T15:45:24Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 94,
-   "last_checked": "2026-12-18T15:35:41Z"
+   "last_checked": "2026-12-18T15:45:25Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-18T15:35:41Z"
+   "last_checked": "2026-12-18T15:45:25Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
-   "models": 73,
-   "last_checked": "2026-12-18T15:35:41Z"
+   "models": 75,
+   "last_checked": "2026-12-18T15:45:30Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-18T15:35:41Z"
+   "last_checked": "2026-12-18T15:45:30Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-18T15:35:42Z"
+   "last_checked": "2026-12-18T15:45:30Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-18T15:35:42Z"
+   "last_checked": "2026-12-18T15:45:30Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,33 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-18T15:35:42Z"
+   "last_checked": "2026-12-18T15:45:31Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-18T15:35:42Z"
+   "last_checked": "2026-12-18T15:45:31Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-18T15:45:27Z",
+   "kind": "new",
+   "provider": "google",
+   "provider_name": "Google",
+   "model": "gemini-4-helium",
+   "detail": "Gemini 4 Helium \u00b7 1M context"
+  },
+  {
+   "ts": "2026-12-18T15:45:27Z",
+   "kind": "new",
+   "provider": "google",
+   "provider_name": "Google",
+   "model": "gemini-helium",
+   "detail": "Gemini Helium \u00b7 1M context"
+  },
   {
    "ts": "2026-12-18T15:35:39Z",
    "kind": "price",
@@ -857,22 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "juice/juice-1",
    "detail": "Input $4 \u2192 $3.20 (\u221220%) \u00b7 Output $22 \u2192 $17.60 (\u221220%) per 1M"
-  },
-  {
-   "ts": "2026-12-16T19:14:45Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "perplexity/guardian-1-decider:free",
-   "detail": "Perplexity: Guardian 1 Decider (free) \u00b7 262K context \u00b7 Free \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-16T19:14:45Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "~perplexity/guardian-decider-latest:free",
-   "detail": "Perplexity: Guardian Decider Latest (free) \u00b7 262K context \u00b7 Free \u00b7 Vision"
   }
  ]
 }
