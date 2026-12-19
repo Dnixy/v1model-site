@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-19T04:01:11Z",
+ "updated_at": "2026-12-19T04:09:54Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 785,
-   "last_checked": "2026-12-19T04:01:09Z"
+   "models": 786,
+   "last_checked": "2026-12-19T04:09:52Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-19T04:01:09Z"
+   "last_checked": "2026-12-19T04:09:53Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-19T04:01:09Z"
+   "last_checked": "2026-12-19T04:09:53Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-19T04:01:09Z"
+   "last_checked": "2026-12-19T04:09:53Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-19T04:01:10Z"
+   "last_checked": "2026-12-19T04:09:53Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-19T04:01:10Z"
+   "last_checked": "2026-12-19T04:09:53Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-19T04:01:10Z"
+   "last_checked": "2026-12-19T04:09:54Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-19T04:01:11Z"
+   "last_checked": "2026-12-19T04:09:54Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-19T04:01:11Z"
+   "last_checked": "2026-12-19T04:09:54Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-19T04:09:51Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "prime-intellect/intellect-4",
+   "detail": "Prime Intellect: INTELLECT-4 \u00b7 1M context \u00b7 $0.1 in / $0.4 out per 1M"
+  },
   {
    "ts": "2026-12-19T04:01:08Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "z-ai/glm-5.2:batch",
    "detail": "Z.ai: GLM 5.2 (batch) \u00b7 1M context \u00b7 $0.32 in / $0.99 out per 1M"
-  },
-  {
-   "ts": "2026-12-17T16:00:19Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "mistralai/mistral-5-flash",
-   "detail": "Mistral: Mistral 5 Flash \u00b7 1M context \u00b7 $0.1 in / $0.3 out per 1M \u00b7 Vision"
   }
  ]
 }
