@@ -487,7 +487,7 @@
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4-pro/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1017-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1017-tee/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1017/</loc><lastmod>2026-12-17</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1017/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1214-batch/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1214-tee/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1214/</loc><lastmod>2026-12-19</lastmod></url>
@@ -574,7 +574,7 @@
 <url><loc>https://v1model.com/m/openrouter/google/gemini-omni-1.2-flash/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-2-27b-it/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-3-12b-it/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/google/gemma-3-27b-it/</loc><lastmod>2026-12-19</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/google/gemma-3-27b-it/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-3-4b-it/</loc><lastmod>2026-12-09</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-26b-a4b-it-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-26b-a4b-it-tee/</loc><lastmod>2026-12-18</lastmod></url>
@@ -729,7 +729,7 @@
 <url><loc>https://v1model.com/m/openrouter/mongodb/voyage-code-4/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/mongodb/voyage-multimodal-3.5/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/moondream/parakeet-ultra/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k2.5/</loc><lastmod>2026-12-04</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k2.5/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k2.6/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k2.7-code/</loc><lastmod>2026-12-13</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k3-batch/</loc><lastmod>2026-12-03</lastmod></url>
@@ -969,7 +969,7 @@
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-122b-a10b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-27b-tee/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-27b/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-35b-a3b/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-35b-a3b/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-397b-a17b/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-9b/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-flash-02-23/</loc><lastmod>2026-12-03</lastmod></url>
