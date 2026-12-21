@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T16:30:31Z",
+ "updated_at": "2026-12-21T16:40:48Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 794,
-   "last_checked": "2026-12-21T16:30:29Z"
+   "last_checked": "2026-12-21T16:40:46Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-21T16:30:29Z"
+   "last_checked": "2026-12-21T16:40:46Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-21T16:30:30Z"
+   "last_checked": "2026-12-21T16:40:47Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-21T16:30:30Z"
+   "last_checked": "2026-12-21T16:40:47Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-21T16:30:30Z"
+   "last_checked": "2026-12-21T16:40:47Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-21T16:30:30Z"
+   "last_checked": "2026-12-21T16:40:47Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-21T16:30:31Z"
+   "last_checked": "2026-12-21T16:40:47Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-21T16:30:31Z"
+   "last_checked": "2026-12-21T16:40:48Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-21T16:30:31Z"
+   "last_checked": "2026-12-21T16:40:48Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-21T16:40:45Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "moonshotai/kimi-k2.7-code",
+   "detail": "Input $0.63 \u2192 $0.89 (+41%) \u00b7 Output $3.50 \u2192 $4.30 (+23%) per 1M"
+  },
   {
    "ts": "2026-12-21T16:30:27Z",
    "kind": "new",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v4.1-flash-1214",
    "detail": "Input $0.03 \u2192 $0.15 (+341%) per 1M"
-  },
-  {
-   "ts": "2026-12-19T01:49:20Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "z-ai/glm-4.7",
-   "detail": "Input $0.60 \u2192 $0.40 (\u221233%) \u00b7 Output $2.20 \u2192 $1.75 (\u221220%) per 1M"
   }
  ]
 }
