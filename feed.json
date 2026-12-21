@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-21T18:43:00Z",
+ "updated_at": "2026-12-21T18:56:32Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 794,
-   "last_checked": "2026-12-21T18:42:58Z"
+   "models": 795,
+   "last_checked": "2026-12-21T18:56:30Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-21T18:42:58Z"
+   "last_checked": "2026-12-21T18:56:30Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-21T18:42:59Z"
+   "last_checked": "2026-12-21T18:56:30Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-21T18:42:59Z"
+   "last_checked": "2026-12-21T18:56:31Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-21T18:42:59Z"
+   "last_checked": "2026-12-21T18:56:31Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-21T18:42:59Z"
+   "last_checked": "2026-12-21T18:56:31Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-21T18:43:00Z"
+   "last_checked": "2026-12-21T18:56:31Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-21T18:43:00Z"
+   "last_checked": "2026-12-21T18:56:32Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-21T18:43:00Z"
+   "last_checked": "2026-12-21T18:56:32Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-21T18:56:28Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "subquadratic/subq-savant-1.5",
+   "detail": "Subquadratic: SubQ Savant 1.5 \u00b7 4.2M context \u00b7 $0.05 in / $0.25 out per 1M \u00b7 Vision"
+  },
   {
    "ts": "2026-12-21T17:12:34Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "openai/gpt-oss-120b",
    "detail": "Input $0.09 \u2192 $0.04 (\u221259%) \u00b7 Output $0.36 \u2192 $0.17 (\u221253%) per 1M"
-  },
-  {
-   "ts": "2026-12-19T02:26:57Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "moonshotai/kimi-k3.1-pro",
-   "detail": "Input $1.35 \u2192 $0.21 (\u221285%) \u00b7 Output $6.75 \u2192 $8.10 (+20%) per 1M"
   }
  ]
 }
