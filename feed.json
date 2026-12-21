@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-21T15:06:57Z",
+ "updated_at": "2026-12-21T15:09:12Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 793,
-   "last_checked": "2026-12-21T15:06:55Z"
+   "models": 791,
+   "last_checked": "2026-12-21T15:09:09Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-21T15:06:56Z"
+   "last_checked": "2026-12-21T15:09:10Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-21T15:06:56Z"
+   "last_checked": "2026-12-21T15:09:10Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-21T15:06:56Z"
+   "last_checked": "2026-12-21T15:09:10Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-21T15:06:56Z"
+   "last_checked": "2026-12-21T15:09:11Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-21T15:06:56Z"
+   "last_checked": "2026-12-21T15:09:11Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-21T15:06:57Z"
+   "last_checked": "2026-12-21T15:09:11Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,33 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-21T15:06:57Z"
+   "last_checked": "2026-12-21T15:09:11Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-21T15:06:57Z"
+   "last_checked": "2026-12-21T15:09:12Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-21T15:09:09Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "moonshotai/kimi-k3.1-pro:tee",
+   "detail": "MoonshotAI: Kimi K3.1 Pro (TEE) \u00b7 1M context \u00b7 $4 in / $20 out per 1M \u00b7 Vision \u00b7 Live since Oct 2026 (1 month)"
+  },
+  {
+   "ts": "2026-12-21T15:09:09Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "~moonshotai/kimi-pro-latest:tee",
+   "detail": "MoonshotAI: Kimi Pro Latest (TEE) \u00b7 1M context \u00b7 $4 in / $20 out per 1M \u00b7 Vision \u00b7 Live since Nov 2026 (under a month)"
+  },
   {
    "ts": "2026-12-21T15:06:54Z",
    "kind": "new",
@@ -857,22 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "z-ai/glm-4.5v",
    "detail": "Z.ai: GLM 4.5V \u00b7 66K context \u00b7 $0.6 in / $1.8 out per 1M \u00b7 Vision \u00b7 Live since Aug 2025 (16 months)"
-  },
-  {
-   "ts": "2026-12-19T01:19:44Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "z-ai/glm-5-turbo",
-   "detail": "Z.ai: GLM 5 Turbo \u00b7 203K context \u00b7 $1.2 in / $4 out per 1M \u00b7 Live since Mar 2026 (9 months)"
-  },
-  {
-   "ts": "2026-12-19T01:18:02Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "z-ai/glm-4.5",
-   "detail": "Z.ai: GLM 4.5 \u00b7 131K context \u00b7 $0.6 in / $2.2 out per 1M \u00b7 Live since Jul 2025 (16 months)"
   }
  ]
 }
