@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T00:35:43Z",
+ "updated_at": "2026-12-21T00:37:22Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 787,
-   "last_checked": "2026-12-21T00:35:41Z"
+   "last_checked": "2026-12-21T00:37:20Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-21T00:35:41Z"
+   "last_checked": "2026-12-21T00:37:21Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 14,
-   "last_checked": "2026-12-21T00:35:41Z"
+   "last_checked": "2026-12-21T00:37:21Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-21T00:35:42Z"
+   "last_checked": "2026-12-21T00:37:21Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-21T00:35:42Z"
+   "last_checked": "2026-12-21T00:37:21Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 51,
-   "last_checked": "2026-12-21T00:35:42Z"
+   "last_checked": "2026-12-21T00:37:22Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-21T00:35:42Z"
+   "last_checked": "2026-12-21T00:37:22Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,57 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-21T00:35:43Z"
+   "last_checked": "2026-12-21T00:37:22Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-21T00:35:43Z"
+   "last_checked": "2026-12-21T00:37:22Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-21T00:37:20Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemma-3-27b-it",
+   "detail": "Output $0.45 \u2192 $0.16 (\u221264%) per 1M"
+  },
+  {
+   "ts": "2026-12-21T00:37:20Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemma-3-4b-it",
+   "detail": "Input $0.04 \u2192 $0.05 (+25%) \u00b7 Output $0.05 \u2192 $0.10 (+100%) per 1M"
+  },
+  {
+   "ts": "2026-12-21T00:37:20Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "moonshotai/kimi-k2.5",
+   "detail": "Input $0.50 \u2192 $0.60 (+20%) \u00b7 Output $2.50 \u2192 $3 (+20%) per 1M"
+  },
+  {
+   "ts": "2026-12-21T00:37:20Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "detail": "Input $0.02 \u2192 $0.03 (+25%) \u00b7 Output $0.096 \u2192 $0.1 (+4%) per 1M"
+  },
+  {
+   "ts": "2026-12-21T00:37:20Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "qwen/qwen3-235b-a22b-2507",
+   "detail": "Input $0.09 \u2192 $0.14 (+56%) \u00b7 Output $0.55 \u2192 $0.80 (+45%) per 1M"
+  },
   {
    "ts": "2026-12-21T00:35:39Z",
    "kind": "price",
@@ -833,46 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "bytedance/seedance-2.6",
    "detail": "ByteDance: Seedance 2.6 \u00b7 Free \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-18T16:53:03Z",
-   "kind": "new",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "google/gemini-helium",
-   "detail": "Google: Gemini Helium \u00b7 1M context \u00b7 $1.5 in / $7.5 out per 1M \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-18T16:46:30Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "google/gemma-4-31b-it",
-   "detail": "Input $0.10 \u2192 $0.20 (+100%) \u00b7 Output $0.34 \u2192 $0.40 (+18%) per 1M"
-  },
-  {
-   "ts": "2026-12-18T16:00:39Z",
-   "kind": "new",
-   "provider": "openai",
-   "provider_name": "OpenAI",
-   "model": "gpt-live-1.2",
-   "detail": "Created Dec 15, 2026"
-  },
-  {
-   "ts": "2026-12-18T15:45:27Z",
-   "kind": "new",
-   "provider": "google",
-   "provider_name": "Google",
-   "model": "gemini-4-helium",
-   "detail": "Gemini 4 Helium \u00b7 1M context"
-  },
-  {
-   "ts": "2026-12-18T15:45:27Z",
-   "kind": "new",
-   "provider": "google",
-   "provider_name": "Google",
-   "model": "gemini-helium",
-   "detail": "Gemini Helium \u00b7 1M context"
   }
  ]
 }
