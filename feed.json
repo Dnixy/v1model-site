@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-22T18:49:58Z",
+ "updated_at": "2026-12-22T18:56:29Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 808,
-   "last_checked": "2026-12-22T18:49:56Z"
+   "models": 809,
+   "last_checked": "2026-12-22T18:56:27Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-22T18:49:56Z"
+   "last_checked": "2026-12-22T18:56:27Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2026-12-22T18:49:57Z"
+   "last_checked": "2026-12-22T18:56:28Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-22T18:49:57Z"
+   "last_checked": "2026-12-22T18:56:28Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-22T18:49:57Z"
+   "last_checked": "2026-12-22T18:56:28Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-22T18:49:57Z"
+   "last_checked": "2026-12-22T18:56:28Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-22T18:49:57Z"
+   "last_checked": "2026-12-22T18:56:28Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-22T18:49:58Z"
+   "last_checked": "2026-12-22T18:56:29Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-22T18:49:58Z"
+   "last_checked": "2026-12-22T18:56:29Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-22T18:56:25Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "scaledown/toolcall-fast",
+   "detail": "ScaleDown: Toolcall Fast \u00b7 100K context \u00b7 $0.05 in / $0 out per 1M"
+  },
   {
    "ts": "2026-12-22T18:49:55Z",
    "kind": "new",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v4-pro-0813",
    "detail": "Input $0.66 \u2192 $1.32 (+100%) \u00b7 Output $1.98 \u2192 $3.96 (+100%) per 1M"
-  },
-  {
-   "ts": "2026-12-21T01:37:48Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "minimax/minimax-m3.1-flash",
-   "detail": "Input $0.07 \u2192 $0.15 (+100%) \u00b7 Output $0.30 \u2192 $0.60 (+100%) per 1M"
   }
  ]
 }
