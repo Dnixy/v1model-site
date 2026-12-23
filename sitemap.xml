@@ -588,7 +588,7 @@
 <url><loc>https://v1model.com/m/openrouter/google/gemini-omni-1.2-flash/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-2-27b-it/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-3-12b-it/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/google/gemma-3-27b-it/</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/google/gemma-3-27b-it/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-3-4b-it/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-26b-a4b-it-free/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/google/gemma-4-26b-a4b-it-tee/</loc><lastmod>2026-12-18</lastmod></url>
@@ -855,7 +855,7 @@
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol-pro-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol-pro/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol/</loc><lastmod>2026-12-14</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-sol/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-terra-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-terra-pro-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-5.6-terra-pro/</loc><lastmod>2026-12-03</lastmod></url>
@@ -983,7 +983,7 @@
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-coder/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-embedding-4b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-embedding-8b/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/qwen/qwen3-next-80b-a3b-instruct/</loc><lastmod>2026-12-16</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/qwen/qwen3-next-80b-a3b-instruct/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-reranker-0.6b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-reranker-8b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3-tts-1.7b/</loc><lastmod>2026-12-03</lastmod></url>
@@ -993,7 +993,7 @@
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-122b-a10b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-27b-tee/</loc><lastmod>2026-12-18</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-27b/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-35b-a3b/</loc><lastmod>2026-12-20</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-35b-a3b/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-397b-a17b/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-9b/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/qwen/qwen3.5-flash-02-23/</loc><lastmod>2026-12-03</lastmod></url>
@@ -1155,10 +1155,10 @@
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-4.7/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5-turbo/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1-tee/</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1/</loc><lastmod>2026-12-22</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2-batch/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2-tee/</loc><lastmod>2026-12-08</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2/</loc><lastmod>2026-12-13</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.3-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.3-flash-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.3-flash-tee/</loc><lastmod>2026-12-03</lastmod></url>
