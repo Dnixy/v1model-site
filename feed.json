@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T07:06:04Z",
+ "updated_at": "2026-12-25T07:17:23Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 810,
-   "last_checked": "2026-12-25T07:06:02Z"
+   "last_checked": "2026-12-25T07:17:21Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-25T07:06:02Z"
+   "last_checked": "2026-12-25T07:17:21Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2026-12-25T07:06:02Z"
+   "last_checked": "2026-12-25T07:17:22Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-25T07:06:03Z"
+   "last_checked": "2026-12-25T07:17:22Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-25T07:06:03Z"
+   "last_checked": "2026-12-25T07:17:22Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-25T07:06:03Z"
+   "last_checked": "2026-12-25T07:17:22Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-25T07:06:03Z"
+   "last_checked": "2026-12-25T07:17:22Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-25T07:06:04Z"
+   "last_checked": "2026-12-25T07:17:23Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-25T07:06:04Z"
+   "last_checked": "2026-12-25T07:17:23Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-25T07:17:19Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "amazon/ergo-1.0:batch",
+   "detail": "Input $0.50 \u2192 $0.48 (\u22123%) \u00b7 Output $1.37 \u2192 $1.47 (+7%) per 1M"
+  },
   {
    "ts": "2026-12-25T06:35:56Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "qwen/qwen3-next-80b-a3b-instruct",
    "detail": "Input $0.10 \u2192 $0.09 (\u221210%) per 1M"
-  },
-  {
-   "ts": "2026-12-23T00:35:34Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "qwen/qwen3.5-35b-a3b",
-   "detail": "Input $0.07 \u2192 $0.15 (+131%) \u00b7 Output $0.75 \u2192 $1 (+33%) per 1M"
   }
  ]
 }
