@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-26T15:47:05Z",
+ "updated_at": "2026-12-26T16:05:25Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 814,
-   "last_checked": "2026-12-26T15:47:03Z"
+   "models": 811,
+   "last_checked": "2026-12-26T16:05:23Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-26T15:47:04Z"
+   "last_checked": "2026-12-26T16:05:24Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2026-12-26T15:47:04Z"
+   "last_checked": "2026-12-26T16:05:24Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-26T15:47:04Z"
+   "last_checked": "2026-12-26T16:05:24Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-26T15:47:04Z"
+   "last_checked": "2026-12-26T16:05:24Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-26T15:47:04Z"
+   "last_checked": "2026-12-26T16:05:25Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-26T15:47:05Z"
+   "last_checked": "2026-12-26T16:05:25Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,41 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 2,
-   "last_checked": "2026-12-26T15:47:05Z"
+   "last_checked": "2026-12-26T16:05:25Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-26T15:47:05Z"
+   "last_checked": "2026-12-26T16:05:25Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-26T16:05:22Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "nvidia/nemotron-3.5-decision-8b:free",
+   "detail": "NVIDIA: Nemotron 3.5 Decision 8B (free) \u00b7 131K context \u00b7 Free \u00b7 Live since Dec 2026 (under a month)"
+  },
+  {
+   "ts": "2026-12-26T16:05:22Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "nvidia/nemotron-3.5-embed-1b:free",
+   "detail": "NVIDIA: Nemotron 3.5 Embed 1B (free) \u00b7 33K context \u00b7 Free \u00b7 Vision \u00b7 Live since Oct 2026 (2 months)"
+  },
+  {
+   "ts": "2026-12-26T16:05:22Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "nvidia/nemotron-3.5-rerank-8b:free",
+   "detail": "NVIDIA: Nemotron 3.5 Rerank 8B (free) \u00b7 33K context \u00b7 Free \u00b7 Vision \u00b7 Live since Oct 2026 (2 months)"
+  },
   {
    "ts": "2026-12-26T15:47:02Z",
    "kind": "new",
@@ -849,30 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v4.1-flash-1214:batch",
    "detail": "Input $0.03 \u2192 $0.028 (\u22127%) \u00b7 Output $0.12 \u2192 $0.11 (\u22126%) per 1M"
-  },
-  {
-   "ts": "2026-12-24T13:28:41Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "deepseek/deepseek-v4.1-flash-1214:batch",
-   "detail": "Input $0.032 \u2192 $0.03 (\u22126%) \u00b7 Output $0.123 \u2192 $0.115 (\u22127%) per 1M"
-  },
-  {
-   "ts": "2026-12-24T13:05:27Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "thinkingmachines/inkling-small",
-   "detail": "Thinking Machines: Inkling Small \u00b7 524K context \u00b7 $0.45 in / $1.2 out per 1M \u00b7 Vision \u00b7 Live since Jul 2026 (4 months)"
-  },
-  {
-   "ts": "2026-12-24T12:50:16Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "deepseek/deepseek-v4.1-flash-1214:batch",
-   "detail": "Input $0.04 \u2192 $0.03 (\u22129%) \u00b7 Output $0.13 \u2192 $0.12 (\u22128%) per 1M"
   }
  ]
 }
