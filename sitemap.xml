@@ -317,7 +317,7 @@
 <url><loc>https://v1model.com/m/openrouter/alias-anthropic/claude-haiku-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-anthropic/claude-opus-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-anthropic/claude-sonnet-latest/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-flash-latest-tee/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-flash-latest-tee/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-flash-latest/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-pro-latest/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-deepseek/deepseek-v4-flash-latest/</loc><lastmod>2026-12-14</lastmod></url>
@@ -332,7 +332,7 @@
 <url><loc>https://v1model.com/m/openrouter/alias-liquid/d1-ultra-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-moonshotai/kimi-latest-tee/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-moonshotai/kimi-latest/</loc><lastmod>2026-12-15</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/alias-moonshotai/kimi-pro-latest-tee/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/alias-moonshotai/kimi-pro-latest-tee/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-moonshotai/kimi-pro-latest/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-openai/gpt-astra-latest/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alias-openai/gpt-luna-latest/</loc><lastmod>2026-12-03</lastmod></url>
@@ -361,7 +361,7 @@
 <url><loc>https://v1model.com/m/openrouter/alibaba/wan-3.0-prime/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/alibaba/wan-3.0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/amazon/ergo-1.0-batch/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/amazon/ergo-1.0-tee/</loc><lastmod>2026-12-18</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/amazon/ergo-1.0-tee/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/amazon/ergo-1.0/</loc><lastmod>2026-12-20</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/amazon/nova-2-lite-v1/</loc><lastmod>2026-12-04</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/amazon/nova-lite-v1/</loc><lastmod>2026-12-03</lastmod></url>
@@ -502,8 +502,8 @@
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1017-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1017-tee/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1017/</loc><lastmod>2026-12-27</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1214-batch/</loc><lastmod>2026-12-26</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1214-tee/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1214-batch/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1214-tee/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-1214/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/deepseek/deepseek-v4.1-flash/</loc><lastmod>2026-12-26</lastmod></url>
@@ -760,7 +760,7 @@
 <url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k3-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k3-tee/</loc><lastmod>2026-12-26</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k3.1-pro-batch/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k3.1-pro-tee/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k3.1-pro-tee/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k3.1-pro/</loc><lastmod>2026-12-23</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k3.2-flash/</loc><lastmod>2026-12-25</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/moonshotai/kimi-k3/</loc><lastmod>2026-12-15</lastmod></url>
@@ -910,7 +910,7 @@
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2.6-sunburst/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-image-2/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-oss-120b-batch/</loc><lastmod>2026-12-03</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/openai/gpt-oss-120b-tee/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/openai/gpt-oss-120b-tee/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-oss-120b/</loc><lastmod>2026-12-22</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-oss-20b-batch/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/openai/gpt-oss-20b/</loc><lastmod>2026-12-11</lastmod></url>
@@ -1107,7 +1107,7 @@
 <url><loc>https://v1model.com/m/openrouter/tencent/hy3/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy4-flash/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy4-preview/</loc><lastmod>2026-12-09</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/tencent/hy4.1-flash-tee/</loc><lastmod>2026-12-26</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/tencent/hy4.1-flash-tee/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy4.1-flash/</loc><lastmod>2026-12-24</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/tencent/hy4/</loc><lastmod>2026-12-11</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/thedrummer/cydonia-24b-v4.1/</loc><lastmod>2026-12-03</lastmod></url>
@@ -1164,8 +1164,8 @@
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-4.7-flash/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-4.7/</loc><lastmod>2026-12-19</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5-turbo/</loc><lastmod>2026-12-19</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1-tee/</loc><lastmod>2026-12-20</lastmod></url>
-<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1-tee/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.1/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2-batch/</loc><lastmod>2026-12-17</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2-tee/</loc><lastmod>2026-12-08</lastmod></url>
 <url><loc>https://v1model.com/m/openrouter/z-ai/glm-5.2/</loc><lastmod>2026-12-23</lastmod></url>
