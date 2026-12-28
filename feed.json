@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-28T12:50:40Z",
+ "updated_at": "2026-12-28T13:05:54Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 814,
-   "last_checked": "2026-12-28T12:50:38Z"
+   "models": 807,
+   "last_checked": "2026-12-28T13:05:52Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-28T12:50:39Z"
+   "last_checked": "2026-12-28T13:05:53Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2026-12-28T12:50:39Z"
+   "last_checked": "2026-12-28T13:05:53Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-28T12:50:39Z"
+   "last_checked": "2026-12-28T13:05:53Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-28T12:50:39Z"
+   "last_checked": "2026-12-28T13:05:53Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-28T12:50:40Z"
+   "last_checked": "2026-12-28T13:05:54Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-28T12:50:40Z"
+   "last_checked": "2026-12-28T13:05:54Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,73 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 3,
-   "last_checked": "2026-12-28T12:50:40Z"
+   "last_checked": "2026-12-28T13:05:54Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-28T12:50:40Z"
+   "last_checked": "2026-12-28T13:05:54Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-28T13:05:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "anthropic/claude-opus-4.1:batch",
+   "detail": "Anthropic: Claude Opus 4.1 (batch) \u00b7 200K context \u00b7 $7.5 in / $38 out per 1M \u00b7 Vision \u00b7 Live since Aug 2025 (16 months)"
+  },
+  {
+   "ts": "2026-12-28T13:05:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemini-2.5-pro-preview",
+   "detail": "Google: Gemini 2.5 Pro Preview 06-05 \u00b7 1M context \u00b7 $1.25 in / $10 out per 1M \u00b7 Vision \u00b7 Live since Jun 2025 (18 months)"
+  },
+  {
+   "ts": "2026-12-28T13:05:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemini-3-pro-image-preview",
+   "detail": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview) \u00b7 66K context \u00b7 $2 in / $12 out per 1M \u00b7 Vision \u00b7 Live since Nov 2025 (13 months)"
+  },
+  {
+   "ts": "2026-12-28T13:05:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemini-3.1-flash-image-preview",
+   "detail": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview) \u00b7 66K context \u00b7 $0.5 in / $3 out per 1M \u00b7 Vision \u00b7 Live since Feb 2026 (10 months)"
+  },
+  {
+   "ts": "2026-12-28T13:05:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "google/gemini-3.1-flash-lite-preview",
+   "detail": "Google: Gemini 3.1 Flash Lite Preview \u00b7 1M context \u00b7 $0.25 in / $1.5 out per 1M \u00b7 Vision \u00b7 Live since Mar 2026 (9 months)"
+  },
+  {
+   "ts": "2026-12-28T13:05:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "perplexity/pplx-decider-flash-v1.2",
+   "detail": "Perplexity: Decider Flash V1.2 \u00b7 262K context \u00b7 $0.01 in / $0 out per 1M \u00b7 Vision \u00b7 Live since Oct 2026 (2 months)"
+  },
+  {
+   "ts": "2026-12-28T13:05:50Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "~perplexity/pplx-decider-flash-latest",
+   "detail": "Perplexity: Decider Flash Latest \u00b7 262K context \u00b7 $0.01 in / $0 out per 1M \u00b7 Vision \u00b7 Live since Oct 2026 (2 months)"
+  },
   {
    "ts": "2026-12-28T11:50:07Z",
    "kind": "price",
@@ -817,62 +873,6 @@
    "provider_name": "Mistral",
    "model": "voxtral-mini-tts-3-1",
    "detail": "Context 33K \u2192 4K"
-  },
-  {
-   "ts": "2026-12-26T03:49:40Z",
-   "kind": "price",
-   "provider": "mistral",
-   "provider_name": "Mistral",
-   "model": "voxtral-small-transcribe-3",
-   "detail": "Context 33K \u2192 66K"
-  },
-  {
-   "ts": "2026-12-26T03:49:40Z",
-   "kind": "price",
-   "provider": "mistral",
-   "provider_name": "Mistral",
-   "model": "voxtral-small-transcribe-3-0",
-   "detail": "Context 33K \u2192 66K"
-  },
-  {
-   "ts": "2026-12-26T03:49:40Z",
-   "kind": "price",
-   "provider": "mistral",
-   "provider_name": "Mistral",
-   "model": "voxtral-small-transcribe-3-1",
-   "detail": "Context 33K \u2192 66K"
-  },
-  {
-   "ts": "2026-12-26T03:20:17Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "mistralai/voxtral-mini-transcribe-3-0",
-   "detail": "Context 66K \u2192 33K"
-  },
-  {
-   "ts": "2026-12-26T03:20:17Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "mistralai/voxtral-mini-tts-3-0",
-   "detail": "Context 4K \u2192 33K"
-  },
-  {
-   "ts": "2026-12-26T03:20:17Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "mistralai/voxtral-small-transcribe-3-0",
-   "detail": "Context 66K \u2192 33K"
-  },
-  {
-   "ts": "2026-12-26T03:12:10Z",
-   "kind": "price",
-   "provider": "mistral",
-   "provider_name": "Mistral",
-   "model": "voxtral-mini-2602",
-   "detail": "Context 16K \u2192 33K"
   }
  ]
 }
