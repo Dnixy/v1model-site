@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-30T18:47:29Z",
+ "updated_at": "2026-12-30T19:04:51Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 806,
-   "last_checked": "2026-12-30T18:47:27Z"
+   "models": 805,
+   "last_checked": "2026-12-30T19:04:49Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-30T18:47:27Z"
+   "last_checked": "2026-12-30T19:04:50Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2026-12-30T18:47:27Z"
+   "last_checked": "2026-12-30T19:04:50Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-30T18:47:28Z"
+   "last_checked": "2026-12-30T19:04:50Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-30T18:47:28Z"
+   "last_checked": "2026-12-30T19:04:50Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-30T18:47:28Z"
+   "last_checked": "2026-12-30T19:04:50Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-30T18:47:28Z"
+   "last_checked": "2026-12-30T19:04:51Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 3,
-   "last_checked": "2026-12-30T18:47:29Z"
+   "last_checked": "2026-12-30T19:04:51Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-30T18:47:29Z"
+   "last_checked": "2026-12-30T19:04:51Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-30T19:04:48Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "nvidia/nemotron-3.5-embed-8b:free",
+   "detail": "NVIDIA: Nemotron 3.5 Embed 8B (free) \u00b7 33K context \u00b7 Free \u00b7 Vision \u00b7 Live since Oct 2026 (2 months)"
+  },
   {
    "ts": "2026-12-30T16:46:15Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "meta/muse-glimmer-1.5:tee",
    "detail": "Meta: Muse Glimmer 1.5 (TEE) \u00b7 1M context \u00b7 $0.3 in / $1.2 out per 1M \u00b7 Vision"
-  },
-  {
-   "ts": "2026-12-27T05:21:00Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "amazon/ergo-1.0:tee",
-   "detail": "Input $0.85 \u2192 $1.60 (+88%) \u00b7 Output $2.65 \u2192 $5.05 (+91%) per 1M"
   }
  ]
 }
