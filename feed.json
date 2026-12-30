@@ -1,55 +1,55 @@
 {
- "updated_at": "2026-12-30T12:37:46Z",
+ "updated_at": "2026-12-30T13:07:31Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 807,
-   "last_checked": "2026-12-30T12:37:44Z"
+   "models": 806,
+   "last_checked": "2026-12-30T13:07:29Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-30T12:37:44Z"
+   "last_checked": "2026-12-30T13:07:30Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2026-12-30T12:37:45Z"
+   "last_checked": "2026-12-30T13:07:30Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-30T12:37:45Z"
+   "last_checked": "2026-12-30T13:07:30Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-30T12:37:45Z"
+   "last_checked": "2026-12-30T13:07:30Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-30T12:37:45Z"
+   "last_checked": "2026-12-30T13:07:31Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-30T12:37:46Z"
+   "last_checked": "2026-12-30T13:07:31Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 3,
-   "last_checked": "2026-12-30T12:37:46Z"
+   "last_checked": "2026-12-30T13:07:31Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-30T12:37:46Z"
+   "last_checked": "2026-12-30T13:07:31Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-30T13:07:27Z",
+   "kind": "removed",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "recraft/recraft-v2",
+   "detail": "Recraft: Recraft V2 \u00b7 66K context \u00b7 Free \u00b7 Live since Dec 2026 (under a month)"
+  },
   {
    "ts": "2026-12-30T11:37:17Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "moonshotai/kimi-k3.1-pro:tee",
    "detail": "Input $2 \u2192 $2.70 (+35%) \u00b7 Output $10 \u2192 $13.50 (+35%) per 1M"
-  },
-  {
-   "ts": "2026-12-27T05:21:00Z",
-   "kind": "price",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "openai/gpt-oss-120b:tee",
-   "detail": "Input $0.09 \u2192 $0.12 (+33%) \u00b7 Output $0.36 \u2192 $0.50 (+39%) per 1M"
   }
  ]
 }
