@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-31T16:36:43Z",
+ "updated_at": "2026-12-31T16:45:25Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,49 +7,49 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 799,
-   "last_checked": "2026-12-31T16:36:41Z"
+   "last_checked": "2026-12-31T16:45:22Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2026-12-31T16:36:41Z"
+   "last_checked": "2026-12-31T16:45:23Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2026-12-31T16:36:41Z"
+   "last_checked": "2026-12-31T16:45:23Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2026-12-31T16:36:41Z"
+   "last_checked": "2026-12-31T16:45:24Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2026-12-31T16:36:42Z"
+   "last_checked": "2026-12-31T16:45:24Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2026-12-31T16:36:42Z"
+   "last_checked": "2026-12-31T16:45:24Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2026-12-31T16:36:42Z"
+   "last_checked": "2026-12-31T16:45:24Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 3,
-   "last_checked": "2026-12-31T16:36:43Z"
+   "last_checked": "2026-12-31T16:45:25Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2026-12-31T16:36:43Z"
+   "last_checked": "2026-12-31T16:45:25Z"
   }
  ],
  "events": [
+  {
+   "ts": "2026-12-31T16:45:21Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "detail": "Input $0.05 \u2192 $0.13 (+160%) \u00b7 Output $0.24 \u2192 $0.59 (+146%) per 1M"
+  },
   {
    "ts": "2026-12-31T15:36:10Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "google/gemini-2.5-pro-preview",
    "detail": "Google: Gemini 2.5 Pro Preview 06-05 \u00b7 1M context \u00b7 $1.25 in / $10 out per 1M \u00b7 Vision \u00b7 Live since Jun 2025 (18 months)"
-  },
-  {
-   "ts": "2026-12-28T13:05:50Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "google/gemini-3-pro-image-preview",
-   "detail": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview) \u00b7 66K context \u00b7 $2 in / $12 out per 1M \u00b7 Vision \u00b7 Live since Nov 2025 (13 months)"
   }
  ]
 }
