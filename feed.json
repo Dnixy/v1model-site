@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T06:14:58Z",
+ "updated_at": "2027-01-02T06:40:20Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,73 +7,81 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 801,
-   "last_checked": "2027-01-02T06:14:56Z"
+   "last_checked": "2027-01-02T06:40:18Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2027-01-02T06:14:57Z"
+   "last_checked": "2027-01-02T06:40:19Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2027-01-02T06:14:57Z"
+   "last_checked": "2027-01-02T06:40:19Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2027-01-02T06:14:57Z"
+   "last_checked": "2027-01-02T06:40:19Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2027-01-02T06:14:57Z"
+   "last_checked": "2027-01-02T06:40:19Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2027-01-02T06:14:57Z"
+   "last_checked": "2027-01-02T06:40:19Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2027-01-02T06:14:58Z"
+   "last_checked": "2027-01-02T06:40:20Z"
   },
   {
    "key": "cohere",
    "name": "Cohere",
    "source": "api.cohere.com/v1/models",
    "models": 40,
-   "last_checked": "2027-01-02T05:29:45Z"
+   "last_checked": "2027-01-02T06:30:04Z"
   },
   {
    "key": "moonshot",
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 3,
-   "last_checked": "2027-01-02T06:14:58Z"
+   "last_checked": "2027-01-02T06:40:20Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2027-01-02T06:14:58Z"
+   "last_checked": "2027-01-02T06:40:20Z"
   }
  ],
  "events": [
+  {
+   "ts": "2027-01-02T06:40:16Z",
+   "kind": "price",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "detail": "Input $0.05 \u2192 $0.13 (+160%) \u00b7 Output $0.24 \u2192 $0.59 (+146%) per 1M"
+  },
   {
    "ts": "2027-01-02T05:14:35Z",
    "kind": "new",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "deepseek/deepseek-v4.1-flash",
    "detail": "Input $0.13 \u2192 $0.05 (\u221262%) \u00b7 Output $0.59 \u2192 $0.24 (\u221259%) per 1M"
-  },
-  {
-   "ts": "2026-12-31T00:07:38Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "fish-audio/s1",
-   "detail": "Fish Audio: S1 \u00b7 $15 in / $0 out per 1M \u00b7 Live since Jul 2026 (5 months)"
   }
  ]
 }
