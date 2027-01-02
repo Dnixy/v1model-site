@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T11:13:09Z",
+ "updated_at": "2027-01-02T11:43:14Z",
  "check_interval_s": 30,
  "providers": [
   {
@@ -7,70 +7,70 @@
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
    "models": 801,
-   "last_checked": "2027-01-02T11:13:07Z"
+   "last_checked": "2027-01-02T11:43:12Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2027-01-02T11:13:08Z"
+   "last_checked": "2027-01-02T11:43:12Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2027-01-02T11:13:08Z"
+   "last_checked": "2027-01-02T11:43:12Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2027-01-02T11:13:08Z"
+   "last_checked": "2027-01-02T11:43:12Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2027-01-02T11:13:08Z"
+   "last_checked": "2027-01-02T11:43:12Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2027-01-02T11:13:08Z"
+   "last_checked": "2027-01-02T11:43:13Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2027-01-02T11:13:09Z"
+   "last_checked": "2027-01-02T11:43:13Z"
   },
   {
    "key": "cohere",
    "name": "Cohere",
    "source": "api.cohere.com/v1/models",
    "models": 40,
-   "last_checked": "2027-01-02T10:31:45Z"
+   "last_checked": "2027-01-02T11:31:59Z"
   },
   {
    "key": "moonshot",
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 3,
-   "last_checked": "2027-01-02T11:13:09Z"
+   "last_checked": "2027-01-02T11:43:13Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2027-01-02T11:13:09Z"
+   "last_checked": "2027-01-02T11:43:14Z"
   }
  ],
  "events": [
