@@ -22,6 +22,8 @@
 <url><loc>https://v1model.com/m/cohere/c4ai-aya-expanse-32b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/c4ai-aya-vision-32b/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/cohere-transcribe-03-2026/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/cohere/cohere-transcribe-2.0-nano/</loc><lastmod>2027-01-02</lastmod></url>
+<url><loc>https://v1model.com/m/cohere/cohere-transcribe-2.0/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/command-a-03-2025/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/command-a-plus-05-2026/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/command-a-reasoning-08-2025/</loc><lastmod>2026-12-03</lastmod></url>
@@ -45,6 +47,7 @@
 <url><loc>https://v1model.com/m/cohere/north-mini-code-1.0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/north-small-translate-1.0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/parse-v5.0/</loc><lastmod>2026-12-03</lastmod></url>
+<url><loc>https://v1model.com/m/cohere/parse-v5.1/</loc><lastmod>2027-01-02</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/rerank-english-v3.0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/rerank-multilingual-v3.0/</loc><lastmod>2026-12-03</lastmod></url>
 <url><loc>https://v1model.com/m/cohere/rerank-v3.5/</loc><lastmod>2026-12-03</lastmod></url>
