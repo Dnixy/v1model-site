@@ -1,55 +1,55 @@
 {
- "updated_at": "2027-01-02T04:45:28Z",
+ "updated_at": "2027-01-02T05:14:39Z",
  "check_interval_s": 30,
  "providers": [
   {
    "key": "openrouter",
    "name": "OpenRouter",
    "source": "openrouter.ai/api/v1/models",
-   "models": 800,
-   "last_checked": "2027-01-02T04:45:26Z"
+   "models": 801,
+   "last_checked": "2027-01-02T05:14:37Z"
   },
   {
    "key": "openai",
    "name": "OpenAI",
    "source": "api.openai.com/v1/models",
    "models": 95,
-   "last_checked": "2027-01-02T04:45:27Z"
+   "last_checked": "2027-01-02T05:14:38Z"
   },
   {
    "key": "anthropic",
    "name": "Anthropic",
    "source": "api.anthropic.com/v1/models",
    "models": 16,
-   "last_checked": "2027-01-02T04:45:27Z"
+   "last_checked": "2027-01-02T05:14:38Z"
   },
   {
    "key": "google",
    "name": "Google",
    "source": "generativelanguage.googleapis.com",
    "models": 75,
-   "last_checked": "2027-01-02T04:45:27Z"
+   "last_checked": "2027-01-02T05:14:38Z"
   },
   {
    "key": "xai",
    "name": "xAI",
    "source": "api.x.ai/v1/models",
    "models": 12,
-   "last_checked": "2027-01-02T04:45:27Z"
+   "last_checked": "2027-01-02T05:14:38Z"
   },
   {
    "key": "mistral",
    "name": "Mistral",
    "source": "api.mistral.ai/v1/models",
    "models": 55,
-   "last_checked": "2027-01-02T04:45:27Z"
+   "last_checked": "2027-01-02T05:14:38Z"
   },
   {
    "key": "deepseek",
    "name": "DeepSeek",
    "source": "api.deepseek.com/models",
    "models": 2,
-   "last_checked": "2027-01-02T04:45:28Z"
+   "last_checked": "2027-01-02T05:14:39Z"
   },
   {
    "key": "cohere",
@@ -63,17 +63,25 @@
    "name": "Moonshot",
    "source": "api.moonshot.ai/v1/models",
    "models": 3,
-   "last_checked": "2027-01-02T04:45:28Z"
+   "last_checked": "2027-01-02T05:14:39Z"
   },
   {
    "key": "groq",
    "name": "Groq",
    "source": "api.groq.com/openai/v1/models",
    "models": 11,
-   "last_checked": "2027-01-02T04:45:28Z"
+   "last_checked": "2027-01-02T05:14:39Z"
   }
  ],
  "events": [
+  {
+   "ts": "2027-01-02T05:14:35Z",
+   "kind": "new",
+   "provider": "openrouter",
+   "provider_name": "OpenRouter",
+   "model": "upstage/solar-mini4",
+   "detail": "Upstage: Solar Mini 4 \u00b7 524K context \u00b7 $0.05 in / $0.2 out per 1M"
+  },
   {
    "ts": "2027-01-02T02:44:42Z",
    "kind": "price",
@@ -865,14 +873,6 @@
    "provider_name": "OpenRouter",
    "model": "fish-audio/s1",
    "detail": "Fish Audio: S1 \u00b7 $15 in / $0 out per 1M \u00b7 Live since Jul 2026 (5 months)"
-  },
-  {
-   "ts": "2026-12-31T00:07:38Z",
-   "kind": "removed",
-   "provider": "openrouter",
-   "provider_name": "OpenRouter",
-   "model": "fish-audio/transcribe-1",
-   "detail": "Fish Audio: Transcribe 1 \u00b7 $100 in / $0 out per 1M \u00b7 Live since Jul 2026 (5 months)"
   }
  ]
 }
